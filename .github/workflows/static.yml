@@ -49,13 +49,17 @@ jobs:
       - name: Incluir la portada alternativa para evaluación
         run: cp index-alternativo.html dist/index-alternativo.html
 
-      - name: Publicar portadas multilingues e avisos de construção
+      - name: Publicar portadas multilingües y ediciones en preparación
         run: |
           mkdir -p dist/en/under-construction dist/pt/em-construcao
           cp en/index.html dist/en/index.html
           cp pt/index.html dist/pt/index.html
           cp en/under-construction/index.html dist/en/under-construction/index.html
           cp pt/em-construcao/index.html dist/pt/em-construcao/index.html
+          for lang in fr ru ht ar qu gn nah; do
+            mkdir -p "dist/$lang"
+            cp "$lang/index.html" "dist/$lang/index.html"
+          done
 
       - name: Publicar la estructura editorial de BIENESTAR para el menú global
         run: |

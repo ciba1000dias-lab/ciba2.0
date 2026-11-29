@@ -18,6 +18,42 @@
   let menuAbierto = false;
   let transicionActiva = false;
 
+  // CIBA · selector universal de idiomas (10 ediciones y estados transparentes).
+  const idiomasCiba = [{"code":"es","name":"Español","native":"Español","path":"index.html","state":"Disponible"},{"code":"en","name":"Inglés","native":"English","path":"en/index.html","state":"Disponible"},{"code":"pt","name":"Portugués","native":"Português","path":"pt/index.html","state":"Disponible"},{"code":"ht","name":"Criollo haitiano","native":"Kreyòl ayisyen","path":"ht/index.html","state":"Portada inicial · revisión"},{"code":"fr","name":"Francés","native":"Français","path":"fr/index.html","state":"Portada inicial · revisión"},{"code":"ar","name":"Árabe","native":"العربية","path":"ar/index.html","state":"Portada inicial · revisión"},{"code":"ru","name":"Ruso","native":"Русский","path":"ru/index.html","state":"Portada inicial · revisión"},{"code":"qu","name":"Quechua","native":"Runa Simi","path":"qu/index.html","state":"Co-creación comunitaria"},{"code":"gn","name":"Guaraní","native":"Avañe’ẽ","path":"gn/index.html","state":"Co-creación comunitaria"},{"code":"nah","name":"Náhuatl","native":"Nāhuatlahtōlli","path":"nah/index.html","state":"Co-creación comunitaria"}];
+  function agregarIdiomasMenu(panel, encabezado = '🌐 Idioma / Language') {
+    panel.appendChild(elemento('div','ciba-global-enlace ciba-global-superseccion',encabezado));
+    idiomasCiba.forEach(idioma => {
+      const item = enlace(new URL(idioma.path, RAIZ).href, idioma.native + ' · ' + idioma.code.toUpperCase(), 'ciba-global-enlace ciba-global-subenlace ciba-idioma-opcion');
+      item.lang = idioma.code;
+      if (idioma.code === 'ar') item.dir = 'rtl';
+      item.title = idioma.state;
+      panel.appendChild(item);
+    });
+  }
+
+  function actualizarSelectorIdiomas() {
+    const nav = document.querySelector('.hero-idiomas');
+    if (!nav || nav.dataset.cibaActualizado === 'true') return;
+    nav.dataset.cibaActualizado = 'true';
+    nav.setAttribute('aria-label','Selector de idioma / Language selector');
+    nav.replaceChildren();
+    const details = elemento('details','ciba-idioma-selector');
+    const summary = elemento('summary','ciba-idioma-boton','🌐 Idioma');
+    summary.setAttribute('aria-label','Elegir idioma');
+    const lista = elemento('div','ciba-idioma-lista');
+    idiomasCiba.forEach(idioma => {
+      const a = enlace(new URL(idioma.path, RAIZ).href, idioma.native + ' · ' + idioma.code.toUpperCase(), 'ciba-idioma-enlace');
+      a.lang = idioma.code;
+      if (idioma.code === 'ar') a.dir = 'rtl';
+      a.title = idioma.state;
+      if (idioma.code === 'es' && document.documentElement.lang === 'es' || idioma.code === 'en' && document.documentElement.lang === 'en' || idioma.code === 'pt' && document.documentElement.lang === 'pt') a.setAttribute('aria-current','page');
+      lista.appendChild(a);
+    });
+    details.append(summary,lista);
+    nav.appendChild(details);
+  }
+
+
   function actualizarVisibilidadBuscador() {
     const buscador = document.querySelector('.ciba-global-buscador');
     if (!buscador) return;
@@ -280,9 +316,7 @@
       rotulos.forEach(rotulo => panel.appendChild(enlace(avisoLocal, rotulo, 'ciba-global-enlace ciba-global-subenlace')));
       panel.appendChild(enlace(avisoLocal, ingles ? 'Other sections · In translation' : 'Outras seções · Em tradução', 'ciba-global-enlace ciba-global-subenlace'));
       panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Language' : 'Idioma'));
-      panel.appendChild(enlace(new URL('index.html', RAIZ).href, 'Español · ES', 'ciba-global-enlace ciba-global-subenlace'));
-      panel.appendChild(enlace(new URL('en/index.html', RAIZ).href, 'English · EN', 'ciba-global-enlace ciba-global-subenlace'));
-      panel.appendChild(enlace(new URL('pt/index.html', RAIZ).href, 'Português · PT', 'ciba-global-enlace ciba-global-subenlace'));
+      agregarIdiomasMenu(panel, ingles ? '🌐 Language' : '🌐 Idioma');
       boton.addEventListener('click', () => {
         const abierto = panel.classList.toggle('abierto');
         menuAbierto = abierto;
@@ -439,6 +473,8 @@
     ].forEach(([ruta,titulo]) => agregarEnlace(grupoHerramientas.lista,ruta,titulo));
     grupoRecursosValiosos.lista.appendChild(grupoHerramientas.grupo);
     panel.appendChild(grupoRecursosValiosos.grupo);
+
+    agregarIdiomasMenu(panel);
 
     async function construirNavegacionEditorial() {
       const datos = await obtenerCatalogo();
@@ -1449,6 +1485,7 @@
     crearPieInstitucional();
     crearMenu();
     crearBuscador();
+    actualizarSelectorIdiomas();
 
     document.documentElement.dataset.cibaGlobal = 'listo';
   }
