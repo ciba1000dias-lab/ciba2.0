@@ -1556,6 +1556,12 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 @media(max-width:680px){.cultural-birds{width:245px;top:13%}.big-ben{width:108px;right:2%;bottom:7%}}
 @media(prefers-reduced-motion:reduce){.cultural-birds{animation:none;opacity:0}.big-ben{animation:none;opacity:.8;transform:none}}
 
+
+/* Motif culturel FR · dessin vectoriel sobre */
+.ciba-cultural-stage{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
+.cultural-landmark{position:absolute;width:clamp(180px,27vw,360px);height:auto;right:5%;bottom:3%;opacity:.72;filter:drop-shadow(0 5px 12px #10251d44);animation:motif-ciba-apparicion 2.4s ease both}
+@keyframes motif-ciba-apparicion{from{opacity:0;transform:translateY(18px)}to{opacity:.72;transform:translateY(0)}}
+@media(max-width:680px){.cultural-landmark{width:180px;right:0;bottom:4%;opacity:.42}}
 </style>
 </head>
 
@@ -1584,10 +1590,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 <section class="hero" id="inicio">
       <nav class="hero-idiomas" aria-label="Choisir la langue"><span class="hero-idiomas-label">LANGUE</span><a href="../" lang="es" hreflang="es" aria-label="CIBA en espagnol">ES</a><a href="./" aria-current="page" lang="en" hreflang="en" aria-label="CIBA en anglais">EN</a><a href="../pt/" lang="pt" hreflang="pt" aria-label="CIBA en portugais">PT</a></nav>
       <div class="motivo-fondo" aria-hidden="true"></div>
-      <div class="ciba-cultural-stage english-stage" aria-hidden="true">
-        <svg class="cultural-birds" viewBox="0 0 520 150"><g fill="none" stroke="#f7edd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 62q18-24 36 0 18-24 36 0"/><path d="M112 30q14-19 28 0 14-19 28 0"/><path d="M208 80q17-22 34 0 17-22 34 0"/><path d="M318 42q13-17 26 0 13-17 26 0"/><path d="M420 90q15-20 30 0 15-20 30 0"/></g></svg>
-        <svg class="cultural-landmark big-ben" viewBox="0 0 240 470"><g fill="none" stroke="#f0d8ad" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M58 452h126M73 452V125h94v327M67 125h106l-12-22H79zM82 103l10-30h68l10 30M91 73l9-28h52l9 28M101 45l16-25h18l16 25"/><path d="M87 125V91h66v34M102 91V66h36v25M88 145h64v64H88z"/><circle cx="120" cy="177" r="27"/><circle cx="120" cy="177" r="22"/><path d="M120 157v20l14 8M120 150v5M120 199v5M93 177h5M142 177h5"/><path d="M85 221h70v36H85zM85 270h70v36H85zM85 319h70v36H85zM85 368h70v36H85zM48 452V180l25-20M192 452V180l-25-20"/></g></svg>
-      </div>
+      <div class="ciba-cultural-stage french-stage" aria-hidden="true"><svg class="cultural-landmark french-iris" viewBox="0 0 360 420"><g fill="none" stroke="#e5c89a" stroke-width="2.2" stroke-linecap="round"><path d="M180 405V30M180 250C95 225 65 155 104 100c48 5 72 48 76 92 4-44 28-87 76-92 39 55 9 125-76 150M180 185C130 150 126 100 153 68c20 20 27 50 27 83 0-33 7-63 27-83 27 32 23 82-27 117M180 405C125 340 85 345 52 370M180 405c55-65 95-60 128-35M180 310c-45-28-78-22-108 0M180 310c45-28 78-22 108 0"/><path d="M52 370q-22-28-42-18 7 31 42 18M308 370q22-28 42-18-7 31-42 18M72 310q-19-24-39-12 7 26 39 12M288 310q19-24 39-12-7 26-39 12"/></g></svg></div>
       <div class="hero-contenido contenedor">
         <div class="hero-texto">
           <div class="sobrelinea">Une communauté qui grandit</div>
