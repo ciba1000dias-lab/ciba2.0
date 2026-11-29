@@ -931,9 +931,21 @@
   }
 
   function crearBuscador() {
-    const idiomaBuscador = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
-    const inglesBuscador = idiomaBuscador === 'en';
-    const portuguesBuscador = idiomaBuscador === 'pt';
+    const idiomaBuscador = (document.documentElement.lang || "es").toLowerCase();
+    const textosBusqueda = {
+      es:{open:"Abrir buscador ancestral de CIBA",button:"CONSULTAR CIBA",aria:"Buscador de CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: boniato, cólicos, gripe, mocos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Este es un buscador simple por palabras clave. Escribe una o varias palabras; no redactes una oración ni una pregunta.",examples:"Ejemplos: boniato · cólicos · gripe · mocos",unavailable:"La búsqueda de contenidos se está traduciendo y revisando para esta edición."},
+      en:{open:"Open CIBA search",button:"SEARCH CIBA",aria:"CIBA search",title:"Explore CIBA",close:"Close search",placeholder:"E.g. feeding, sleep, fever, cough",input:"Search CIBA by keywords",search:"SEARCH",help:"This is a simple keyword search. Enter one or more words rather than a full question.",examples:"Examples: feeding · colic · fever · cough",unavailable:"The keyword library is being translated and reviewed for this edition."},
+      pt:{open:"Abrir pesquisa da CIBA",button:"PESQUISAR CIBA",aria:"Pesquisa da CIBA",title:"Explore a CIBA",close:"Fechar pesquisa",placeholder:"Ex.: alimentação, sono, febre, tosse",input:"Pesquisar na CIBA por palavras-chave",search:"PESQUISAR",help:"Esta é uma pesquisa simples por palavras-chave. Digite uma ou mais palavras, não uma frase ou pergunta.",examples:"Exemplos: alimentação · cólicas · febre · tosse",unavailable:"A biblioteca de pesquisa está sendo traduzida e revisada para esta edição."},
+      fr:{open:"Ouvrir la recherche CIBA",button:"RECHERCHER CIBA",aria:"Recherche CIBA",title:"Explorer CIBA",close:"Fermer la recherche",placeholder:"Ex. : alimentation, sommeil, fièvre, toux",input:"Rechercher dans CIBA par mots-clés",search:"RECHERCHER",help:"Recherche simple par mots-clés : saisissez un ou plusieurs mots, pas une question complète.",examples:"Exemples : alimentation · coliques · fièvre · toux",unavailable:"La bibliothèque de recherche est en cours de traduction et de révision pour cette édition."},
+      ru:{open:"Открыть поиск CIBA",button:"ПОИСК CIBA",aria:"Поиск CIBA",title:"Разделы CIBA",close:"Закрыть поиск",placeholder:"Например: питание, сон, температура, кашель",input:"Поиск по ключевым словам CIBA",search:"ПОИСК",help:"Простой поиск по ключевым словам. Введите одно или несколько слов, а не целый вопрос.",examples:"Примеры: питание · колики · температура · кашель",unavailable:"Поисковая библиотека переводится и проверяется для этой языковой версии."},
+      ht:{open:"Louvri rechèch CIBA",button:"CHÈCHE NAN CIBA",aria:"Rechèch CIBA",title:"Dekouvri CIBA",close:"Fèmen rechèch la",placeholder:"Egzanp: manje, dòmi, lafyèv, tous",input:"Chèche nan CIBA avèk mo kle",search:"CHÈCHE",help:"Sa a se yon rechèch senp ak mo kle. Ekri youn oswa plizyè mo, pa yon kesyon antye.",examples:"Egzanp: manje · kolik · lafyèv · tous",unavailable:"N ap tradui epi revize bibliyotèk rechèch la pou edisyon sa a."},
+      ar:{open:"فتح بحث CIBA",button:"ابحثوا في CIBA",aria:"بحث CIBA",title:"استكشفوا CIBA",close:"إغلاق البحث",placeholder:"مثال: التغذية، النوم، الحمى، السعال",input:"البحث في CIBA باستخدام الكلمات المفتاحية",search:"بحث",help:"بحث بسيط بالكلمات المفتاحية. اكتبوا كلمة أو أكثر بدلًا من سؤال كامل.",examples:"أمثلة: التغذية · المغص · الحمى · السعال",unavailable:"تجري ترجمة مكتبة البحث ومراجعتها لهذه النسخة."},
+      qu:{open:"Abrir buscador CIBA",button:"CONSULTAR CIBA",aria:"Buscador CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: alimentación, sueño, fiebre, tos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Buscador por palabras clave en español mientras se prepara la revisión en Runasimi.",examples:"Ejemplos: alimentación · sueño · fiebre · tos",unavailable:"La biblioteca de búsqueda aún no está traducida al quechua sureño."},
+      gn:{open:"Abrir buscador CIBA",button:"CONSULTAR CIBA",aria:"Buscador CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: alimentación, sueño, fiebre, tos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Buscador por palabras clave en español mientras se prepara la revisión en Avañe’ẽ.",examples:"Ejemplos: alimentación · sueño · fiebre · tos",unavailable:"La biblioteca de búsqueda aún no está traducida al guaraní paraguayo."},
+      nah:{open:"Abrir buscador CIBA",button:"CONSULTAR CIBA",aria:"Buscador CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: alimentación, sueño, fiebre, tos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Buscador por palabras clave en español mientras se prepara la revisión en Nawatlahtolli.",examples:"Ejemplos: alimentación · sueño · fiebre · tos",unavailable:"La biblioteca de búsqueda aún no está traducida al náhuatl de la Huasteca."}
+    };
+    const t = textosBusqueda[idiomaBuscador] || textosBusqueda.es;
+
     // El oráculo flotante está disponible en portada y páginas interiores.
     // La portada conserva además su buscador integrado como vía alternativa.
     if (document.querySelector('.ciba-global-buscador')) return;
@@ -951,7 +963,7 @@
     boton.type = 'button';
     boton.setAttribute(
       'aria-label',
-      (inglesBuscador ? 'Open CIBA search' : portuguesBuscador ? 'Abrir pesquisa da CIBA' : 'Abrir buscador ancestral de CIBA')
+      t.open
     );
     boton.setAttribute('aria-expanded', 'false');
     boton.setAttribute(
@@ -989,7 +1001,7 @@
     const etiqueta = elemento(
       'span',
       'ciba-global-etiqueta',
-      (inglesBuscador ? 'SEARCH CIBA' : portuguesBuscador ? 'PESQUISAR CIBA' : 'CONSULTAR CIBA')
+      t.button
     );
 
     const panel = elemento(
@@ -1000,7 +1012,7 @@
     panel.id = 'ciba-busqueda-panel';
     panel.setAttribute(
       'aria-label',
-      (inglesBuscador ? 'CIBA search' : portuguesBuscador ? 'Pesquisa da CIBA' : 'Buscador de CIBA')
+      t.aria
     );
 
     const cabecera = elemento(
@@ -1011,7 +1023,7 @@
     const titulo = elemento(
       'h2',
       'ciba-global-busqueda-titulo',
-      (inglesBuscador ? 'Explore CIBA' : portuguesBuscador ? 'Explore a CIBA' : 'Explora CIBA')
+      t.title
     );
 
     const cerrar = elemento(
@@ -1023,7 +1035,7 @@
     cerrar.type = 'button';
     cerrar.setAttribute(
       'aria-label',
-      (inglesBuscador ? 'Close search' : portuguesBuscador ? 'Fechar pesquisa' : 'Cerrar buscador')
+      t.close
     );
 
     cabecera.append(titulo, cerrar);
@@ -1039,10 +1051,10 @@
     );
 
     entrada.type = 'search';
-    entrada.placeholder = (inglesBuscador ? 'E.g. feeding, sleep, fever, cough' : portuguesBuscador ? 'Ex.: alimentação, sono, febre, tosse' : 'Ej.: boniato, cólicos, gripe, mocos');
+    entrada.placeholder = t.placeholder;
     entrada.setAttribute(
       'aria-label',
-      (inglesBuscador ? 'Search CIBA by keywords' : portuguesBuscador ? 'Pesquisar na CIBA por palavras-chave' : 'Buscar en CIBA por palabras clave')
+      t.input
     );
     entrada.setAttribute('aria-describedby', 'ciba-oraculo-ayuda');
     entrada.autocomplete = 'off';
@@ -1051,7 +1063,7 @@
     const enviar = elemento(
       'button',
       'ciba-global-enviar',
-      (inglesBuscador ? 'SEARCH' : portuguesBuscador ? 'PESQUISAR' : 'BUSCAR')
+      t.search
     );
 
     enviar.type = 'submit';
@@ -1067,13 +1079,13 @@
     const ayuda = elemento(
       'p',
       'ciba-global-busqueda-ayuda',
-      (inglesBuscador ? 'This is a simple keyword search. Enter one or more words rather than a full question.' : portuguesBuscador ? 'Esta é uma pesquisa simples por palavras-chave. Digite uma ou mais palavras, não uma frase ou pergunta.' : 'Este es un buscador simple por palabras clave. Escribe solo una o varias palabras; no redactes una oración ni una pregunta.')
+      t.help
     );
     ayuda.id = 'ciba-oraculo-ayuda';
     const ejemplos = elemento(
       'p',
       'ciba-global-busqueda-ejemplos',
-      (inglesBuscador ? 'Examples: feeding · colic · fever · cough' : portuguesBuscador ? 'Exemplos: alimentação · cólicas · febre · tosse' : 'Ejemplos: Boniato · cólicos · gripe · mocos')
+      t.examples
     );
 
     panel.append(cabecera, ayuda, ejemplos, formulario, resultados);
@@ -1104,9 +1116,9 @@
       'submit',
       async (evento) => {
         evento.preventDefault();
-        if (idiomaBuscador) {
+        if (idiomaBuscador !== 'es') {
           resultados.replaceChildren(elemento('p','ciba-global-mensaje',
-            inglesBuscador ? 'The keyword library is being translated and reviewed for this edition.' : 'A biblioteca de pesquisa está sendo traduzida e revisada para esta edição.'));
+            t.unavailable));
           return;
         }
 
