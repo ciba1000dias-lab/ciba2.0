@@ -866,7 +866,7 @@
   }
 
   function crearBuscador() {
-    const idiomaBuscador = window.location.pathname.match(/\\/(en|pt)\\//)?.[1] || '';
+    const idiomaBuscador = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
     const inglesBuscador = idiomaBuscador === 'en';
     const portuguesBuscador = idiomaBuscador === 'pt';
     // El oráculo flotante está disponible en portada y páginas interiores.
