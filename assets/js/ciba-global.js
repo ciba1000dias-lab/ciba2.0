@@ -62,7 +62,7 @@
 
   function esPortada() {
     const actual = window.location.pathname.replace(/index\.html$/, '');
-    return actual === RAIZ.pathname || /\\/(?:en|pt)\\/(?:under-construction|em-construcao)?\\/?$/.test(actual);
+    return actual === RAIZ.pathname || /\/(?:en|pt)\/(?:under-construction|em-construcao)?\/?$/.test(actual);
   }
 
   function cargarEstilos() {
@@ -129,7 +129,7 @@
 
     // Ediciones multilingües: conservan el menú global, pero sus rutas aún no
     // traducidas conducen al aviso localizado, nunca a contenido solo en español.
-    const idiomaEdicion = window.location.pathname.match(/\\/(en|pt)\\//)?.[1] || '';
+    const idiomaEdicion = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
     if (idiomaEdicion) {
       const ingles = idiomaEdicion === 'en';
       const inicioLocal = new URL(idiomaEdicion + '/index.html', RAIZ).href;
@@ -242,7 +242,7 @@
       id = equivalencias[clase] || '';
     }
     if (window.location.pathname.includes('/plataforma/')) return { id:'', titulo:'Plataforma' };
-    return columnas.find(c => c.id === id) || { id:'', titulo:(inglesBuscador ? 'Explore CIBA' : portuguesBuscador ? 'Explore a CIBA' : 'Explora CIBA') };
+    return columnas.find(c => c.id === id) || { id:'', titulo:(inglesBuscador ? 'Explore CIBA' : portuguesBuscador ? 'Explore a CIBA' : (inglesBuscador ? 'Explore CIBA' : portuguesBuscador ? 'Explore a CIBA' : 'Explora CIBA')) };
   }
 
   function crearCabeceraGlobal() {
