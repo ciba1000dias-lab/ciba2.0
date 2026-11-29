@@ -341,7 +341,7 @@
       rotulos.forEach(rotulo => panel.appendChild(enlace(avisoLocal, rotulo, 'ciba-global-enlace ciba-global-subenlace')));
       panel.appendChild(enlace(avisoLocal, ingles ? 'Other sections · In translation' : 'Outras seções · Em tradução', 'ciba-global-enlace ciba-global-subenlace'));
       panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Language' : 'Idioma'));
-      agregarIdiomasMenu(panel, ingles ? '🌐 Language' : '🌐 Idioma');
+      agregarIdiomasMenu(panel);
       boton.addEventListener('click', () => {
         const abierto = panel.classList.toggle('abierto');
         menuAbierto = abierto;
