@@ -49,6 +49,12 @@ jobs:
       - name: Incluir la portada alternativa para evaluación
         run: cp index-alternativo.html dist/index-alternativo.html
 
+      - name: Incorporar páginas de acceso a idiomas
+        run: |
+          mkdir -p dist/en dist/pt
+          cp en/index.html dist/en/index.html
+          cp pt/index.html dist/pt/index.html
+
       - name: Publicar la estructura editorial de BIENESTAR para el menú global
         run: |
           mkdir -p dist/content/b
