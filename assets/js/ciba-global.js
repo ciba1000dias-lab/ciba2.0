@@ -20,16 +20,16 @@
 
   // CIBA · selector universal de idiomas (10 ediciones y estados transparentes).
   const idiomasCiba = [
-    {"code":"es","name":"Español","native":"Español","path":"index.html","state":"Portada principal"},
-    {"code":"en","name":"Inglés","native":"English","path":"en/index.html","state":"Portada localizada"},
-    {"code":"pt","name":"Portugués","native":"Português","path":"pt/index.html","state":"Portada localizada"},
-    {"code":"fr","name":"Francés","native":"Français","path":"fr/index.html","state":"Portada localizada · revisión pendiente"},
-    {"code":"ru","name":"Ruso","native":"Русский","path":"ru/index.html","state":"Portada localizada · revisión pendiente"},
-    {"code":"ht","name":"Criollo haitiano","native":"Kreyòl ayisyen","path":"ht/index.html","state":"Portada localizada · revisión pendiente"},
-    {"code":"ar","name":"Árabe","native":"العربية","path":"ar/index.html","state":"Portada localizada · RTL · revisión pendiente"},
-    {"code":"qu","name":"Quechua","native":"Runa Simi","path":"qu/index.html","state":"Co-creación comunitaria · variedad por acordar"},
-    {"code":"gn","name":"Guaraní","native":"Avañe’ẽ","path":"gn/index.html","state":"Co-creación comunitaria · variedad por acordar"},
-    {"code":"nah","name":"Náhuatl","native":"Nāhuatlahtōlli","path":"nah/index.html","state":"Co-creación comunitaria · variante por acordar"}
+    {code:"es",name:"Español",native:"Español",path:"index.html",state:"Edición principal"},
+    {code:"en",name:"Inglés",native:"English",path:"en/index.html",state:"Portada localizada"},
+    {code:"pt",name:"Portugués",native:"Português",path:"pt/index.html",state:"Portada localizada"},
+    {code:"fr",name:"Francés",native:"Français",path:"fr/index.html",state:"Portada localizada · revisión lingüística pendiente"},
+    {code:"ru",name:"Ruso",native:"Русский",path:"ru/index.html",state:"Portada localizada · revisión lingüística pendiente"},
+    {code:"ht",name:"Criollo haitiano",native:"Kreyòl ayisyen",path:"ht/index.html",state:"Portada localizada · revisión lingüística pendiente"},
+    {code:"ar",name:"Árabe",native:"العربية",path:"ar/index.html",state:"Portada localizada · revisión lingüística pendiente"},
+    {code:"qu",name:"Quechua sureño",native:"Runasimi · Cusco-Collao",path:"qu/index.html",state:"Edición piloto bilingüe · revisión comunitaria pendiente"},
+    {code:"gn",name:"Guaraní paraguayo",native:"Avañe’ẽ",path:"gn/index.html",state:"Edición piloto bilingüe · revisión comunitaria pendiente"},
+    {code:"nah",name:"Náhuatl de la Huasteca",native:"Nawatlahtolli",path:"nah/index.html",state:"Edición piloto bilingüe · revisión comunitaria pendiente"}
   ];
   const textosSelectorIdiomas = {
     es:{menu:"Idioma",boton:"Idioma",aria:"Selector de idioma"},
@@ -45,13 +45,15 @@
   };
   const idiomaActual = (document.documentElement.lang || "es").toLowerCase();
   const textoSelectorActual = textosSelectorIdiomas[idiomaActual] || textosSelectorIdiomas.es;
-  function agregarIdiomasMenu(panel, encabezado = "🌐 " + textoSelectorActual.menu) {
+  const datosIdiomaActual = idiomasCiba.find(item => item.code === idiomaActual) || idiomasCiba[0];
+
+  function agregarIdiomasMenu(panel, encabezado = textoSelectorActual.menu) {
     panel.appendChild(elemento("div","ciba-global-enlace ciba-global-superseccion",encabezado));
     idiomasCiba.forEach(idioma => {
       const item = enlace(new URL(idioma.path, RAIZ).href, idioma.native + " · " + idioma.code.toUpperCase(), "ciba-global-enlace ciba-global-subenlace ciba-idioma-opcion");
       item.lang = idioma.code;
-      if (idioma.code === "ar") item.dir = "rtl";
       item.title = idioma.state;
+      if (idioma.code === "ar") item.dir = "rtl";
       if (idioma.code === idiomaActual) item.setAttribute("aria-current","page");
       panel.appendChild(item);
     });
@@ -63,15 +65,25 @@
     nav.dataset.cibaActualizado = "true";
     nav.setAttribute("aria-label",textoSelectorActual.aria);
     nav.replaceChildren();
+
     const details = elemento("details","ciba-idioma-selector");
-    const summary = elemento("summary","ciba-idioma-boton","🌐 " + textoSelectorActual.boton);
+    const summary = elemento("summary","ciba-idioma-boton");
+    summary.innerHTML = '<svg class="ciba-idioma-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1"></circle><path d="M2.9 12h18.2M12 2.9c2.4 2.5 3.6 5.5 3.6 9.1s-1.2 6.6-3.6 9.1c-2.4-2.5-3.6-5.5-3.6-9.1s1.2-6.6 3.6-9.1Z"></path></svg><span class="ciba-idioma-etiqueta"></span><span class="ciba-idioma-codigo"></span><span class="ciba-idioma-flecha" aria-hidden="true">⌄</span>';
+    summary.querySelector(".ciba-idioma-etiqueta").textContent = datosIdiomaActual.native;
+    summary.querySelector(".ciba-idioma-codigo").textContent = idiomaActual.toUpperCase();
     summary.setAttribute("aria-label",textoSelectorActual.aria);
+
     const lista = elemento("div","ciba-idioma-lista");
+    const titulo = elemento("div","ciba-idioma-lista-titulo",textoSelectorActual.menu);
+    lista.appendChild(titulo);
     idiomasCiba.forEach(idioma => {
-      const a = enlace(new URL(idioma.path, RAIZ).href, idioma.native + " · " + idioma.code.toUpperCase(), "ciba-idioma-enlace");
+      const a = enlace(new URL(idioma.path, RAIZ).href, "", "ciba-idioma-enlace");
       a.lang = idioma.code;
-      if (idioma.code === "ar") a.dir = "rtl";
       a.title = idioma.state;
+      if (idioma.code === "ar") a.dir = "rtl";
+      const nombre = elemento("span","ciba-idioma-nombre",idioma.native);
+      const codigo = elemento("span","ciba-idioma-codigo-lista",idioma.code.toUpperCase());
+      a.append(nombre,codigo);
       if (idioma.code === idiomaActual) a.setAttribute("aria-current","page");
       lista.appendChild(a);
     });
