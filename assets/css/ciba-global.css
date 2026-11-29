@@ -1819,3 +1819,9 @@ body > .ciba-global-panel.abierto{visibility:visible!important;transform:transla
 .ciba-global-panel .ciba-idioma-opcion{font-size:13px!important;min-height:42px!important}
 @media(max-width:600px){.hero-idiomas{top:12px!important;right:12px!important}.ciba-idioma-boton{min-height:42px;padding:0 12px}.ciba-idioma-lista{grid-template-columns:1fr 1fr;right:0;width:min(310px,calc(100vw - 24px))}}
 @media(max-width:360px){.ciba-idioma-lista{grid-template-columns:1fr;width:min(260px,calc(100vw - 24px))}}
+
+/* CIBA · ajustes RTL para selector y portada árabe */
+html[dir="rtl"] .ciba-idioma-lista{direction:ltr}
+html[dir="rtl"] .ciba-idioma-enlace{direction:auto;text-align:start}
+html[dir="rtl"] .ciba-idioma-boton{direction:rtl}
+html[dir="rtl"] .hero-idiomas{direction:rtl}
