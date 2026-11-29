@@ -1809,19 +1809,24 @@ body > .ciba-global-panel.abierto{visibility:visible!important;transform:transla
 /* CIBA · SELECTOR UNIVERSAL DE IDIOMAS — compacto, accesible y adaptable */
 .hero-idiomas{top:18px!important;right:max(18px,calc((100vw - 1220px)/2))!important;padding:0!important;border:0!important;background:transparent!important;backdrop-filter:none!important;letter-spacing:normal!important}
 .ciba-idioma-selector{position:relative;font-size:13px;letter-spacing:normal}
-.ciba-idioma-boton{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid rgba(255,248,235,.55);border-radius:999px;background:rgba(23,43,39,.82);color:#fff8eb;font:700 12px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 5px 18px rgba(0,0,0,.16);backdrop-filter:blur(12px)}
+.ciba-idioma-boton{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;border:1px solid rgba(245,240,229,.62);border-radius:5px;background:rgba(23,43,39,.18);color:#fff8eb;font:600 12px/1 Arial,sans-serif;cursor:pointer;box-shadow:none;backdrop-filter:none;transition:border-color .18s,background .18s}
 .ciba-idioma-boton::-webkit-details-marker{display:none}
-.ciba-idioma-boton::after{content:'⌄';font-size:16px;color:#d9b878}
-.ciba-idioma-selector[open] .ciba-idioma-boton{border-color:#d9b878;background:#172b27}
-.ciba-idioma-lista{position:absolute;top:calc(100% + 9px);right:0;display:grid;grid-template-columns:repeat(2,minmax(132px,1fr));gap:4px;width:min(330px,calc(100vw - 32px));max-height:min(65vh,430px);overflow:auto;padding:9px;border:1px solid rgba(217,184,120,.5);border-radius:15px;background:#172b27;box-shadow:0 18px 48px rgba(0,0,0,.3)}
-.ciba-idioma-enlace{display:flex;align-items:center;min-height:42px;padding:8px 10px;border-radius:8px;color:#f5f0e5;font:600 12px/1.3 Arial,sans-serif;text-decoration:none}
-.ciba-idioma-enlace:hover,.ciba-idioma-enlace:focus-visible,.ciba-idioma-enlace[aria-current=page]{background:#d9b878;color:#172b27;outline-offset:2px}
+.ciba-idioma-icono{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.ciba-idioma-etiqueta{white-space:nowrap}
+.ciba-idioma-codigo{padding-left:8px;border-left:1px solid rgba(245,240,229,.32);color:#e3c88f;font-size:10px;letter-spacing:.1em}
+.ciba-idioma-flecha{margin-left:1px;color:#e3c88f;font-size:15px;line-height:1;transform:translateY(-1px)}
+.ciba-idioma-selector[open] .ciba-idioma-boton,.ciba-idioma-boton:hover{border-color:#d9b878;background:rgba(23,43,39,.72)}
+.ciba-idioma-lista{position:absolute;top:calc(100% + 8px);right:0;display:grid;grid-template-columns:repeat(2,minmax(145px,1fr));gap:2px;width:min(350px,calc(100vw - 28px));max-height:min(68vh,460px);overflow:auto;padding:8px;border:1px solid #cbb98f;border-radius:7px;background:#172b27;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.ciba-idioma-lista-titulo{grid-column:1/-1;padding:7px 9px 9px;border-bottom:1px solid rgba(245,240,229,.17);color:#d9b878;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.ciba-idioma-enlace{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 10px;border-bottom:1px solid rgba(245,240,229,.08);border-radius:2px;color:#f5f0e5;font:500 12px/1.35 Arial,sans-serif;text-decoration:none}
+.ciba-idioma-enlace:hover,.ciba-idioma-enlace:focus-visible,.ciba-idioma-enlace[aria-current=page]{background:rgba(217,184,120,.16);color:#f3d99e;outline:1px solid rgba(217,184,120,.5);outline-offset:-1px}
+.ciba-idioma-codigo-lista{flex:0 0 auto;color:#c8bda4;font-size:9px;letter-spacing:.12em}
 .ciba-global-panel .ciba-idioma-opcion{font-size:13px!important;min-height:42px!important}
-@media(max-width:600px){.hero-idiomas{top:12px!important;right:12px!important}.ciba-idioma-boton{min-height:42px;padding:0 12px}.ciba-idioma-lista{grid-template-columns:1fr 1fr;right:0;width:min(310px,calc(100vw - 24px))}}
-@media(max-width:360px){.ciba-idioma-lista{grid-template-columns:1fr;width:min(260px,calc(100vw - 24px))}}
-
+@media(max-width:600px){.hero-idiomas{top:12px!important;right:12px!important}.ciba-idioma-boton{min-height:44px;padding:0 10px}.ciba-idioma-lista{grid-template-columns:1fr 1fr;right:0;width:min(330px,calc(100vw - 24px))}}
+@media(max-width:360px){.ciba-idioma-lista{grid-template-columns:1fr;width:min(270px,calc(100vw - 24px))}}
 /* CIBA · ajustes RTL para selector y portada árabe */
 html[dir="rtl"] .ciba-idioma-lista{direction:ltr}
-html[dir="rtl"] .ciba-idioma-enlace{direction:auto;text-align:start}
+html[dir="rtl"] .ciba-idioma-enlace[lang="ar"]{direction:rtl;text-align:right}
+html[dir="rtl"] .ciba-idioma-codigo-lista{direction:ltr}
 html[dir="rtl"] .ciba-idioma-boton{direction:rtl}
 html[dir="rtl"] .hero-idiomas{direction:rtl}

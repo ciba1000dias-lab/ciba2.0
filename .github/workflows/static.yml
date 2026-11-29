@@ -60,7 +60,7 @@ jobs:
             mkdir -p "dist/$lang"
             cp "$lang/index.html" "dist/$lang/index.html"
           done
-          for lang in fr ru ht ar; do
+          for lang in fr ru ht ar qu gn nah; do
             mkdir -p "dist/$lang/under-construction"
             cp "$lang/under-construction/index.html" "dist/$lang/under-construction/index.html"
           done

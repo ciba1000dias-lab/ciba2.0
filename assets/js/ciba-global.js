@@ -20,16 +20,16 @@
 
   // CIBA · selector universal de idiomas (10 ediciones y estados transparentes).
   const idiomasCiba = [
-    {"code":"es","name":"Español","native":"Español","path":"index.html","state":"Portada principal"},
-    {"code":"en","name":"Inglés","native":"English","path":"en/index.html","state":"Portada localizada"},
-    {"code":"pt","name":"Portugués","native":"Português","path":"pt/index.html","state":"Portada localizada"},
-    {"code":"fr","name":"Francés","native":"Français","path":"fr/index.html","state":"Portada localizada · revisión pendiente"},
-    {"code":"ru","name":"Ruso","native":"Русский","path":"ru/index.html","state":"Portada localizada · revisión pendiente"},
-    {"code":"ht","name":"Criollo haitiano","native":"Kreyòl ayisyen","path":"ht/index.html","state":"Portada localizada · revisión pendiente"},
-    {"code":"ar","name":"Árabe","native":"العربية","path":"ar/index.html","state":"Portada localizada · RTL · revisión pendiente"},
-    {"code":"qu","name":"Quechua","native":"Runa Simi","path":"qu/index.html","state":"Co-creación comunitaria · variedad por acordar"},
-    {"code":"gn","name":"Guaraní","native":"Avañe’ẽ","path":"gn/index.html","state":"Co-creación comunitaria · variedad por acordar"},
-    {"code":"nah","name":"Náhuatl","native":"Nāhuatlahtōlli","path":"nah/index.html","state":"Co-creación comunitaria · variante por acordar"}
+    {code:"es",name:"Español",native:"Español",path:"index.html",state:"Edición principal"},
+    {code:"en",name:"Inglés",native:"English",path:"en/index.html",state:"Portada localizada"},
+    {code:"pt",name:"Portugués",native:"Português",path:"pt/index.html",state:"Portada localizada"},
+    {code:"fr",name:"Francés",native:"Français",path:"fr/index.html",state:"Portada localizada · revisión lingüística pendiente"},
+    {code:"ru",name:"Ruso",native:"Русский",path:"ru/index.html",state:"Portada localizada · revisión lingüística pendiente"},
+    {code:"ht",name:"Criollo haitiano",native:"Kreyòl ayisyen",path:"ht/index.html",state:"Portada localizada · revisión lingüística pendiente"},
+    {code:"ar",name:"Árabe",native:"العربية",path:"ar/index.html",state:"Portada localizada · revisión lingüística pendiente"},
+    {code:"qu",name:"Quechua sureño",native:"Runasimi · Cusco-Collao",path:"qu/index.html",state:"Edición piloto bilingüe · revisión comunitaria pendiente"},
+    {code:"gn",name:"Guaraní paraguayo",native:"Avañe’ẽ",path:"gn/index.html",state:"Edición piloto bilingüe · revisión comunitaria pendiente"},
+    {code:"nah",name:"Náhuatl de la Huasteca",native:"Nawatlahtolli",path:"nah/index.html",state:"Edición piloto bilingüe · revisión comunitaria pendiente"}
   ];
   const textosSelectorIdiomas = {
     es:{menu:"Idioma",boton:"Idioma",aria:"Selector de idioma"},
@@ -43,15 +43,29 @@
     gn:{menu:"Ñe’ẽ",boton:"Ñe’ẽ",aria:"Ñe’ẽ poravo"},
     nah:{menu:"Tlahtolli",boton:"Tlahtolli",aria:"Tlahtolli tlapehpenilistli"}
   };
+  const textosMenuCiba = {
+    es:{open:"Abrir menú de navegación",close:"Cerrar menú de navegación",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Crianza","Informática","Bienestar","Acompañamiento"],other:"Otras secciones",language:"Idioma"},
+    en:{open:"Open navigation menu",close:"Close navigation menu",label:"Main navigation",home:"⌂ CIBA home",resources:"☆ Useful resources",explore:"Explore CIBA",pillars:["Parenting","Digital literacy","Wellbeing","Family support"],other:"Other sections · In translation",language:"Language"},
+    pt:{open:"Abrir menu de navegação",close:"Fechar menu de navegação",label:"Navegação principal",home:"⌂ Início CIBA",resources:"☆ Recursos úteis",explore:"Explore a CIBA",pillars:["Parentalidade","Informação digital","Bem-estar","Acompanhamento"],other:"Outras seções · Em tradução",language:"Idioma"},
+    fr:{open:"Ouvrir le menu",close:"Fermer le menu",label:"Navigation principale",home:"⌂ Accueil CIBA",resources:"☆ Ressources utiles",explore:"Explorer CIBA",pillars:["Parentalité","Culture numérique","Bien-être","Accompagnement"],other:"Autres rubriques · En traduction",language:"Langue"},
+    ru:{open:"Открыть меню",close:"Закрыть меню",label:"Главная навигация",home:"⌂ Главная CIBA",resources:"☆ Полезные материалы",explore:"Разделы CIBA",pillars:["Родительство","Цифровая грамотность","Благополучие","Поддержка"],other:"Другие разделы · Перевод готовится",language:"Язык"},
+    ht:{open:"Louvri meni an",close:"Fèmen meni an",label:"Navigasyon prensipal",home:"⌂ Paj dakèy CIBA",resources:"☆ Resous itil",explore:"Dekouvri CIBA",pillars:["Paran ak timoun","Konpetans dijital","Byennèt","Akonpayman"],other:"Lòt seksyon · Tradiksyon ap fèt",language:"Lang"},
+    ar:{open:"فتح القائمة",close:"إغلاق القائمة",label:"التنقل الرئيسي",home:"⌂ الصفحة الرئيسية لـ CIBA",resources:"☆ موارد مفيدة",explore:"استكشفوا CIBA",pillars:["التربية الوالدية","الثقافة الرقمية","العافية","المساندة"],other:"أقسام أخرى · الترجمة قيد الإعداد",language:"اللغة"},
+    qu:{open:"Abrir menú",close:"Cerrar menú",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Wawakuna · Crianza","Yachay digital · Informática","Allin kawsay · Bienestar","Ayllu · Acompañamiento"],other:"Otras secciones",language:"Simi · Idioma"},
+    gn:{open:"Abrir menú",close:"Cerrar menú",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Mitã · Crianza","Tekombo’e · Educación","Teko porã · Bienestar","Ñopytyvõ · Apoyo"],other:"Otras secciones",language:"Ñe’ẽ · Idioma"},
+    nah:{open:"Abrir menú",close:"Cerrar menú",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Crianza · Mitã","Informática","Bienestar","Acompañamiento"],other:"Otras secciones",language:"Nawatlahtolli"}
+  };
   const idiomaActual = (document.documentElement.lang || "es").toLowerCase();
   const textoSelectorActual = textosSelectorIdiomas[idiomaActual] || textosSelectorIdiomas.es;
-  function agregarIdiomasMenu(panel, encabezado = "🌐 " + textoSelectorActual.menu) {
+  const datosIdiomaActual = idiomasCiba.find(item => item.code === idiomaActual) || idiomasCiba[0];
+
+  function agregarIdiomasMenu(panel, encabezado = textoSelectorActual.menu) {
     panel.appendChild(elemento("div","ciba-global-enlace ciba-global-superseccion",encabezado));
     idiomasCiba.forEach(idioma => {
       const item = enlace(new URL(idioma.path, RAIZ).href, idioma.native + " · " + idioma.code.toUpperCase(), "ciba-global-enlace ciba-global-subenlace ciba-idioma-opcion");
       item.lang = idioma.code;
-      if (idioma.code === "ar") item.dir = "rtl";
       item.title = idioma.state;
+      if (idioma.code === "ar") item.dir = "rtl";
       if (idioma.code === idiomaActual) item.setAttribute("aria-current","page");
       panel.appendChild(item);
     });
@@ -63,15 +77,25 @@
     nav.dataset.cibaActualizado = "true";
     nav.setAttribute("aria-label",textoSelectorActual.aria);
     nav.replaceChildren();
+
     const details = elemento("details","ciba-idioma-selector");
-    const summary = elemento("summary","ciba-idioma-boton","🌐 " + textoSelectorActual.boton);
+    const summary = elemento("summary","ciba-idioma-boton");
+    summary.innerHTML = '<svg class="ciba-idioma-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.1"></circle><path d="M2.9 12h18.2M12 2.9c2.4 2.5 3.6 5.5 3.6 9.1s-1.2 6.6-3.6 9.1c-2.4-2.5-3.6-5.5-3.6-9.1s1.2-6.6 3.6-9.1Z"></path></svg><span class="ciba-idioma-etiqueta"></span><span class="ciba-idioma-codigo"></span><span class="ciba-idioma-flecha" aria-hidden="true">⌄</span>';
+    summary.querySelector(".ciba-idioma-etiqueta").textContent = datosIdiomaActual.native;
+    summary.querySelector(".ciba-idioma-codigo").textContent = idiomaActual.toUpperCase();
     summary.setAttribute("aria-label",textoSelectorActual.aria);
+
     const lista = elemento("div","ciba-idioma-lista");
+    const titulo = elemento("div","ciba-idioma-lista-titulo",textoSelectorActual.menu);
+    lista.appendChild(titulo);
     idiomasCiba.forEach(idioma => {
-      const a = enlace(new URL(idioma.path, RAIZ).href, idioma.native + " · " + idioma.code.toUpperCase(), "ciba-idioma-enlace");
+      const a = enlace(new URL(idioma.path, RAIZ).href, "", "ciba-idioma-enlace");
       a.lang = idioma.code;
-      if (idioma.code === "ar") a.dir = "rtl";
       a.title = idioma.state;
+      if (idioma.code === "ar") a.dir = "rtl";
+      const nombre = elemento("span","ciba-idioma-nombre",idioma.native);
+      const codigo = elemento("span","ciba-idioma-codigo-lista",idioma.code.toUpperCase());
+      a.append(nombre,codigo);
       if (idioma.code === idiomaActual) a.setAttribute("aria-current","page");
       lista.appendChild(a);
     });
@@ -123,7 +147,7 @@
 
   function esPortada() {
     const actual = window.location.pathname.replace(/index\.html$/, '');
-    return actual === RAIZ.pathname || /\/(?:en|pt)\/(?:under-construction|em-construcao)?\/?$/.test(actual);
+    return actual === RAIZ.pathname || /\/(?:en|pt|fr|ru|ht|ar|qu|gn|nah)\/(?:under-construction|em-construcao)?\/?$/.test(actual);
   }
 
   function cargarEstilos() {
@@ -186,11 +210,10 @@
     actualizarVisibilidadBuscador();
     panel.classList.remove('abierto');
     panel.setAttribute('aria-hidden', 'true');
-    const idioma = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
+    const textos = textosMenuCiba[idiomaActual] || textosMenuCiba.es;
     boton.setAttribute('aria-expanded', 'false');
     boton.setAttribute('aria-label',
-      idioma === 'en' ? 'Open navigation menu' :
-      idioma === 'pt' ? 'Abrir menu de navegação' : 'Abrir menú de navegación');
+      textos.open);
   }
 
   let secuenciaSubmenusPreparacion = 0;
@@ -325,50 +348,35 @@
 
     // Localized homepage navigation: all untranslated sections lead to the
     // matching language notice instead of exposing Spanish-only destinations.
-    const idiomaEdicion = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
-    if (idiomaEdicion) {
-      const ingles = idiomaEdicion === 'en';
-      const inicioLocal = new URL(idiomaEdicion + '/index.html', RAIZ).href;
-      const avisoLocal = new URL(ingles ? 'en/under-construction/' : 'pt/em-construcao/', RAIZ).href;
-      panel.setAttribute('aria-label', ingles ? 'Main navigation' : 'Navegação principal');
-      boton.setAttribute('aria-label', ingles ? 'Open navigation menu' : 'Abrir menu de navegação');
-      panel.appendChild(enlace(inicioLocal, ingles ? '⌂ CIBA home' : '⌂ Início CIBA', 'ciba-global-enlace ciba-global-acceso-principal'));
-      panel.appendChild(enlace(inicioLocal + '#recursos-destacados', ingles ? '☆ Useful resources' : '☆ Recursos úteis', 'ciba-global-enlace ciba-global-acceso-principal'));
-      panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Explore CIBA' : 'Explore a CIBA'));
-      const rotulos = ingles
-        ? ['Parenting','Digital literacy','Wellbeing','Family support']
-        : ['Parentalidade','Informação digital','Bem-estar','Acompanhamento'];
-      rotulos.forEach(rotulo => panel.appendChild(enlace(avisoLocal, rotulo, 'ciba-global-enlace ciba-global-subenlace')));
-      panel.appendChild(enlace(avisoLocal, ingles ? 'Other sections · In translation' : 'Outras seções · Em tradução', 'ciba-global-enlace ciba-global-subenlace'));
-      panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Language' : 'Idioma'));
-      agregarIdiomasMenu(panel);
-      boton.addEventListener('click', () => {
-        const abierto = panel.classList.toggle('abierto');
-        menuAbierto = abierto;
+    const idiomaEdicion = (document.documentElement.lang || "es").toLowerCase();
+    if (idiomaEdicion !== "es" && idiomasCiba.some(item => item.code === idiomaEdicion)) {
+      const textos = textosMenuCiba[idiomaEdicion] || textosMenuCiba.es;
+      const inicioLocal = new URL(idiomaEdicion + "/index.html", RAIZ).href;
+      const avisoLocal = new URL(idiomaEdicion === "pt" ? "pt/em-construcao/" : idiomaEdicion + "/under-construction/", RAIZ).href;
+      panel.setAttribute("aria-label",textos.label);
+      boton.setAttribute("aria-label",textos.open);
+      panel.appendChild(enlace(inicioLocal,textos.home,"ciba-global-enlace ciba-global-acceso-principal"));
+      panel.appendChild(enlace(inicioLocal + "#recursos-destacados",textos.resources,"ciba-global-enlace ciba-global-acceso-principal"));
+      panel.appendChild(elemento("div","ciba-global-enlace ciba-global-superseccion",textos.explore));
+      textos.pillars.forEach(rotulo => panel.appendChild(enlace(avisoLocal,rotulo,"ciba-global-enlace ciba-global-subenlace")));
+      panel.appendChild(enlace(avisoLocal,textos.other,"ciba-global-enlace ciba-global-subenlace"));
+      agregarIdiomasMenu(panel,textos.language);
+      boton.addEventListener("click",() => {
+        const abierto=panel.classList.toggle("abierto");
+        menuAbierto=abierto;
         actualizarVisibilidadBuscador();
-        panel.setAttribute('aria-hidden', String(!abierto));
-        boton.setAttribute('aria-expanded', String(abierto));
-        boton.setAttribute('aria-label', abierto
-          ? (ingles ? 'Close navigation menu' : 'Fechar menu de navegação')
-          : (ingles ? 'Open navigation menu' : 'Abrir menu de navegação'));
+        panel.setAttribute("aria-hidden",String(!abierto));
+        boton.setAttribute("aria-expanded",String(abierto));
+        boton.setAttribute("aria-label",abierto?textos.close:textos.open);
       });
-      panel.addEventListener('click', evento => {
-        if (evento.target.closest('a')) cerrarMenu(panel, boton);
-      });
-      document.addEventListener('click', evento => {
-        if (!contenedor.contains(evento.target) && !panel.contains(evento.target)) cerrarMenu(panel, boton);
-      });
-      document.addEventListener('keydown', evento => {
-        if (evento.key === 'Escape' && panel.classList.contains('abierto')) {
-          cerrarMenu(panel, boton);
-          boton.focus();
-        }
-      });
+      panel.addEventListener("click",evento=>{if(evento.target.closest("a"))cerrarMenu(panel,boton);});
+      document.addEventListener("click",evento=>{if(!contenedor.contains(evento.target)&&!panel.contains(evento.target))cerrarMenu(panel,boton);});
+      document.addEventListener("keydown",evento=>{if(evento.key==="Escape"&&panel.classList.contains("abierto")){cerrarMenu(panel,boton);boton.focus();}});
       contenedor.appendChild(boton);
-      if (cabeceraGlobal) cabeceraGlobal.prepend(contenedor);
-      else {
-        const barraPortada = document.querySelector('header.cabecera .barra');
-        if (barraPortada) barraPortada.prepend(contenedor);
+      if(cabeceraGlobal)cabeceraGlobal.prepend(contenedor);
+      else{
+        const barraPortada=document.querySelector("header.cabecera .barra");
+        if(barraPortada)barraPortada.prepend(contenedor);
         else document.body.appendChild(contenedor);
       }
       document.body.appendChild(panel);
@@ -923,9 +931,21 @@
   }
 
   function crearBuscador() {
-    const idiomaBuscador = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
-    const inglesBuscador = idiomaBuscador === 'en';
-    const portuguesBuscador = idiomaBuscador === 'pt';
+    const idiomaBuscador = (document.documentElement.lang || "es").toLowerCase();
+    const textosBusqueda = {
+      es:{open:"Abrir buscador ancestral de CIBA",button:"CONSULTAR CIBA",aria:"Buscador de CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: boniato, cólicos, gripe, mocos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Este es un buscador simple por palabras clave. Escribe una o varias palabras; no redactes una oración ni una pregunta.",examples:"Ejemplos: boniato · cólicos · gripe · mocos",unavailable:"La búsqueda de contenidos se está traduciendo y revisando para esta edición."},
+      en:{open:"Open CIBA search",button:"SEARCH CIBA",aria:"CIBA search",title:"Explore CIBA",close:"Close search",placeholder:"E.g. feeding, sleep, fever, cough",input:"Search CIBA by keywords",search:"SEARCH",help:"This is a simple keyword search. Enter one or more words rather than a full question.",examples:"Examples: feeding · colic · fever · cough",unavailable:"The keyword library is being translated and reviewed for this edition."},
+      pt:{open:"Abrir pesquisa da CIBA",button:"PESQUISAR CIBA",aria:"Pesquisa da CIBA",title:"Explore a CIBA",close:"Fechar pesquisa",placeholder:"Ex.: alimentação, sono, febre, tosse",input:"Pesquisar na CIBA por palavras-chave",search:"PESQUISAR",help:"Esta é uma pesquisa simples por palavras-chave. Digite uma ou mais palavras, não uma frase ou pergunta.",examples:"Exemplos: alimentação · cólicas · febre · tosse",unavailable:"A biblioteca de pesquisa está sendo traduzida e revisada para esta edição."},
+      fr:{open:"Ouvrir la recherche CIBA",button:"RECHERCHER CIBA",aria:"Recherche CIBA",title:"Explorer CIBA",close:"Fermer la recherche",placeholder:"Ex. : alimentation, sommeil, fièvre, toux",input:"Rechercher dans CIBA par mots-clés",search:"RECHERCHER",help:"Recherche simple par mots-clés : saisissez un ou plusieurs mots, pas une question complète.",examples:"Exemples : alimentation · coliques · fièvre · toux",unavailable:"La bibliothèque de recherche est en cours de traduction et de révision pour cette édition."},
+      ru:{open:"Открыть поиск CIBA",button:"ПОИСК CIBA",aria:"Поиск CIBA",title:"Разделы CIBA",close:"Закрыть поиск",placeholder:"Например: питание, сон, температура, кашель",input:"Поиск по ключевым словам CIBA",search:"ПОИСК",help:"Простой поиск по ключевым словам. Введите одно или несколько слов, а не целый вопрос.",examples:"Примеры: питание · колики · температура · кашель",unavailable:"Поисковая библиотека переводится и проверяется для этой языковой версии."},
+      ht:{open:"Louvri rechèch CIBA",button:"CHÈCHE NAN CIBA",aria:"Rechèch CIBA",title:"Dekouvri CIBA",close:"Fèmen rechèch la",placeholder:"Egzanp: manje, dòmi, lafyèv, tous",input:"Chèche nan CIBA avèk mo kle",search:"CHÈCHE",help:"Sa a se yon rechèch senp ak mo kle. Ekri youn oswa plizyè mo, pa yon kesyon antye.",examples:"Egzanp: manje · kolik · lafyèv · tous",unavailable:"N ap tradui epi revize bibliyotèk rechèch la pou edisyon sa a."},
+      ar:{open:"فتح بحث CIBA",button:"ابحثوا في CIBA",aria:"بحث CIBA",title:"استكشفوا CIBA",close:"إغلاق البحث",placeholder:"مثال: التغذية، النوم، الحمى، السعال",input:"البحث في CIBA باستخدام الكلمات المفتاحية",search:"بحث",help:"بحث بسيط بالكلمات المفتاحية. اكتبوا كلمة أو أكثر بدلًا من سؤال كامل.",examples:"أمثلة: التغذية · المغص · الحمى · السعال",unavailable:"تجري ترجمة مكتبة البحث ومراجعتها لهذه النسخة."},
+      qu:{open:"Abrir buscador CIBA",button:"CONSULTAR CIBA",aria:"Buscador CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: alimentación, sueño, fiebre, tos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Buscador por palabras clave en español mientras se prepara la revisión en Runasimi.",examples:"Ejemplos: alimentación · sueño · fiebre · tos",unavailable:"La biblioteca de búsqueda aún no está traducida al quechua sureño."},
+      gn:{open:"Abrir buscador CIBA",button:"CONSULTAR CIBA",aria:"Buscador CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: alimentación, sueño, fiebre, tos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Buscador por palabras clave en español mientras se prepara la revisión en Avañe’ẽ.",examples:"Ejemplos: alimentación · sueño · fiebre · tos",unavailable:"La biblioteca de búsqueda aún no está traducida al guaraní paraguayo."},
+      nah:{open:"Abrir buscador CIBA",button:"CONSULTAR CIBA",aria:"Buscador CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: alimentación, sueño, fiebre, tos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Buscador por palabras clave en español mientras se prepara la revisión en Nawatlahtolli.",examples:"Ejemplos: alimentación · sueño · fiebre · tos",unavailable:"La biblioteca de búsqueda aún no está traducida al náhuatl de la Huasteca."}
+    };
+    const t = textosBusqueda[idiomaBuscador] || textosBusqueda.es;
+
     // El oráculo flotante está disponible en portada y páginas interiores.
     // La portada conserva además su buscador integrado como vía alternativa.
     if (document.querySelector('.ciba-global-buscador')) return;
@@ -943,7 +963,7 @@
     boton.type = 'button';
     boton.setAttribute(
       'aria-label',
-      (inglesBuscador ? 'Open CIBA search' : portuguesBuscador ? 'Abrir pesquisa da CIBA' : 'Abrir buscador ancestral de CIBA')
+      t.open
     );
     boton.setAttribute('aria-expanded', 'false');
     boton.setAttribute(
@@ -981,7 +1001,7 @@
     const etiqueta = elemento(
       'span',
       'ciba-global-etiqueta',
-      (inglesBuscador ? 'SEARCH CIBA' : portuguesBuscador ? 'PESQUISAR CIBA' : 'CONSULTAR CIBA')
+      t.button
     );
 
     const panel = elemento(
@@ -992,7 +1012,7 @@
     panel.id = 'ciba-busqueda-panel';
     panel.setAttribute(
       'aria-label',
-      (inglesBuscador ? 'CIBA search' : portuguesBuscador ? 'Pesquisa da CIBA' : 'Buscador de CIBA')
+      t.aria
     );
 
     const cabecera = elemento(
@@ -1003,7 +1023,7 @@
     const titulo = elemento(
       'h2',
       'ciba-global-busqueda-titulo',
-      (inglesBuscador ? 'Explore CIBA' : portuguesBuscador ? 'Explore a CIBA' : 'Explora CIBA')
+      t.title
     );
 
     const cerrar = elemento(
@@ -1015,7 +1035,7 @@
     cerrar.type = 'button';
     cerrar.setAttribute(
       'aria-label',
-      (inglesBuscador ? 'Close search' : portuguesBuscador ? 'Fechar pesquisa' : 'Cerrar buscador')
+      t.close
     );
 
     cabecera.append(titulo, cerrar);
@@ -1031,10 +1051,10 @@
     );
 
     entrada.type = 'search';
-    entrada.placeholder = (inglesBuscador ? 'E.g. feeding, sleep, fever, cough' : portuguesBuscador ? 'Ex.: alimentação, sono, febre, tosse' : 'Ej.: boniato, cólicos, gripe, mocos');
+    entrada.placeholder = t.placeholder;
     entrada.setAttribute(
       'aria-label',
-      (inglesBuscador ? 'Search CIBA by keywords' : portuguesBuscador ? 'Pesquisar na CIBA por palavras-chave' : 'Buscar en CIBA por palabras clave')
+      t.input
     );
     entrada.setAttribute('aria-describedby', 'ciba-oraculo-ayuda');
     entrada.autocomplete = 'off';
@@ -1043,7 +1063,7 @@
     const enviar = elemento(
       'button',
       'ciba-global-enviar',
-      (inglesBuscador ? 'SEARCH' : portuguesBuscador ? 'PESQUISAR' : 'BUSCAR')
+      t.search
     );
 
     enviar.type = 'submit';
@@ -1059,13 +1079,13 @@
     const ayuda = elemento(
       'p',
       'ciba-global-busqueda-ayuda',
-      (inglesBuscador ? 'This is a simple keyword search. Enter one or more words rather than a full question.' : portuguesBuscador ? 'Esta é uma pesquisa simples por palavras-chave. Digite uma ou mais palavras, não uma frase ou pergunta.' : 'Este es un buscador simple por palabras clave. Escribe solo una o varias palabras; no redactes una oración ni una pregunta.')
+      t.help
     );
     ayuda.id = 'ciba-oraculo-ayuda';
     const ejemplos = elemento(
       'p',
       'ciba-global-busqueda-ejemplos',
-      (inglesBuscador ? 'Examples: feeding · colic · fever · cough' : portuguesBuscador ? 'Exemplos: alimentação · cólicas · febre · tosse' : 'Ejemplos: Boniato · cólicos · gripe · mocos')
+      t.examples
     );
 
     panel.append(cabecera, ayuda, ejemplos, formulario, resultados);
@@ -1096,9 +1116,9 @@
       'submit',
       async (evento) => {
         evento.preventDefault();
-        if (idiomaBuscador) {
+        if (idiomaBuscador !== 'es') {
           resultados.replaceChildren(elemento('p','ciba-global-mensaje',
-            inglesBuscador ? 'The keyword library is being translated and reviewed for this edition.' : 'A biblioteca de pesquisa está sendo traduzida e revisada para esta edição.'));
+            t.unavailable));
           return;
         }
 
