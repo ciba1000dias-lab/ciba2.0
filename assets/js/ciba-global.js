@@ -19,40 +19,65 @@
   let transicionActiva = false;
 
   // CIBA · selector universal de idiomas (10 ediciones y estados transparentes).
-  const idiomasCiba = [{"code":"es","name":"Español","native":"Español","path":"index.html","state":"Disponible"},{"code":"en","name":"Inglés","native":"English","path":"en/index.html","state":"Disponible"},{"code":"pt","name":"Portugués","native":"Português","path":"pt/index.html","state":"Disponible"},{"code":"ht","name":"Criollo haitiano","native":"Kreyòl ayisyen","path":"ht/index.html","state":"Portada inicial · revisión"},{"code":"fr","name":"Francés","native":"Français","path":"fr/index.html","state":"Portada inicial · revisión"},{"code":"ar","name":"Árabe","native":"العربية","path":"ar/index.html","state":"Portada inicial · revisión"},{"code":"ru","name":"Ruso","native":"Русский","path":"ru/index.html","state":"Portada inicial · revisión"},{"code":"qu","name":"Quechua","native":"Runa Simi","path":"qu/index.html","state":"Co-creación comunitaria"},{"code":"gn","name":"Guaraní","native":"Avañe’ẽ","path":"gn/index.html","state":"Co-creación comunitaria"},{"code":"nah","name":"Náhuatl","native":"Nāhuatlahtōlli","path":"nah/index.html","state":"Co-creación comunitaria"}];
-  function agregarIdiomasMenu(panel, encabezado = '🌐 Idioma / Language') {
-    panel.appendChild(elemento('div','ciba-global-enlace ciba-global-superseccion',encabezado));
+  const idiomasCiba = [
+    {"code":"es","name":"Español","native":"Español","path":"index.html","state":"Portada principal"},
+    {"code":"en","name":"Inglés","native":"English","path":"en/index.html","state":"Portada localizada"},
+    {"code":"pt","name":"Portugués","native":"Português","path":"pt/index.html","state":"Portada localizada"},
+    {"code":"fr","name":"Francés","native":"Français","path":"fr/index.html","state":"Portada localizada · revisión pendiente"},
+    {"code":"ru","name":"Ruso","native":"Русский","path":"ru/index.html","state":"Portada localizada · revisión pendiente"},
+    {"code":"ht","name":"Criollo haitiano","native":"Kreyòl ayisyen","path":"ht/index.html","state":"Portada localizada · revisión pendiente"},
+    {"code":"ar","name":"Árabe","native":"العربية","path":"ar/index.html","state":"Portada localizada · RTL · revisión pendiente"},
+    {"code":"qu","name":"Quechua","native":"Runa Simi","path":"qu/index.html","state":"Co-creación comunitaria · variedad por acordar"},
+    {"code":"gn","name":"Guaraní","native":"Avañe’ẽ","path":"gn/index.html","state":"Co-creación comunitaria · variedad por acordar"},
+    {"code":"nah","name":"Náhuatl","native":"Nāhuatlahtōlli","path":"nah/index.html","state":"Co-creación comunitaria · variante por acordar"}
+  ];
+  const textosSelectorIdiomas = {
+    es:{menu:"Idioma",boton:"Idioma",aria:"Selector de idioma"},
+    en:{menu:"Language",boton:"Language",aria:"Language selector"},
+    pt:{menu:"Idioma",boton:"Idioma",aria:"Seletor de idioma"},
+    fr:{menu:"Langue",boton:"Langue",aria:"Sélecteur de langue"},
+    ru:{menu:"Язык",boton:"Язык",aria:"Выбор языка"},
+    ht:{menu:"Lang",boton:"Lang",aria:"Chwazi lang"},
+    ar:{menu:"اللغة",boton:"اللغة",aria:"اختيار اللغة"},
+    qu:{menu:"Simi",boton:"Simi",aria:"Simi akllay"},
+    gn:{menu:"Ñe’ẽ",boton:"Ñe’ẽ",aria:"Ñe’ẽ poravo"},
+    nah:{menu:"Tlahtolli",boton:"Tlahtolli",aria:"Tlahtolli tlapehpenilistli"}
+  };
+  const idiomaActual = (document.documentElement.lang || "es").toLowerCase();
+  const textoSelectorActual = textosSelectorIdiomas[idiomaActual] || textosSelectorIdiomas.es;
+  function agregarIdiomasMenu(panel, encabezado = "🌐 " + textoSelectorActual.menu) {
+    panel.appendChild(elemento("div","ciba-global-enlace ciba-global-superseccion",encabezado));
     idiomasCiba.forEach(idioma => {
-      const item = enlace(new URL(idioma.path, RAIZ).href, idioma.native + ' · ' + idioma.code.toUpperCase(), 'ciba-global-enlace ciba-global-subenlace ciba-idioma-opcion');
+      const item = enlace(new URL(idioma.path, RAIZ).href, idioma.native + " · " + idioma.code.toUpperCase(), "ciba-global-enlace ciba-global-subenlace ciba-idioma-opcion");
       item.lang = idioma.code;
-      if (idioma.code === 'ar') item.dir = 'rtl';
+      if (idioma.code === "ar") item.dir = "rtl";
       item.title = idioma.state;
+      if (idioma.code === idiomaActual) item.setAttribute("aria-current","page");
       panel.appendChild(item);
     });
   }
 
   function actualizarSelectorIdiomas() {
-    const nav = document.querySelector('.hero-idiomas');
-    if (!nav || nav.dataset.cibaActualizado === 'true') return;
-    nav.dataset.cibaActualizado = 'true';
-    nav.setAttribute('aria-label','Selector de idioma / Language selector');
+    const nav = document.querySelector(".hero-idiomas");
+    if (!nav || nav.dataset.cibaActualizado === "true") return;
+    nav.dataset.cibaActualizado = "true";
+    nav.setAttribute("aria-label",textoSelectorActual.aria);
     nav.replaceChildren();
-    const details = elemento('details','ciba-idioma-selector');
-    const summary = elemento('summary','ciba-idioma-boton','🌐 Idioma');
-    summary.setAttribute('aria-label','Elegir idioma');
-    const lista = elemento('div','ciba-idioma-lista');
+    const details = elemento("details","ciba-idioma-selector");
+    const summary = elemento("summary","ciba-idioma-boton","🌐 " + textoSelectorActual.boton);
+    summary.setAttribute("aria-label",textoSelectorActual.aria);
+    const lista = elemento("div","ciba-idioma-lista");
     idiomasCiba.forEach(idioma => {
-      const a = enlace(new URL(idioma.path, RAIZ).href, idioma.native + ' · ' + idioma.code.toUpperCase(), 'ciba-idioma-enlace');
+      const a = enlace(new URL(idioma.path, RAIZ).href, idioma.native + " · " + idioma.code.toUpperCase(), "ciba-idioma-enlace");
       a.lang = idioma.code;
-      if (idioma.code === 'ar') a.dir = 'rtl';
+      if (idioma.code === "ar") a.dir = "rtl";
       a.title = idioma.state;
-      if (idioma.code === 'es' && document.documentElement.lang === 'es' || idioma.code === 'en' && document.documentElement.lang === 'en' || idioma.code === 'pt' && document.documentElement.lang === 'pt') a.setAttribute('aria-current','page');
+      if (idioma.code === idiomaActual) a.setAttribute("aria-current","page");
       lista.appendChild(a);
     });
     details.append(summary,lista);
     nav.appendChild(details);
   }
-
 
   function actualizarVisibilidadBuscador() {
     const buscador = document.querySelector('.ciba-global-buscador');
