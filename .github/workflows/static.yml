@@ -60,6 +60,10 @@ jobs:
             mkdir -p "dist/$lang"
             cp "$lang/index.html" "dist/$lang/index.html"
           done
+          for lang in fr ru ht ar; do
+            mkdir -p "dist/$lang/under-construction"
+            cp "$lang/under-construction/index.html" "dist/$lang/under-construction/index.html"
+          done
 
       - name: Publicar la estructura editorial de BIENESTAR para el menú global
         run: |
