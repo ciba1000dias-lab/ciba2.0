@@ -62,7 +62,7 @@
 
   function esPortada() {
     const actual = window.location.pathname.replace(/index\.html$/, '');
-    return actual === RAIZ.pathname;
+    return actual === RAIZ.pathname || /\/(?:en|pt)\/(?:under-construction|em-construcao)?\/?$/.test(actual);
   }
 
   function cargarEstilos() {
@@ -125,8 +125,11 @@
     actualizarVisibilidadBuscador();
     panel.classList.remove('abierto');
     panel.setAttribute('aria-hidden', 'true');
+    const idioma = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
     boton.setAttribute('aria-expanded', 'false');
-    boton.setAttribute('aria-label', 'Abrir menú de navegación');
+    boton.setAttribute('aria-label',
+      idioma === 'en' ? 'Open navigation menu' :
+      idioma === 'pt' ? 'Abrir menu de navegação' : 'Abrir menú de navegación');
   }
 
   let secuenciaSubmenusPreparacion = 0;
@@ -258,6 +261,60 @@
     panel.id = 'ciba-menu-panel';
     panel.setAttribute('aria-label', 'Navegación principal');
     panel.setAttribute('aria-hidden', 'true');
+
+    // Localized homepage navigation: all untranslated sections lead to the
+    // matching language notice instead of exposing Spanish-only destinations.
+    const idiomaEdicion = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
+    if (idiomaEdicion) {
+      const ingles = idiomaEdicion === 'en';
+      const inicioLocal = new URL(idiomaEdicion + '/index.html', RAIZ).href;
+      const avisoLocal = new URL(ingles ? 'en/under-construction/' : 'pt/em-construcao/', RAIZ).href;
+      panel.setAttribute('aria-label', ingles ? 'Main navigation' : 'Navegação principal');
+      boton.setAttribute('aria-label', ingles ? 'Open navigation menu' : 'Abrir menu de navegação');
+      panel.appendChild(enlace(inicioLocal, ingles ? '⌂ CIBA home' : '⌂ Início CIBA', 'ciba-global-enlace ciba-global-acceso-principal'));
+      panel.appendChild(enlace(inicioLocal + '#recursos-destacados', ingles ? '☆ Useful resources' : '☆ Recursos úteis', 'ciba-global-enlace ciba-global-acceso-principal'));
+      panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Explore CIBA' : 'Explore a CIBA'));
+      const rotulos = ingles
+        ? ['Parenting','Digital literacy','Wellbeing','Family support']
+        : ['Parentalidade','Informação digital','Bem-estar','Acompanhamento'];
+      rotulos.forEach(rotulo => panel.appendChild(enlace(avisoLocal, rotulo, 'ciba-global-enlace ciba-global-subenlace')));
+      panel.appendChild(enlace(avisoLocal, ingles ? 'Other sections · In translation' : 'Outras seções · Em tradução', 'ciba-global-enlace ciba-global-subenlace'));
+      panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Language' : 'Idioma'));
+      panel.appendChild(enlace(new URL('index.html', RAIZ).href, 'Español · ES', 'ciba-global-enlace ciba-global-subenlace'));
+      panel.appendChild(enlace(new URL('en/index.html', RAIZ).href, 'English · EN', 'ciba-global-enlace ciba-global-subenlace'));
+      panel.appendChild(enlace(new URL('pt/index.html', RAIZ).href, 'Português · PT', 'ciba-global-enlace ciba-global-subenlace'));
+      boton.addEventListener('click', () => {
+        const abierto = panel.classList.toggle('abierto');
+        menuAbierto = abierto;
+        actualizarVisibilidadBuscador();
+        panel.setAttribute('aria-hidden', String(!abierto));
+        boton.setAttribute('aria-expanded', String(abierto));
+        boton.setAttribute('aria-label', abierto
+          ? (ingles ? 'Close navigation menu' : 'Fechar menu de navegação')
+          : (ingles ? 'Open navigation menu' : 'Abrir menu de navegação'));
+      });
+      panel.addEventListener('click', evento => {
+        if (evento.target.closest('a')) cerrarMenu(panel, boton);
+      });
+      document.addEventListener('click', evento => {
+        if (!contenedor.contains(evento.target) && !panel.contains(evento.target)) cerrarMenu(panel, boton);
+      });
+      document.addEventListener('keydown', evento => {
+        if (evento.key === 'Escape' && panel.classList.contains('abierto')) {
+          cerrarMenu(panel, boton);
+          boton.focus();
+        }
+      });
+      contenedor.appendChild(boton);
+      if (cabeceraGlobal) cabeceraGlobal.prepend(contenedor);
+      else {
+        const barraPortada = document.querySelector('header.cabecera .barra');
+        if (barraPortada) barraPortada.prepend(contenedor);
+        else document.body.appendChild(contenedor);
+      }
+      document.body.appendChild(panel);
+      return;
+    }
 
     // Accesos directos de inicio.
     panel.appendChild(enlace(new URL('index.html', RAIZ).href,'📌 Inicio CIBA','ciba-global-enlace ciba-global-acceso-principal'));
@@ -805,6 +862,9 @@
   }
 
   function crearBuscador() {
+    const idiomaBuscador = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
+    const inglesBuscador = idiomaBuscador === 'en';
+    const portuguesBuscador = idiomaBuscador === 'pt';
     // El oráculo flotante está disponible en portada y páginas interiores.
     // La portada conserva además su buscador integrado como vía alternativa.
     if (document.querySelector('.ciba-global-buscador')) return;
@@ -822,7 +882,7 @@
     boton.type = 'button';
     boton.setAttribute(
       'aria-label',
-      'Abrir buscador ancestral de CIBA'
+      (inglesBuscador ? 'Open CIBA search' : portuguesBuscador ? 'Abrir pesquisa da CIBA' : 'Abrir buscador ancestral de CIBA')
     );
     boton.setAttribute('aria-expanded', 'false');
     boton.setAttribute(
@@ -860,7 +920,7 @@
     const etiqueta = elemento(
       'span',
       'ciba-global-etiqueta',
-      'CONSULTAR CIBA'
+      (inglesBuscador ? 'SEARCH CIBA' : portuguesBuscador ? 'PESQUISAR CIBA' : 'CONSULTAR CIBA')
     );
 
     const panel = elemento(
@@ -871,7 +931,7 @@
     panel.id = 'ciba-busqueda-panel';
     panel.setAttribute(
       'aria-label',
-      'Buscador de CIBA'
+      (inglesBuscador ? 'CIBA search' : portuguesBuscador ? 'Pesquisa da CIBA' : 'Buscador de CIBA')
     );
 
     const cabecera = elemento(
@@ -882,7 +942,7 @@
     const titulo = elemento(
       'h2',
       'ciba-global-busqueda-titulo',
-      'Explora CIBA'
+      (inglesBuscador ? 'Explore CIBA' : portuguesBuscador ? 'Explore a CIBA' : 'Explora CIBA')
     );
 
     const cerrar = elemento(
@@ -894,7 +954,7 @@
     cerrar.type = 'button';
     cerrar.setAttribute(
       'aria-label',
-      'Cerrar buscador'
+      (inglesBuscador ? 'Close search' : portuguesBuscador ? 'Fechar pesquisa' : 'Cerrar buscador')
     );
 
     cabecera.append(titulo, cerrar);
@@ -910,10 +970,10 @@
     );
 
     entrada.type = 'search';
-    entrada.placeholder = 'Ej.: boniato, cólicos, gripe, mocos';
+    entrada.placeholder = (inglesBuscador ? 'E.g. feeding, sleep, fever, cough' : portuguesBuscador ? 'Ex.: alimentação, sono, febre, tosse' : 'Ej.: boniato, cólicos, gripe, mocos');
     entrada.setAttribute(
       'aria-label',
-      'Buscar en CIBA por palabras clave'
+      (inglesBuscador ? 'Search CIBA by keywords' : portuguesBuscador ? 'Pesquisar na CIBA por palavras-chave' : 'Buscar en CIBA por palabras clave')
     );
     entrada.setAttribute('aria-describedby', 'ciba-oraculo-ayuda');
     entrada.autocomplete = 'off';
@@ -922,7 +982,7 @@
     const enviar = elemento(
       'button',
       'ciba-global-enviar',
-      'BUSCAR'
+      (inglesBuscador ? 'SEARCH' : portuguesBuscador ? 'PESQUISAR' : 'BUSCAR')
     );
 
     enviar.type = 'submit';
@@ -938,13 +998,13 @@
     const ayuda = elemento(
       'p',
       'ciba-global-busqueda-ayuda',
-      'Este es un buscador simple por palabras clave. Escribe solo una o varias palabras; no redactes una oración ni una pregunta.'
+      (inglesBuscador ? 'This is a simple keyword search. Enter one or more words rather than a full question.' : portuguesBuscador ? 'Esta é uma pesquisa simples por palavras-chave. Digite uma ou mais palavras, não uma frase ou pergunta.' : 'Este es un buscador simple por palabras clave. Escribe solo una o varias palabras; no redactes una oración ni una pregunta.')
     );
     ayuda.id = 'ciba-oraculo-ayuda';
     const ejemplos = elemento(
       'p',
       'ciba-global-busqueda-ejemplos',
-      'Ejemplos: Boniato · cólicos · gripe · mocos'
+      (inglesBuscador ? 'Examples: feeding · colic · fever · cough' : portuguesBuscador ? 'Exemplos: alimentação · cólicas · febre · tosse' : 'Ejemplos: Boniato · cólicos · gripe · mocos')
     );
 
     panel.append(cabecera, ayuda, ejemplos, formulario, resultados);
@@ -975,6 +1035,11 @@
       'submit',
       async (evento) => {
         evento.preventDefault();
+        if (idiomaBuscador) {
+          resultados.replaceChildren(elemento('p','ciba-global-mensaje',
+            inglesBuscador ? 'The keyword library is being translated and reviewed for this edition.' : 'A biblioteca de pesquisa está sendo traduzida e revisada para esta edição.'));
+          return;
+        }
 
         const consulta = normalizar(entrada.value);
         if (!consulta) return;
