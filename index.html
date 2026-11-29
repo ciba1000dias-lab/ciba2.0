@@ -1534,6 +1534,15 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
  .ciba-espiral,.ciba-aves,.ciba-aves path{animation:none!important;stroke-dashoffset:0!important}
 }
 
+
+/* Selector de idiomas en portada */
+.hero-idiomas{position:absolute;z-index:5;top:24px;right:max(24px,calc((100vw - 1220px)/2));display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid rgba(255,248,235,.42);border-radius:999px;background:rgba(35,49,39,.34);backdrop-filter:blur(10px);color:#fff8eb;font-size:10px;letter-spacing:.08em}
+.hero-idiomas-label{margin-right:3px;color:#f0dfbf;font-weight:700;letter-spacing:.12em}
+.hero-idiomas a{display:inline-flex;min-width:38px;min-height:34px;align-items:center;justify-content:center;padding:0 10px;border-radius:999px;color:#fff8eb;font-weight:800;transition:background .2s,color .2s}
+.hero-idiomas a:hover,.hero-idiomas a:focus-visible{background:#e6c994;color:#173c32;outline-offset:2px}
+.hero-idiomas a[aria-current="page"]{background:rgba(255,248,235,.18);color:#fff}
+@media(max-width:680px){.hero-idiomas{top:14px;right:17px;gap:3px;padding:5px 6px;font-size:9px}.hero-idiomas-label{display:none}.hero-idiomas a{min-width:40px;min-height:36px;padding:0 9px}}
+
 </style>
 </head>
 
@@ -1560,6 +1569,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 
   <main>
 <section class="hero" id="inicio">
+      <nav class="hero-idiomas" aria-label="Seleccionar idioma"><span class="hero-idiomas-label">IDIOMA</span><a href="./" aria-current="page" lang="es" hreflang="es" aria-label="CIBA en español">ES</a><a href="en/" lang="en" hreflang="en" aria-label="CIBA in English">EN</a><a href="pt/" lang="pt" hreflang="pt" aria-label="CIBA em português">PT</a></nav>
       <div class="motivo-fondo" aria-hidden="true"></div>
       <div class="ciba-hero-dibujos" aria-hidden="true">
         <svg class="ciba-espiral ciba-espiral-uno" viewBox="0 0 300 300"><path d="M150 150c-1-18 28-25 40-9 17 23-7 54-34 52-39-2-57-48-35-78 28-38 89-31 112 9 29 50-4 111-57 123-67 15-125-37-123-103 1-74 71-127 143-112"/></svg>
