@@ -1830,3 +1830,54 @@ html[dir="rtl"] .ciba-idioma-enlace[lang="ar"]{direction:rtl;text-align:right}
 html[dir="rtl"] .ciba-idioma-codigo-lista{direction:ltr}
 html[dir="rtl"] .ciba-idioma-boton{direction:rtl}
 html[dir="rtl"] .hero-idiomas{direction:rtl}
+
+
+/* CIBA · acabado editorial plano: sustituye el efecto plástico/volumétrico */
+.ciba-idioma-boton{
+  background:rgba(23,43,39,.42)!important;
+  border:1px solid rgba(245,240,229,.58)!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  transform:none!important;
+}
+.ciba-idioma-boton:hover,
+.ciba-idioma-selector[open] .ciba-idioma-boton{
+  background:#203a33!important;
+  border-color:#d9b878!important;
+  box-shadow:none!important;
+}
+.ciba-idioma-icono{stroke-width:1.45!important}
+.ciba-idioma-flecha{font-size:13px!important}
+.ciba-global-menu-boton{
+  background:#493A32!important;
+  border:1px solid rgba(230,201,142,.48)!important;
+  border-radius:4px!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.ciba-global-menu-boton:hover{
+  background:#665044!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.ciba-global-oraculo{
+  background:#493A32!important;
+  border:1px solid rgba(230,201,142,.65)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.ciba-global-oraculo:hover{box-shadow:none!important}
+.ciba-global-orbita{border-color:rgba(230,201,142,.5)!important}
+.ciba-global-espiral path{filter:none!important}
+.ciba-global-etiqueta{
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .ciba-idioma-boton,.ciba-global-menu-boton{transition:none!important}
+}
