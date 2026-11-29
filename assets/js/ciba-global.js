@@ -43,6 +43,18 @@
     gn:{menu:"Ñe’ẽ",boton:"Ñe’ẽ",aria:"Ñe’ẽ poravo"},
     nah:{menu:"Tlahtolli",boton:"Tlahtolli",aria:"Tlahtolli tlapehpenilistli"}
   };
+  const textosMenuCiba = {
+    es:{open:"Abrir menú de navegación",close:"Cerrar menú de navegación",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Crianza","Informática","Bienestar","Acompañamiento"],other:"Otras secciones",language:"Idioma"},
+    en:{open:"Open navigation menu",close:"Close navigation menu",label:"Main navigation",home:"⌂ CIBA home",resources:"☆ Useful resources",explore:"Explore CIBA",pillars:["Parenting","Digital literacy","Wellbeing","Family support"],other:"Other sections · In translation",language:"Language"},
+    pt:{open:"Abrir menu de navegação",close:"Fechar menu de navegação",label:"Navegação principal",home:"⌂ Início CIBA",resources:"☆ Recursos úteis",explore:"Explore a CIBA",pillars:["Parentalidade","Informação digital","Bem-estar","Acompanhamento"],other:"Outras seções · Em tradução",language:"Idioma"},
+    fr:{open:"Ouvrir le menu",close:"Fermer le menu",label:"Navigation principale",home:"⌂ Accueil CIBA",resources:"☆ Ressources utiles",explore:"Explorer CIBA",pillars:["Parentalité","Culture numérique","Bien-être","Accompagnement"],other:"Autres rubriques · En traduction",language:"Langue"},
+    ru:{open:"Открыть меню",close:"Закрыть меню",label:"Главная навигация",home:"⌂ Главная CIBA",resources:"☆ Полезные материалы",explore:"Разделы CIBA",pillars:["Родительство","Цифровая грамотность","Благополучие","Поддержка"],other:"Другие разделы · Перевод готовится",language:"Язык"},
+    ht:{open:"Louvri meni an",close:"Fèmen meni an",label:"Navigasyon prensipal",home:"⌂ Paj dakèy CIBA",resources:"☆ Resous itil",explore:"Dekouvri CIBA",pillars:["Paran ak timoun","Konpetans dijital","Byennèt","Akonpayman"],other:"Lòt seksyon · Tradiksyon ap fèt",language:"Lang"},
+    ar:{open:"فتح القائمة",close:"إغلاق القائمة",label:"التنقل الرئيسي",home:"⌂ الصفحة الرئيسية لـ CIBA",resources:"☆ موارد مفيدة",explore:"استكشفوا CIBA",pillars:["التربية الوالدية","الثقافة الرقمية","العافية","المساندة"],other:"أقسام أخرى · الترجمة قيد الإعداد",language:"اللغة"},
+    qu:{open:"Abrir menú",close:"Cerrar menú",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Wawakuna · Crianza","Yachay digital · Informática","Allin kawsay · Bienestar","Ayllu · Acompañamiento"],other:"Otras secciones",language:"Simi · Idioma"},
+    gn:{open:"Abrir menú",close:"Cerrar menú",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Mitã · Crianza","Tekombo’e · Educación","Teko porã · Bienestar","Ñopytyvõ · Apoyo"],other:"Otras secciones",language:"Ñe’ẽ · Idioma"},
+    nah:{open:"Abrir menú",close:"Cerrar menú",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Crianza · Mitã","Informática","Bienestar","Acompañamiento"],other:"Otras secciones",language:"Nawatlahtolli"}
+  };
   const idiomaActual = (document.documentElement.lang || "es").toLowerCase();
   const textoSelectorActual = textosSelectorIdiomas[idiomaActual] || textosSelectorIdiomas.es;
   const datosIdiomaActual = idiomasCiba.find(item => item.code === idiomaActual) || idiomasCiba[0];
@@ -135,7 +147,7 @@
 
   function esPortada() {
     const actual = window.location.pathname.replace(/index\.html$/, '');
-    return actual === RAIZ.pathname || /\/(?:en|pt)\/(?:under-construction|em-construcao)?\/?$/.test(actual);
+    return actual === RAIZ.pathname || /\/(?:en|pt|fr|ru|ht|ar|qu|gn|nah)\/(?:under-construction|em-construcao)?\/?$/.test(actual);
   }
 
   function cargarEstilos() {
@@ -198,11 +210,10 @@
     actualizarVisibilidadBuscador();
     panel.classList.remove('abierto');
     panel.setAttribute('aria-hidden', 'true');
-    const idioma = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
+    const textos = textosMenuCiba[idiomaActual] || textosMenuCiba.es;
     boton.setAttribute('aria-expanded', 'false');
     boton.setAttribute('aria-label',
-      idioma === 'en' ? 'Open navigation menu' :
-      idioma === 'pt' ? 'Abrir menu de navegação' : 'Abrir menú de navegación');
+      textos.open);
   }
 
   let secuenciaSubmenusPreparacion = 0;
@@ -337,50 +348,35 @@
 
     // Localized homepage navigation: all untranslated sections lead to the
     // matching language notice instead of exposing Spanish-only destinations.
-    const idiomaEdicion = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
-    if (idiomaEdicion) {
-      const ingles = idiomaEdicion === 'en';
-      const inicioLocal = new URL(idiomaEdicion + '/index.html', RAIZ).href;
-      const avisoLocal = new URL(ingles ? 'en/under-construction/' : 'pt/em-construcao/', RAIZ).href;
-      panel.setAttribute('aria-label', ingles ? 'Main navigation' : 'Navegação principal');
-      boton.setAttribute('aria-label', ingles ? 'Open navigation menu' : 'Abrir menu de navegação');
-      panel.appendChild(enlace(inicioLocal, ingles ? '⌂ CIBA home' : '⌂ Início CIBA', 'ciba-global-enlace ciba-global-acceso-principal'));
-      panel.appendChild(enlace(inicioLocal + '#recursos-destacados', ingles ? '☆ Useful resources' : '☆ Recursos úteis', 'ciba-global-enlace ciba-global-acceso-principal'));
-      panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Explore CIBA' : 'Explore a CIBA'));
-      const rotulos = ingles
-        ? ['Parenting','Digital literacy','Wellbeing','Family support']
-        : ['Parentalidade','Informação digital','Bem-estar','Acompanhamento'];
-      rotulos.forEach(rotulo => panel.appendChild(enlace(avisoLocal, rotulo, 'ciba-global-enlace ciba-global-subenlace')));
-      panel.appendChild(enlace(avisoLocal, ingles ? 'Other sections · In translation' : 'Outras seções · Em tradução', 'ciba-global-enlace ciba-global-subenlace'));
-      panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Language' : 'Idioma'));
-      agregarIdiomasMenu(panel);
-      boton.addEventListener('click', () => {
-        const abierto = panel.classList.toggle('abierto');
-        menuAbierto = abierto;
+    const idiomaEdicion = (document.documentElement.lang || "es").toLowerCase();
+    if (idiomaEdicion !== "es" && idiomasCiba.some(item => item.code === idiomaEdicion)) {
+      const textos = textosMenuCiba[idiomaEdicion] || textosMenuCiba.es;
+      const inicioLocal = new URL(idiomaEdicion + "/index.html", RAIZ).href;
+      const avisoLocal = new URL(idiomaEdicion === "pt" ? "pt/em-construcao/" : idiomaEdicion + "/under-construction/", RAIZ).href;
+      panel.setAttribute("aria-label",textos.label);
+      boton.setAttribute("aria-label",textos.open);
+      panel.appendChild(enlace(inicioLocal,textos.home,"ciba-global-enlace ciba-global-acceso-principal"));
+      panel.appendChild(enlace(inicioLocal + "#recursos-destacados",textos.resources,"ciba-global-enlace ciba-global-acceso-principal"));
+      panel.appendChild(elemento("div","ciba-global-enlace ciba-global-superseccion",textos.explore));
+      textos.pillars.forEach(rotulo => panel.appendChild(enlace(avisoLocal,rotulo,"ciba-global-enlace ciba-global-subenlace")));
+      panel.appendChild(enlace(avisoLocal,textos.other,"ciba-global-enlace ciba-global-subenlace"));
+      agregarIdiomasMenu(panel,textos.language);
+      boton.addEventListener("click",() => {
+        const abierto=panel.classList.toggle("abierto");
+        menuAbierto=abierto;
         actualizarVisibilidadBuscador();
-        panel.setAttribute('aria-hidden', String(!abierto));
-        boton.setAttribute('aria-expanded', String(abierto));
-        boton.setAttribute('aria-label', abierto
-          ? (ingles ? 'Close navigation menu' : 'Fechar menu de navegação')
-          : (ingles ? 'Open navigation menu' : 'Abrir menu de navegação'));
+        panel.setAttribute("aria-hidden",String(!abierto));
+        boton.setAttribute("aria-expanded",String(abierto));
+        boton.setAttribute("aria-label",abierto?textos.close:textos.open);
       });
-      panel.addEventListener('click', evento => {
-        if (evento.target.closest('a')) cerrarMenu(panel, boton);
-      });
-      document.addEventListener('click', evento => {
-        if (!contenedor.contains(evento.target) && !panel.contains(evento.target)) cerrarMenu(panel, boton);
-      });
-      document.addEventListener('keydown', evento => {
-        if (evento.key === 'Escape' && panel.classList.contains('abierto')) {
-          cerrarMenu(panel, boton);
-          boton.focus();
-        }
-      });
+      panel.addEventListener("click",evento=>{if(evento.target.closest("a"))cerrarMenu(panel,boton);});
+      document.addEventListener("click",evento=>{if(!contenedor.contains(evento.target)&&!panel.contains(evento.target))cerrarMenu(panel,boton);});
+      document.addEventListener("keydown",evento=>{if(evento.key==="Escape"&&panel.classList.contains("abierto")){cerrarMenu(panel,boton);boton.focus();}});
       contenedor.appendChild(boton);
-      if (cabeceraGlobal) cabeceraGlobal.prepend(contenedor);
-      else {
-        const barraPortada = document.querySelector('header.cabecera .barra');
-        if (barraPortada) barraPortada.prepend(contenedor);
+      if(cabeceraGlobal)cabeceraGlobal.prepend(contenedor);
+      else{
+        const barraPortada=document.querySelector("header.cabecera .barra");
+        if(barraPortada)barraPortada.prepend(contenedor);
         else document.body.appendChild(contenedor);
       }
       document.body.appendChild(panel);
