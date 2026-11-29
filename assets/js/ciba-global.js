@@ -124,70 +124,12 @@
     menuAbierto = false;
     actualizarVisibilidadBuscador();
     panel.classList.remove('abierto');
-
     panel.setAttribute('aria-hidden', 'true');
-
-    // Ediciones multilingües: conservan el menú global, pero sus rutas aún no
-    // traducidas conducen al aviso localizado, nunca a contenido solo en español.
-    const idiomaEdicion = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
-    if (idiomaEdicion) {
-      const ingles = idiomaEdicion === 'en';
-      const inicioLocal = new URL(idiomaEdicion + '/index.html', RAIZ).href;
-      const avisoLocal = new URL(ingles ? 'en/under-construction/' : 'pt/em-construcao/', RAIZ).href;
-      panel.setAttribute('aria-label', ingles ? 'Main navigation' : 'Navegação principal');
-      boton.setAttribute('aria-label', ingles ? 'Open navigation menu' : 'Abrir menu de navegação');
-      panel.appendChild(enlace(inicioLocal, ingles ? '⌂ CIBA home' : '⌂ Início CIBA', 'ciba-global-enlace ciba-global-acceso-principal'));
-      panel.appendChild(enlace(inicioLocal + '#recursos-destacados', ingles ? '☆ Useful resources' : '☆ Recursos úteis', 'ciba-global-enlace ciba-global-acceso-principal'));
-      const titulo = elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Explore CIBA' : 'Explore a CIBA');
-      panel.appendChild(titulo);
-      const rotulos = ingles
-        ? ['Parenting','Digital literacy','Wellbeing','Family support']
-        : ['Parentalidade','Informação digital','Bem-estar','Acompanhamento'];
-      rotulos.forEach((rotulo, indice) => {
-        const item = enlace(avisoLocal, rotulo, 'ciba-global-enlace ciba-global-subenlace');
-        item.dataset.cibaPillar = String(indice + 1);
-        panel.appendChild(item);
-      });
-      panel.appendChild(enlace(avisoLocal, ingles ? 'All other sections · In translation' : 'Outras seções · Em tradução', 'ciba-global-enlace ciba-global-subenlace'));
-      const langTitle = elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Language' : 'Idioma');
-      panel.appendChild(langTitle);
-      panel.appendChild(enlace(new URL('index.html', RAIZ).href, 'Español · ES', 'ciba-global-enlace ciba-global-subenlace'));
-      panel.appendChild(enlace(new URL('en/index.html', RAIZ).href, 'English · EN', 'ciba-global-enlace ciba-global-subenlace'));
-      panel.appendChild(enlace(new URL('pt/index.html', RAIZ).href, 'Português · PT', 'ciba-global-enlace ciba-global-subenlace'));
-      boton.addEventListener('click', () => {
-        const abierto = panel.classList.toggle('abierto');
-        menuAbierto = abierto;
-        actualizarVisibilidadBuscador();
-        panel.setAttribute('aria-hidden', String(!abierto));
-        boton.setAttribute('aria-expanded', String(abierto));
-        boton.setAttribute('aria-label', abierto
-          ? (ingles ? 'Close navigation menu' : 'Fechar menu de navegação')
-          : (ingles ? 'Open navigation menu' : 'Abrir menu de navegação'));
-      });
-      panel.addEventListener('click', evento => {
-        if (evento.target.closest('a')) {
-          cerrarMenu(panel, boton);
-          boton.setAttribute('aria-label', ingles ? 'Open navigation menu' : 'Abrir menu de navegação');
-        }
-      });
-      document.addEventListener('click', evento => {
-        if (!contenedor.contains(evento.target) && !panel.contains(evento.target)) cerrarMenu(panel, boton);
-      });
-      document.addEventListener('keydown', evento => {
-        if (evento.key === 'Escape' && panel.classList.contains('abierto')) {
-          cerrarMenu(panel, boton);
-          boton.focus();
-        }
-      });
-      contenedor.appendChild(boton);
-      const barraPortada = document.querySelector('header.cabecera .barra');
-      if (barraPortada) barraPortada.prepend(contenedor);
-      else document.body.appendChild(contenedor);
-      document.body.appendChild(panel);
-      return;
-    }
+    const idioma = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
     boton.setAttribute('aria-expanded', 'false');
-    boton.setAttribute('aria-label', 'Abrir menú de navegación');
+    boton.setAttribute('aria-label',
+      idioma === 'en' ? 'Open navigation menu' :
+      idioma === 'pt' ? 'Abrir menu de navegação' : 'Abrir menú de navegación');
   }
 
   let secuenciaSubmenusPreparacion = 0;
@@ -319,6 +261,60 @@
     panel.id = 'ciba-menu-panel';
     panel.setAttribute('aria-label', 'Navegación principal');
     panel.setAttribute('aria-hidden', 'true');
+
+    // Localized homepage navigation: all untranslated sections lead to the
+    // matching language notice instead of exposing Spanish-only destinations.
+    const idiomaEdicion = window.location.pathname.match(/\/(en|pt)\//)?.[1] || '';
+    if (idiomaEdicion) {
+      const ingles = idiomaEdicion === 'en';
+      const inicioLocal = new URL(idiomaEdicion + '/index.html', RAIZ).href;
+      const avisoLocal = new URL(ingles ? 'en/under-construction/' : 'pt/em-construcao/', RAIZ).href;
+      panel.setAttribute('aria-label', ingles ? 'Main navigation' : 'Navegação principal');
+      boton.setAttribute('aria-label', ingles ? 'Open navigation menu' : 'Abrir menu de navegação');
+      panel.appendChild(enlace(inicioLocal, ingles ? '⌂ CIBA home' : '⌂ Início CIBA', 'ciba-global-enlace ciba-global-acceso-principal'));
+      panel.appendChild(enlace(inicioLocal + '#recursos-destacados', ingles ? '☆ Useful resources' : '☆ Recursos úteis', 'ciba-global-enlace ciba-global-acceso-principal'));
+      panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Explore CIBA' : 'Explore a CIBA'));
+      const rotulos = ingles
+        ? ['Parenting','Digital literacy','Wellbeing','Family support']
+        : ['Parentalidade','Informação digital','Bem-estar','Acompanhamento'];
+      rotulos.forEach(rotulo => panel.appendChild(enlace(avisoLocal, rotulo, 'ciba-global-enlace ciba-global-subenlace')));
+      panel.appendChild(enlace(avisoLocal, ingles ? 'Other sections · In translation' : 'Outras seções · Em tradução', 'ciba-global-enlace ciba-global-subenlace'));
+      panel.appendChild(elemento('div', 'ciba-global-enlace ciba-global-superseccion', ingles ? 'Language' : 'Idioma'));
+      panel.appendChild(enlace(new URL('index.html', RAIZ).href, 'Español · ES', 'ciba-global-enlace ciba-global-subenlace'));
+      panel.appendChild(enlace(new URL('en/index.html', RAIZ).href, 'English · EN', 'ciba-global-enlace ciba-global-subenlace'));
+      panel.appendChild(enlace(new URL('pt/index.html', RAIZ).href, 'Português · PT', 'ciba-global-enlace ciba-global-subenlace'));
+      boton.addEventListener('click', () => {
+        const abierto = panel.classList.toggle('abierto');
+        menuAbierto = abierto;
+        actualizarVisibilidadBuscador();
+        panel.setAttribute('aria-hidden', String(!abierto));
+        boton.setAttribute('aria-expanded', String(abierto));
+        boton.setAttribute('aria-label', abierto
+          ? (ingles ? 'Close navigation menu' : 'Fechar menu de navegação')
+          : (ingles ? 'Open navigation menu' : 'Abrir menu de navegação'));
+      });
+      panel.addEventListener('click', evento => {
+        if (evento.target.closest('a')) cerrarMenu(panel, boton);
+      });
+      document.addEventListener('click', evento => {
+        if (!contenedor.contains(evento.target) && !panel.contains(evento.target)) cerrarMenu(panel, boton);
+      });
+      document.addEventListener('keydown', evento => {
+        if (evento.key === 'Escape' && panel.classList.contains('abierto')) {
+          cerrarMenu(panel, boton);
+          boton.focus();
+        }
+      });
+      contenedor.appendChild(boton);
+      if (cabeceraGlobal) cabeceraGlobal.prepend(contenedor);
+      else {
+        const barraPortada = document.querySelector('header.cabecera .barra');
+        if (barraPortada) barraPortada.prepend(contenedor);
+        else document.body.appendChild(contenedor);
+      }
+      document.body.appendChild(panel);
+      return;
+    }
 
     // Accesos directos de inicio.
     panel.appendChild(enlace(new URL('index.html', RAIZ).href,'📌 Inicio CIBA','ciba-global-enlace ciba-global-acceso-principal'));
