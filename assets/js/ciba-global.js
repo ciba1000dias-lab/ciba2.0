@@ -184,7 +184,7 @@
       id = equivalencias[clase] || '';
     }
     if (window.location.pathname.includes('/plataforma/')) return { id:'', titulo:'Plataforma' };
-    return columnas.find(c => c.id === id) || { id:'', titulo:(inglesBuscador ? 'Explore CIBA' : portuguesBuscador ? 'Explore a CIBA' : (inglesBuscador ? 'Explore CIBA' : portuguesBuscador ? 'Explore a CIBA' : 'Explora CIBA')) };
+    return columnas.find(c => c.id === id) || { id:'', titulo:'Explora CIBA' };
   }
 
   function crearCabeceraGlobal() {
@@ -942,7 +942,7 @@
     const titulo = elemento(
       'h2',
       'ciba-global-busqueda-titulo',
-      'Explora CIBA'
+      (inglesBuscador ? 'Explore CIBA' : portuguesBuscador ? 'Explore a CIBA' : 'Explora CIBA')
     );
 
     const cerrar = elemento(
