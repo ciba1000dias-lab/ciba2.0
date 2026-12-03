@@ -37,6 +37,9 @@ jobs:
         run: |
           node --input-type=module --check < assets/js/ciba-recetario-motor.js
           node --input-type=module --check < assets/js/ciba-recetario.js
+          node --input-type=module --check < assets/js/ciba-recetario-local.js
+          node --check sw.js
+          node --test tests/ciba-recetario-local.test.mjs
           node --input-type=module --check < assets/js/ciba-global.js
           node --check assets/js/ciba-plataforma.js
 
@@ -50,6 +53,7 @@ jobs:
         run: |
           cp index-alternativo.html dist/index-alternativo.html
           cp index-canva.html dist/index-canva.html
+          cp sw.js dist/sw.js
 
       - name: Publicar portadas multilingües y ediciones en preparación
         run: |
