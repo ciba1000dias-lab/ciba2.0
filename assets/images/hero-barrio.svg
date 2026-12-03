@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" role="img" aria-labelledby="title desc">
+<title id="title">Una familia cubana que cría en comunidad</title>
+<desc id="desc">Ilustración original de una madre, un padre, una abuela y un bebé bajo un arco inspirado en los vitrales cubanos.</desc>
+<defs>
+ <clipPath id="arch"><path d="M70 700V345C70 154 208 42 380 42s310 112 310 303v355Z"/></clipPath>
+ <pattern id="tile" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M21 0 42 21 21 42 0 21Z" fill="none" stroke="#FFF6E6" stroke-width="2" opacity=".45"/><circle cx="21" cy="21" r="5" fill="#FFF6E6" opacity=".55"/></pattern>
+</defs>
+<path d="M45 710V345C45 130 193 20 380 20s335 110 335 325v365Z" fill="#1F3A93"/>
+<path d="M68 700V345C68 155 204 47 380 47s312 108 312 298v355Z" fill="#F6B92B"/>
+<g clip-path="url(#arch)">
+ <path d="M68 470 180 375l95 80 112-150 105 142 90-90 122 112v231H68Z" fill="#2F7D5B"/>
+ <path d="M68 540q130-75 260 0t260 0 170 0v190H68Z" fill="#E8603C"/>
+ <path d="M80 80h600v620H80Z" fill="url(#tile)" opacity=".5"/>
+ <circle cx="560" cy="190" r="62" fill="#E9548B"/>
+ <path d="M560 105v-34m0 238v-34m85-85h34m-238 0h34m145-60 24-24m-168 168 24-24m120 0 24 24m-168-168 24 24" stroke="#FFF6E6" stroke-width="8" stroke-linecap="round"/>
+ <!-- tendedero -->
+ <path d="M108 285h545" stroke="#1D1B2F" stroke-width="8" stroke-linecap="round"/>
+ <path d="M160 290v25m90-25v25m100-25v25m100-25v25m100-25v25" stroke="#1D1B2F" stroke-width="5"/>
+ <path d="M145 318q45-18 90 0v95q-45 22-90 0Z" fill="#E9548B"/>
+ <path d="M245 318q45-18 90 0v95q-45 22-90 0Z" fill="#FFF6E6"/>
+ <path d="M345 318q45-18 90 0v95q-45 22-90 0Z" fill="#1F3A93"/>
+ <path d="M445 318q45-18 90 0v95q-45 22-90 0Z" fill="#F6B92B"/>
+ <!-- abuela -->
+ <path d="M115 600q-2-145 92-174 83 5 99 174Z" fill="#1F3A93"/>
+ <path d="M160 423q-10-92 54-104 69 8 61 91l-12 52h-91Z" fill="#6A382B"/>
+ <ellipse cx="220" cy="405" rx="54" ry="67" fill="#A95F45"/>
+ <path d="M166 391q-8-73 55-83 65 4 70 76-30-34-58-33-35 2-67 40Z" fill="#F3E5D2"/>
+ <path d="M188 414q8 9 16 0m28 0q8 9 16 0" fill="none" stroke="#1D1B2F" stroke-width="5" stroke-linecap="round"/>
+ <path d="M204 446q17 14 34 0" fill="none" stroke="#1D1B2F" stroke-width="5" stroke-linecap="round"/>
+ <!-- madre -->
+ <path d="M285 690q-10-176 83-215 91 4 105 215Z" fill="#E9548B"/>
+ <path d="M325 472q-12-112 61-132 83 8 81 113l-16 57H337Z" fill="#1D1B2F"/>
+ <ellipse cx="386" cy="457" rx="57" ry="70" fill="#C77A57"/>
+ <path d="M329 446q-3-101 62-108 65 8 76 91-31-26-66-27-36 0-72 44Z" fill="#1D1B2F"/>
+ <path d="M355 461q8 8 16 0m29 0q8 8 16 0" fill="none" stroke="#1D1B2F" stroke-width="5" stroke-linecap="round"/>
+ <path d="M370 493q18 14 36 0" fill="none" stroke="#1D1B2F" stroke-width="5" stroke-linecap="round"/>
+ <!-- padre -->
+ <path d="M460 690q-4-171 84-209 85 7 98 209Z" fill="#2F7D5B"/>
+ <path d="M490 469q-9-103 59-123 73 7 77 105l-15 49h-105Z" fill="#1D1B2F"/>
+ <ellipse cx="551" cy="454" rx="55" ry="68" fill="#75412F"/>
+ <path d="M497 440q-4-97 56-103 64 2 74 80-32-25-65-23-34 0-65 46Z" fill="#1D1B2F"/>
+ <path d="M520 458q8 8 16 0m28 0q8 8 16 0" fill="none" stroke="#1D1B2F" stroke-width="5" stroke-linecap="round"/>
+ <path d="M535 489q18 14 36 0" fill="none" stroke="#1D1B2F" stroke-width="5" stroke-linecap="round"/>
+ <!-- bebé en brazos -->
+ <path d="M370 575q25-61 79-57 52 4 65 63l-28 62h-95Z" fill="#F6B92B"/>
+ <ellipse cx="456" cy="548" rx="43" ry="48" fill="#D99A73"/>
+ <path d="M417 537q3-49 43-50 36 2 42 43-23-15-43-15-20 0-42 22Z" fill="#1D1B2F"/>
+ <path d="M440 552q6 6 12 0m17 0q6 6 12 0" fill="none" stroke="#1D1B2F" stroke-width="4" stroke-linecap="round"/>
+ <path d="M448 570q10 8 20 0" fill="none" stroke="#1D1B2F" stroke-width="4" stroke-linecap="round"/>
+ <!-- brazos que sostienen -->
+ <path d="M315 560q46 86 120 79m123-85q-42 81-105 83" fill="none" stroke="#C77A57" stroke-width="24" stroke-linecap="round"/>
+ <!-- sillón -->
+ <path d="M104 666q0-40 38-40h455q42 0 42 40v54H104Z" fill="#E8603C" stroke="#1D1B2F" stroke-width="8"/>
+ <path d="M140 626v-48q0-32 34-32h353q34 0 34 32v48" fill="none" stroke="#1D1B2F" stroke-width="8"/>
+ <path d="M145 720v24m455-24v24" stroke="#1D1B2F" stroke-width="10" stroke-linecap="round"/>
+</g>
+<path d="M45 710V345C45 130 193 20 380 20s335 110 335 325v365" fill="none" stroke="#1D1B2F" stroke-width="13"/>
+<path d="M88 700V345C88 164 215 67 380 67s292 97 292 278v355" fill="none" stroke="#FFF6E6" stroke-width="7"/>
+<path d="M380 67v130m-292 148h584M88 345l292-148 292 148" fill="none" stroke="#FFF6E6" stroke-width="5" opacity=".9"/>
+<path d="M50 730h660" stroke="#1D1B2F" stroke-width="12" stroke-linecap="square"/>
+</svg>
