@@ -1,4 +1,5 @@
 import { evaluarRecetas } from './ciba-recetario-motor.js';
+import { reconocerIngredientesLocal } from './ciba-recetario-local.js';
 
 const API = 'https://damp-pine-fb21.ciba-1000dias-125.workers.dev/interpret';
 const MODO_DEMO = new URLSearchParams(window.location.search).get('demo') === '1';
@@ -325,7 +326,9 @@ function mostrarResultado(data) {
   listaReconocidos.replaceChildren();
   const reconocidos = data.recognizedFoods || [];
   if (reconocidos.length) {
-    mensaje.textContent = 'Ingredientes identificados';
+    mensaje.textContent = data.source === 'local'
+      ? 'Ingredientes identificados mediante el reconocimiento local'
+      : 'Ingredientes identificados';
     for (const item of reconocidos) {
       const li = document.createElement('li');
       li.textContent = item.name;
@@ -477,9 +480,17 @@ formulario.addEventListener('submit', async (evento) => {
     mostrarError('La biblioteca todavía no está disponible. Inténtalo más tarde.');
     return;
   }
+  const resultadoLocal = reconocerIngredientesLocal(texto, alimentos);
   const candidatos = candidatosPara(texto);
+
+  // Local-first: si los nombres coinciden literalmente, no se consulta ningún servidor.
+  if (resultadoLocal.recognizedFoods.length && !resultadoLocal.unknownTerms.length) {
+    mostrarResultado(resultadoLocal);
+    return;
+  }
+  // Si no hay candidatos útiles para la IA, la aclaración local sigue disponible.
   if (!candidatos.length) {
-    mostrarError('No encontramos términos cercanos en la biblioteca CIBA. Prueba con el nombre habitual del alimento o una variante cubana.');
+    mostrarResultado(resultadoLocal);
     return;
   }
 
@@ -493,22 +504,37 @@ formulario.addEventListener('submit', async (evento) => {
   desconocidos.textContent = '';
   propuestas.replaceChildren();
 
+  const controlador = new AbortController();
+  const limiteTiempo = setTimeout(() => controlador.abort(), 7000);
   try {
     const respuesta = await fetch(API, {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ingredients:texto, candidates:candidatos})
+      body:JSON.stringify({ingredients:texto, candidates:candidatos}),
+      signal:controlador.signal
     });
     const data = await respuesta.json();
     if (!respuesta.ok || !data.ok) throw new Error(data.error || 'No se pudo completar el reconocimiento.');
     mostrarResultado(data);
   } catch (error) {
-    mostrarError(error.message || 'No se pudo conectar con la IA. La biblioteca de alimentos sigue disponible.');
+    // Un fallo de red, CORS, cuota, servidor o tiempo agotado nunca bloquea el catálogo.
+    mostrarResultado(resultadoLocal);
   } finally {
+    clearTimeout(limiteTiempo);
     boton.disabled = false;
     boton.innerHTML = 'Buscar recetas <span aria-hidden="true">→</span>';
   }
 });
 
 actualizarEdad();
+
+// Registra una caché limitada al recetario; el resto de CIBA sigue usando la red normalmente.
+if ('serviceWorker' in navigator) {
+  const serviceWorkerUrl = new URL('../../../sw.js', window.location.href);
+  const alcance = new URL('../../../', window.location.href).pathname;
+  navigator.serviceWorker.register(serviceWorkerUrl, { scope: alcance }).catch(() => {
+    // La herramienta continúa funcionando online aunque el navegador no permita instalar la caché.
+  });
+}
+
 cargarDatos().catch(error => mostrarError(error.message));
