@@ -17,13 +17,12 @@ const IGNORAR = new Set([
 ]);
 
 function variantesAlias(nombre) {
-  const base = normalizar(nombre);
-  if (!base) return [];
-  const variantes = new Set([base]);
-  const parentesis = base.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
-  if (parentesis) {
-    if (parentesis[1]) variantes.add(parentesis[1].trim());
-    if (parentesis[2]) variantes.add(parentesis[2].trim());
+  const original = String(nombre || '');
+  const variantes = new Set();
+  const parentesis = original.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  for (const candidato of [original, parentesis?.[1], parentesis?.[2]]) {
+    const base = normalizar(candidato);
+    if (base) variantes.add(base);
   }
   for (const alias of [...variantes]) {
     const partes = alias.split(' ');
