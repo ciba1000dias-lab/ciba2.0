@@ -46,8 +46,10 @@ jobs:
       - name: Construir sitio
         run: python scripts/build_catalog.py --src content --out dist
 
-      - name: Incluir la portada alternativa para evaluación
-        run: cp index-alternativo.html dist/index-alternativo.html
+      - name: Incluir portadas alternativas para evaluación
+        run: |
+          cp index-alternativo.html dist/index-alternativo.html
+          cp index-canva.html dist/index-canva.html
 
       - name: Publicar portadas multilingües y ediciones en preparación
         run: |
