@@ -6,7 +6,9 @@ const alimentos = [
   { id: 'pollo', nombre: 'Pollo', nombres_alternativos: ['carne de pollo'] },
   { id: 'calabaza', nombre: 'Calabaza', nombres_alternativos: [] },
   { id: 'boniato', nombre: 'Boniato', nombres_alternativos: ['batata'] },
-  { id: 'platano', nombre: 'Plátano fruta', nombres_alternativos: ['banana', 'guineo'] }
+  { id: 'platano', nombre: 'Plátano fruta', nombres_alternativos: ['banana', 'guineo'] },
+  { id: 'fruta-bomba', nombre: 'Fruta bomba (papaya)', nombres_alternativos: ['papaya', 'lechosa'] },
+  { id: 'papa', nombre: 'Papa', nombres_alternativos: ['patata'] }
 ];
 
 test('reconoce nombres exactos, acentos y alias cubanos', () => {
@@ -19,6 +21,18 @@ test('reconoce nombres exactos, acentos y alias cubanos', () => {
 test('reconoce alias con acentos y espacios normalizados', () => {
   const r = reconocerIngredientesLocal('platano fruta y guineo', alimentos);
   assert.deepEqual(r.recognizedFoods.map(x => x.id), ['platano']);
+  assert.deepEqual(r.unknownTerms, []);
+});
+
+test('reconoce nombres con aclaración entre paréntesis y variantes cubanas', () => {
+  const r = reconocerIngredientesLocal('fruta bomba y papas', alimentos);
+  assert.deepEqual(r.recognizedFoods.map(x => x.id), ['fruta-bomba', 'papa']);
+  assert.deepEqual(r.unknownTerms, []);
+});
+
+test('ignora descriptores de preparación sin ocultar ingredientes desconocidos', () => {
+  const r = reconocerIngredientesLocal('calabaza cocida y pollo picado', alimentos);
+  assert.deepEqual(r.recognizedFoods.map(x => x.id), ['pollo', 'calabaza']);
   assert.deepEqual(r.unknownTerms, []);
 });
 
