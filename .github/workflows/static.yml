@@ -38,7 +38,7 @@ jobs:
           node --input-type=module --check < assets/js/ciba-recetario-motor.js
           node --input-type=module --check < assets/js/ciba-recetario.js
           node --input-type=module --check < assets/js/ciba-recetario-local.js
-          node --test tests/ciba-recetario-local.test.js
+          node --test tests/ciba-recetario-local.test.mjs
           node --input-type=module --check < assets/js/ciba-global.js
           node --check assets/js/ciba-plataforma.js
 
