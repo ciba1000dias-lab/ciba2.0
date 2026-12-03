@@ -1,14 +1,15 @@
 // Reconocimiento literal local del recetario CIBA. No usa red ni IA.
 function normalizar(texto) {
-  return String(texto || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\\s+/g, ' ');
+  return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
 }
 
 const IGNORAR = new Set([
   'a','al','algo','algunos','con','como','casa','cocina','de','del','el','en','es','esta','este',
   'hay','la','las','lo','los','para','pero','por','que','quiero','tengo','tiene','un','una','unos','unas',
   'y','e','poquito','poco','poca','pedacito','pedazo','trozo','taza','cucharada','cucharadas',
-  'gramos','gramo','kilo','kilos','medio','media','mitad','dos','tres','cuatro','cinco','seis'
+  'gramos','gramo','kilo','kilos','medio','media','mitad','dos','tres','cuatro','cinco','seis',
+  'siete','ocho','nueve','diez','cucharadita','cucharaditas','unidad','unidades','libra','libras'
 ]);
 
 export function reconocerIngredientesLocal(texto, alimentos = []) {
@@ -36,7 +37,7 @@ export function reconocerIngredientesLocal(texto, alimentos = []) {
     }
   }
 
-  const unknownTerms = [...new Set(restante.split(/\\s+/)
+  const unknownTerms = [...new Set(restante.split(/\s+/)
     .map(term => term.trim()).filter(term => term.length >= 3 && !IGNORAR.has(term)))].slice(0, 10);
   return {
     recognizedFoods,
