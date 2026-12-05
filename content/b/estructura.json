@@ -1069,8 +1069,8 @@
               "id": "B7-08-01",
               "titulo": "Asma infantil",
               "ruta": "/b/B7/B7-08/B7-08-01/",
-              "estado": "planificado",
-              "enlace_activo": false
+              "estado": "publicado",
+              "enlace_activo": true
             },
             {
               "id": "B7-08-02",
