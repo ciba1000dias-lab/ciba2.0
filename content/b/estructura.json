@@ -679,8 +679,8 @@
     },
     {
       "id": "B7",
-      "titulo": "Enfermedades frecuentes en la primera infancia",
-      "descripcion": "Biblioteca clínica de enfermedades frecuentes: manifestaciones, evolución, cuidados generales y criterios de valoración médica.",
+      "titulo": "Enfermedades frecuentes y condiciones de salud en la primera infancia",
+      "descripcion": "Biblioteca clínica de enfermedades frecuentes, condiciones no infecciosas y enfermedades crónicas: manifestaciones, evolución, cuidados generales, seguimiento y criterios de valoración médica.",
       "orden": 7,
       "subsecciones": [
         {
@@ -1055,6 +1055,83 @@
               "id": "B7-07-06",
               "titulo": "Caries de la primera infancia: prevención y cuidado bucal",
               "ruta": "/b/B7/B7-07/B7-07-06/",
+              "estado": "planificado",
+              "enlace_activo": false
+            }
+          ]
+        },
+        {
+          "id": "B7-08",
+          "titulo": "Enfermedades crónicas y condiciones no infecciosas",
+          "orden": 8,
+          "articulos": [
+            {
+              "id": "B7-08-01",
+              "titulo": "Asma infantil",
+              "ruta": "/b/B7/B7-08/B7-08-01/",
+              "estado": "planificado",
+              "enlace_activo": false
+            },
+            {
+              "id": "B7-08-02",
+              "titulo": "Cardiopatías congénitas",
+              "ruta": "/b/B7/B7-08/B7-08-02/",
+              "estado": "planificado",
+              "enlace_activo": false
+            },
+            {
+              "id": "B7-08-03",
+              "titulo": "Epilepsia en la infancia",
+              "ruta": "/b/B7/B7-08/B7-08-03/",
+              "estado": "planificado",
+              "enlace_activo": false
+            },
+            {
+              "id": "B7-08-04",
+              "titulo": "Diabetes mellitus tipo 1",
+              "ruta": "/b/B7/B7-08/B7-08-04/",
+              "estado": "planificado",
+              "enlace_activo": false
+            },
+            {
+              "id": "B7-08-05",
+              "titulo": "Hipotiroidismo congénito",
+              "ruta": "/b/B7/B7-08/B7-08-05/",
+              "estado": "planificado",
+              "enlace_activo": false
+            },
+            {
+              "id": "B7-08-06",
+              "titulo": "Enfermedad renal crónica en la infancia",
+              "ruta": "/b/B7/B7-08/B7-08-06/",
+              "estado": "planificado",
+              "enlace_activo": false
+            },
+            {
+              "id": "B7-08-07",
+              "titulo": "Malformaciones congénitas del aparato urinario",
+              "ruta": "/b/B7/B7-08/B7-08-07/",
+              "estado": "planificado",
+              "enlace_activo": false
+            },
+            {
+              "id": "B7-08-08",
+              "titulo": "Drepanocitosis y otras hemoglobinopatías",
+              "ruta": "/b/B7/B7-08/B7-08-08/",
+              "estado": "planificado",
+              "enlace_activo": false
+            },
+            {
+              "id": "B7-08-09",
+              "titulo": "Parálisis cerebral infantil",
+              "ruta": "/b/B7/B7-08/B7-08-09/",
+              "estado": "planificado",
+              "enlace_activo": false
+            },
+            {
+              "id": "B7-08-10",
+              "titulo": "Trastornos del desarrollo neurológico",
+              "ruta": "/b/B7/B7-08/B7-08-10/",
               "estado": "planificado",
               "enlace_activo": false
             }
