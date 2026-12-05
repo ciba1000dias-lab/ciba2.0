@@ -45,6 +45,7 @@ jobs:
             "${BASE}/c/C3/C3-05/"
             "${BASE}/b/B2/B2-03/B2-03-01/"
             "${BASE}/c/C4/C4-12/"
+            "${BASE}/b/B7/B7-08/"
           )
           for url in "${urls[@]}"; do
             echo "Comprobando ${url}"
@@ -77,9 +78,9 @@ jobs:
           assert b7 is not None, "No se encontró B7 en el índice público"
           subsections = b7.get("subsecciones", [])
           articles = sum(len(item.get("articulos", [])) for item in subsections)
-          assert len(subsections) == 7, f"B7 debe contener 7 subsecciones; contiene {len(subsections)}"
-          assert articles == 42, f"B7 debe contener 42 artículos; contiene {articles}"
-          print("OK: índice público BIENESTAR · B7: 7 subsecciones · 42 artículos")
+          assert len(subsections) == 8, f"B7 debe contener 8 subsecciones; contiene {len(subsections)}"
+          assert articles == 52, f"B7 debe contener 52 artículos; contiene {articles}"
+          print("OK: índice público BIENESTAR · B7: 8 subsecciones · 52 artículos")
           PY
 
       - name: Resumen de vigilancia
