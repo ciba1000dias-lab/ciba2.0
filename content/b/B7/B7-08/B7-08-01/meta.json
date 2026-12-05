@@ -14,10 +14,10 @@
   ],
   "columna": "B",
   "area": "B7",
-  "estado": "revision",
+  "estado": "publicado",
   "fecha_publicacion": "2026-12-05",
-  "mostrar_en_columna": false,
-  "mostrar_en_area": false,
+  "mostrar_en_columna": true,
+  "mostrar_en_area": true,
   "subseccion": "Enfermedades crónicas y condiciones no infecciosas",
-  "preview_publica": true
+  "preview_publica": false
 }
