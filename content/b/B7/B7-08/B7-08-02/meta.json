@@ -1,0 +1,23 @@
+{
+  "id": "B7-08-02",
+  "titulo": "Cardiopatías congénitas",
+  "descripcion": "Guía familiar sobre señales, diagnóstico, tratamiento, seguimiento y signos de alarma de las cardiopatías congénitas durante la primera infancia.",
+  "palabras_clave": [
+    "cardiopatías congénitas",
+    "cardiología pediátrica",
+    "soplo cardíaco",
+    "pulsioximetría neonatal",
+    "ecocardiograma",
+    "cardiopatías críticas",
+    "cianosis",
+    "salud cardiovascular infantil"
+  ],
+  "columna": "B",
+  "area": "B7",
+  "estado": "revision",
+  "fecha_creacion": "2026-12-05",
+  "mostrar_en_columna": false,
+  "mostrar_en_area": false,
+  "subseccion": "Enfermedades crónicas y condiciones no infecciosas",
+  "preview_publica": false
+}
