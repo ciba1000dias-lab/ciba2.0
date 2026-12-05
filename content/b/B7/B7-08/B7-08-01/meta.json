@@ -1,0 +1,23 @@
+{
+  "id": "B7-08-01",
+  "titulo": "Asma infantil",
+  "descripcion": "Guía familiar sobre síntomas, diagnóstico, tratamiento, cuidados cotidianos y señales de alarma del asma infantil.",
+  "palabras_clave": [
+    "asma infantil",
+    "asma bronquial",
+    "sibilancias",
+    "espirometría",
+    "inhaladores",
+    "cámara espaciadora",
+    "crisis asmática",
+    "salud respiratoria"
+  ],
+  "columna": "B",
+  "area": "B7",
+  "estado": "revision",
+  "fecha_publicacion": "2026-12-05",
+  "mostrar_en_columna": false,
+  "mostrar_en_area": false,
+  "subseccion": "Enfermedades crónicas y condiciones no infecciosas",
+  "preview_publica": true
+}
