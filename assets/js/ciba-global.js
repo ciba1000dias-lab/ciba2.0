@@ -545,7 +545,7 @@
           { id:'B4', titulo:'Nutrición y estado nutricional', ruta:'b/#tema-04' },
           { id:'B5', titulo:'Prevención clínica y vacunas', ruta:'b/#tema-05' },
           { id:'B6', titulo:'Crecimiento y desarrollo', ruta:'b/#tema-06' },
-          { id:'B7', titulo:'Enfermedades frecuentes en la primera infancia', ruta:'b/#tema-07' },
+          { id:'B7', titulo:'Enfermedades frecuentes y condiciones de salud en la primera infancia', ruta:'b/#tema-07' },
           { id:'B8', titulo:'Señales de alarma y urgencias', ruta:'b/#tema-08' },
           { id:'B9', titulo:'Salud bucal y hábitos saludables', ruta:'b/#tema-09' },
           { id:'B10', titulo:'Salud ambiental y prevención de riesgos clínicos', ruta:'b/#tema-10' }
