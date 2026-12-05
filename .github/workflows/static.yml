@@ -78,9 +78,9 @@ jobs:
           data = json.loads(p.read_text(encoding="utf-8"))
           b7 = next((s for s in data.get("secciones", []) if s.get("id") == "B7"), None)
           assert b7 is not None, "No se encontró B7 en la estructura publicada"
-          assert len(b7.get("subsecciones", [])) == 7, "B7 debe contener 7 subsecciones"
-          assert sum(len(x.get("articulos", [])) for x in b7["subsecciones"]) == 42, "B7 debe contener 42 artículos"
-          print("Estructura B7 copiada y verificada: 7 subsecciones · 42 artículos")
+          assert len(b7.get("subsecciones", [])) == 8, "B7 debe contener 8 subsecciones"
+          assert sum(len(x.get("articulos", [])) for x in b7["subsecciones"]) == 52, "B7 debe contener 52 artículos"
+          print("Estructura B7 copiada y verificada: 8 subsecciones · 52 artículos")
           PY
 
       - name: Incorporar el tríptico original de vacunación de Cuba
