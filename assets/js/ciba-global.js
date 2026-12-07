@@ -386,6 +386,7 @@
     // Accesos directos de inicio.
     panel.appendChild(enlace(new URL('index.html', RAIZ).href,'📌 Inicio CIBA','ciba-global-enlace ciba-global-acceso-principal'));
     panel.appendChild(enlace(new URL('index.html#recursos-destacados', RAIZ).href,'⭐ Recursos imperdibles','ciba-global-enlace ciba-global-acceso-principal'));
+    panel.appendChild(enlace(new URL('market/', RAIZ).href,'🛍️ CIBA Market','ciba-global-enlace ciba-global-acceso-principal'));
 
     let secuenciaSubmenus = 0;
 
