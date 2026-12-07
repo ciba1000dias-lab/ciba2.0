@@ -51,6 +51,9 @@ jobs:
           cp index-alternativo.html dist/index-alternativo.html
           cp index-canva.html dist/index-canva.html
 
+      - name: Incluir CIBA Market en el sitio publicado
+        run: cp -R market dist/market
+
       - name: Publicar portadas multilingües y ediciones en preparación
         run: |
           mkdir -p dist/en/under-construction dist/pt/em-construcao
