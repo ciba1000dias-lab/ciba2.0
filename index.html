@@ -1709,6 +1709,179 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e88c
  .ciba-motion-ready [data-ciba-reveal],.ciba-motion-ready .hero-texto>*,.ciba-motion-ready .hero-imagen-marco{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
 }
 </style>
+
+<style id="ciba-refinamiento-visual-25">
+/* CIBA · refinamiento visual integral. Conserva estructura, contenidos y destinos existentes. */
+:root{
+  --ciba-menta:#dff2ed;--ciba-coral:#e58b98;--ciba-azul:#176a70;
+  --ciba-sombra:0 18px 48px rgba(18,70,74,.10);
+  --ciba-borde:rgba(23,106,112,.13);
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{letter-spacing:-.008em}
+.cabecera{box-shadow:0 7px 28px rgba(18,70,74,.075)}
+.cabecera .barra{justify-content:space-between;gap:16px}
+.marca{min-height:60px}
+.marca-simbolo{filter:drop-shadow(0 3px 8px rgba(23,106,112,.12))}
+.marca-texto{font-weight:850}
+.ciba-tema-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-width:44px;min-height:44px;padding:8px 13px;border:1px solid #cfe4df;
+  border-radius:999px;background:#fff;color:#176a70;font-size:11px;font-weight:750;
+  cursor:pointer;box-shadow:0 4px 14px rgba(18,70,74,.06);transition:transform .2s,background .2s,box-shadow .2s
+}
+.ciba-tema-toggle:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(18,70,74,.12)}
+.tema-icono{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tema-icono-sol{display:none}
+.hero{border-radius:0 0 36px 36px}
+.hero .hero-texto{max-width:790px}
+.hero h1{max-width:820px;text-wrap:balance}
+.hero .sobrelinea{display:inline-flex;padding:8px 13px;border:1px solid #ffffff4d;border-radius:999px;background:#ffffff14;backdrop-filter:blur(8px)}
+.hero .hero-botones .boton{min-width:170px}
+.boton{min-height:52px;transition:transform .22s ease,box-shadow .22s ease,background .22s ease}
+.boton:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(14,48,48,.18)}
+.busqueda{background:linear-gradient(180deg,#e3f3f0 0%,#f1f8f6 100%)}
+.busqueda-interior{max-width:1000px;margin-inline:auto;border-radius:24px}
+.busqueda-caja{min-height:76px;border-radius:18px}
+.busqueda-caja button{min-height:48px}
+.resultado{transition:transform .2s,box-shadow .2s,border-color .2s}
+.resultado:hover{transform:translateY(-3px);box-shadow:var(--ciba-sombra);border-color:#9ccdc3}
+.columnas-seccion{background:linear-gradient(180deg,#f1f8f6 0%,#e9f4f1 100%)}
+.columnas{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.columna-home{position:relative;isolation:isolate;border:1px solid #ffffff70;box-shadow:0 16px 36px rgba(23,79,75,.12)}
+.columna-home:nth-child(1){grid-column:span 7}
+.columna-home:nth-child(2){grid-column:span 5}
+.columna-home:nth-child(3){grid-column:span 5}
+.columna-home:nth-child(4){grid-column:span 7}
+.columna-foto{height:clamp(160px,17vw,220px)}
+.columna-home:nth-child(2) .columna-foto,.columna-home:nth-child(3) .columna-foto{height:clamp(145px,15vw,190px)}
+.columna-contenido{min-height:205px}
+.columna-home h3{font-size:clamp(24px,2.7vw,34px);text-wrap:balance}
+.columna-home p{max-width:52ch}
+.columna-home:focus-visible,.area-card:focus-visible,.recurso-destacado:focus-visible,.articulo-reciente:focus-visible{outline:3px solid #176a70;outline-offset:4px}
+.area-card,.recurso-destacado,.articulo-reciente{box-shadow:0 12px 30px rgba(18,70,74,.075)}
+.area-card:hover,.recurso-destacado:hover,.articulo-reciente:hover{box-shadow:0 20px 42px rgba(18,70,74,.14)}
+.recurso-destacado{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.recurso-destacado h3,.articulo-reciente strong{ text-wrap:balance}
+.recursos-destacados{position:relative}
+.recursos-destacados::before,.recientes-seccion::before{content:"";display:block;width:74px;height:4px;margin:0 auto 34px;border-radius:99px;background:linear-gradient(90deg,#2f8987,#d66f83,#f2c6a8)}
+.recursos-carrusel,.recientes-carrusel{scrollbar-width:thin}
+.recursos-carrusel:focus-visible,.recientes-carrusel:focus-visible{outline:3px solid #176a70;outline-offset:5px;border-radius:18px}
+
+/* Nueva ruta editorial: los primeros 1000 días */
+.ciba-ruta{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#e8f4ef 58%,#f8e9e9 100%)}
+.ciba-ruta::before{content:"";position:absolute;right:-110px;top:-160px;width:390px;height:390px;border:1px solid rgba(23,106,112,.12);border-radius:50%;box-shadow:0 0 0 25px rgba(47,137,135,.035),0 0 0 55px rgba(214,111,131,.035);pointer-events:none}
+.ciba-ruta-cabecera{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(25px,5vw,70px);align-items:center;margin-bottom:42px}
+.ciba-ruta-titulo{max-width:680px}
+.ciba-ruta-titulo h2{margin:13px 0 14px;font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.05em;color:#12464a}
+.ciba-ruta-titulo h2 em{color:#d66f83;font-style:normal}
+.ciba-ruta-titulo p{max-width:570px;color:#647d7d;font-size:14px;line-height:1.8}
+.ciba-cita{position:relative;padding:28px 30px 25px 34px;border:1px solid #ffffff;border-radius:24px;background:rgba(255,255,255,.78);box-shadow:0 16px 38px rgba(18,70,74,.08)}
+.cita-comilla{position:absolute;top:7px;left:17px;color:#e58b98;font:700 58px/1 Georgia,serif}
+.ciba-cita blockquote{position:relative;margin:16px 0 18px;color:#12464a;font:750 clamp(20px,2.3vw,27px)/1.3 Inter,system-ui,sans-serif;letter-spacing:-.04em}
+.cita-firma{color:#d66f83;font-size:10px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+.ciba-linea-tiempo{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.ciba-linea-tiempo::before{content:"";position:absolute;top:34px;left:9%;right:9%;height:2px;background:linear-gradient(90deg,#2f8987,#83bdb0,#d66f83,#e7b5a7)}
+.ciba-etapa{position:relative;z-index:1;min-width:0;padding:18px 18px 20px;border:1px solid #dcebe8;border-radius:20px;background:rgba(255,255,255,.88);box-shadow:0 10px 25px rgba(18,70,74,.055)}
+.etapa-numero{display:block;margin-bottom:12px;color:#8aa6a0;font-size:10px;font-weight:850;letter-spacing:.14em}
+.etapa-icono{width:52px;height:52px;display:grid;place-items:center;margin-bottom:15px;border:1px solid #dcebe8;border-radius:16px;background:#e8f5f1;color:#247b79}
+.etapa-icono svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.etapa-nacimiento .etapa-icono{background:#fcebef;color:#b45e72}
+.etapa-exploracion .etapa-icono{background:#f7f1df;color:#98752c}
+.etapa-descubrimiento .etapa-icono{background:#e8f1e7;color:#397653}
+.ciba-etapa h3{margin:0 0 8px;color:#12464a;font:750 17px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.025em}
+.ciba-etapa p{margin:0;color:#647d7d;font-size:12px;line-height:1.65}
+.ciba-ruta-nota{margin:18px 0 0;color:#718787;font-size:11px;line-height:1.6}
+
+/* Composición editorial, respiración y pie de página */
+.seccion-encabezado p{max-width:66ch}
+.etiqueta{display:inline-flex;align-items:center;gap:9px}
+.etiqueta::before{content:"";width:20px;height:2px;border-radius:2px;background:currentColor;opacity:.7}
+.pie{position:relative;overflow:hidden}
+.pie::before{content:"";position:absolute;right:-110px;top:-160px;width:340px;height:340px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff05;pointer-events:none}
+.pie-grid{position:relative}
+.pie-grid>div:first-child h3{font-size:27px}
+.pie-lema{font-size:17px!important}
+.pie a{display:inline-flex;min-height:30px;align-items:center;transition:color .18s,transform .18s}
+.pie a:hover{transform:translateX(3px)}
+.ciba-subir{
+  position:fixed;z-index:80;right:18px;bottom:18px;width:48px;height:48px;display:grid;place-items:center;
+  border:1px solid #ffffffb5;border-radius:50%;background:#176a70;color:#fff;box-shadow:0 8px 24px rgba(18,70,74,.22);
+  font-size:21px;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s
+}
+.ciba-subir.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.ciba-subir:focus-visible{outline:3px solid #d66f83;outline-offset:4px}
+
+/* Modo nocturno opcional, sin alterar los contenidos ni la navegación */
+html[data-tema="oscuro"]{color-scheme:dark}
+html[data-tema="oscuro"] body{background:#102f32;color:#e8f3ef}
+html[data-tema="oscuro"] .cabecera{background:rgba(13,48,51,.96);border-color:#ffffff20}
+html[data-tema="oscuro"] .marca-texto{color:#f3fbf8}
+html[data-tema="oscuro"] .ciba-tema-toggle{background:#1d5558;border-color:#4c8583;color:#fff}
+html[data-tema="oscuro"] .tema-icono-luna{display:none}
+html[data-tema="oscuro"] .tema-icono-sol{display:block}
+html[data-tema="oscuro"] .busqueda{background:linear-gradient(180deg,#173f42,#123538)}
+html[data-tema="oscuro"] .busqueda-interior{background:#1b484a;border-color:#477473;box-shadow:0 16px 36px #061e20}
+html[data-tema="oscuro"] .busqueda h2,html[data-tema="oscuro"] .seccion h2.titulo{color:#edf7f3}
+html[data-tema="oscuro"] .busqueda p,html[data-tema="oscuro"] .seccion-encabezado p{color:#c1d5d0}
+html[data-tema="oscuro"] .busqueda-caja,html[data-tema="oscuro"] .resultado{background:#153b3e;border-color:#426b6c;color:#edf7f3}
+html[data-tema="oscuro"] .busqueda-caja input{color:#fff}
+html[data-tema="oscuro"] .busqueda-caja input::placeholder{color:#b4cbc5}
+html[data-tema="oscuro"] .columnas-seccion{background:linear-gradient(180deg,#12383b,#153f41)}
+html[data-tema="oscuro"] .recursos-destacados{background:linear-gradient(180deg,#163d40,#123538)}
+html[data-tema="oscuro"] .recientes-seccion{background:#123538}
+html[data-tema="oscuro"] .recurso-destacado,html[data-tema="oscuro"] .articulo-reciente{background:linear-gradient(145deg,#1c4b4d,#173c3f);border-color:#426b6c}
+html[data-tema="oscuro"] .recurso-destacado h3,html[data-tema="oscuro"] .articulo-reciente strong{color:#f0f7f4}
+html[data-tema="oscuro"] .recurso-destacado p,html[data-tema="oscuro"] .reciente-descripcion,html[data-tema="oscuro"] .recientes-ayuda,html[data-tema="oscuro"] .recursos-ayuda{color:#c2d5d0}
+html[data-tema="oscuro"] .reciente-cabezal,html[data-tema="oscuro"] .reciente-ir,html[data-tema="oscuro"] .recurso-ir{color:#f0b5bf}
+html[data-tema="oscuro"] .ciba-ruta{background:linear-gradient(135deg,#14383b,#1a4546 58%,#493b45)}
+html[data-tema="oscuro"] .ciba-ruta-titulo h2,html[data-tema="oscuro"] .ciba-etapa h3,html[data-tema="oscuro"] .ciba-cita blockquote{color:#f0f7f4}
+html[data-tema="oscuro"] .ciba-ruta-titulo p,html[data-tema="oscuro"] .ciba-etapa p,html[data-tema="oscuro"] .ciba-ruta-nota{color:#c2d5d0}
+html[data-tema="oscuro"] .ciba-cita,html[data-tema="oscuro"] .ciba-etapa{background:#1c4a4c;border-color:#416b6c}
+html[data-tema="oscuro"] .filosofia{background:#153d40}
+html[data-tema="oscuro"] .filosofia-frase{background:#1c4b4d;border-color:#e58b98}
+html[data-tema="oscuro"] .filosofia-frase blockquote{color:#f0f7f4}
+html[data-tema="oscuro"] .filosofia-frase p,html[data-tema="oscuro"] .filosofia-texto p{color:#c2d5d0}
+html[data-tema="oscuro"] .areas{background:#173f42}
+html[data-tema="oscuro"] .area-card-cuerpo{background:#1c4b4d}
+html[data-tema="oscuro"] .area-card-descripcion{color:#d3e2dd}
+html[data-tema="oscuro"] .invitacion{background:linear-gradient(120deg,#493b45,#1b4b4c)}
+html[data-tema="oscuro"] .invitacion h2{color:#f0f7f4}
+html[data-tema="oscuro"] .invitacion p{color:#d3e2dd}
+html[data-tema="oscuro"] .pie{background:#0b292c}
+html[data-tema="oscuro"] .pie p,html[data-tema="oscuro"] .pie a{color:#d3e2dd}
+html[data-tema="oscuro"] .ciba-subir{background:#e58b98;color:#173b3d}
+@media(max-width:980px){
+  .columnas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .columna-home:nth-child(n){grid-column:span 1}
+  .ciba-ruta-cabecera{grid-template-columns:1fr;gap:22px}
+  .ciba-linea-tiempo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ciba-linea-tiempo::before{display:none}
+}
+@media(max-width:680px){
+  .cabecera .barra{min-height:66px}
+  .ciba-tema-toggle{width:44px;padding:8px;gap:0}
+  .tema-texto{display:none}
+  .hero{border-radius:0 0 24px 24px}
+  .columnas{grid-template-columns:1fr}
+  .columna-home:nth-child(n){grid-column:span 1}
+  .ciba-linea-tiempo{grid-template-columns:1fr;gap:10px}
+  .ciba-etapa{display:grid;grid-template-columns:42px 52px 1fr;column-gap:12px;align-items:center;padding:14px}
+  .etapa-numero{grid-row:1;grid-column:1;margin:0}
+  .etapa-icono{grid-row:1 / span 2;grid-column:2;width:48px;height:48px;margin:0}
+  .ciba-etapa h3{grid-row:1;grid-column:3;margin:0}
+  .ciba-etapa p{grid-row:2;grid-column:3}
+  .ciba-ruta{padding-block:52px}
+  .ciba-cita{padding:24px 22px 22px 27px}
+  .ciba-subir{right:13px;bottom:13px;width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ciba-tema-toggle,.ciba-subir,.columna-home,.area-card,.recurso-destacado,.articulo-reciente{transition:none!important}
+  .ciba-subir{transform:none}
+}
+</style>
+
 </head>
 
 <body>
@@ -1729,6 +1902,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e88c
         </svg>
         <span class="marca-texto">CIBA<small>CRECEMOS ACOMPAÑÁNDONOS</small></span>
       </a>
+      <button class="ciba-tema-toggle" type="button" aria-label="Activar modo nocturno" aria-pressed="false" title="Cambiar apariencia">
+        <svg class="tema-icono tema-icono-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
+        <svg class="tema-icono tema-icono-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <span class="tema-texto">Apariencia</span>
+      </button>
     </div>
   </header>
 
@@ -1909,7 +2087,52 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e88c
 <a class="columna columna-home columna-informatica" href="i/" aria-label="Entrar en INFORMÁTICA"><div class="columna-foto"><img class="columna-imagen" src="assets/images/columna-internet.webp" alt="Joven cubana utilizando una computadora portátil" loading="lazy" decoding="async"><span class="columna-sigla">I</span></div><div class="columna-contenido"><span class="columna-numero">02 / INFORMÁTICA</span><h3>INFORMÁTICA</h3><p>Habitar el mundo digital con seguridad, pensamiento crítico y responsabilidad.</p><span class="columna-ir">Entrar en INFORMÁTICA <b aria-hidden="true">↗</b></span></div></a>
 <a class="columna columna-home columna-bienestar" href="b/" aria-label="Entrar en Bienestar"><div class="columna-foto"><img class="columna-imagen" src="assets/images/columna-bienestar.webp" alt="Mujer cubana realizando ejercicios de estiramiento en un jardín" loading="lazy" decoding="async"><span class="columna-sigla">B</span></div><div class="columna-contenido"><span class="columna-numero">03 / BIENESTAR</span><h3>Bienestar</h3><p>Cuidar la salud física y emocional, los vínculos y la vida cotidiana.</p><span class="columna-ir">Entrar en Bienestar <b aria-hidden="true">↗</b></span></div></a>
 <a class="columna columna-home columna-acompanamiento" href="a/" aria-label="Entrar en Acompañamiento"><div class="columna-foto"><img class="columna-imagen" src="assets/images/columna-acompanamiento.webp" alt="Profesional cubana escuchando y orientando a una madre" loading="lazy" decoding="async"><span class="columna-sigla">A</span></div><div class="columna-contenido"><span class="columna-numero">04 / ACOMPAÑAMIENTO</span><h3>Acompañamiento</h3><p>Encontrar orientación, herramientas y apoyo para los desafíos de cada familia.</p><span class="columna-ir">Entrar en Acompañamiento <b aria-hidden="true">↗</b></span></div></a>
-</div></div></section><section class="seccion recursos-destacados" id="recursos-destacados" aria-labelledby="recursos-titulo"><div class="contenedor"><div class="seccion-encabezado"><span class="etiqueta">Herramientas para la vida cotidiana</span><h2 class="titulo" id="recursos-titulo">Recursos que no te pueden faltar.</h2><p>Diez recursos de CIBA para consultar, escuchar, aprender y proteger.</p></div><div class="recursos-carrusel" aria-label="Carrusel de recursos destacados de CIBA" tabindex="0" role="region" aria-roledescription="carrusel" data-carrusel="recursos"><div class="recursos-track"><div class="recursos-grupo" role="list"><a class="recurso-destacado" href="c/C1/alimentos/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-hoja" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 82C27 66 20 44 34 29c9-10 21-6 18 8 7-18 25-21 32-7 9 19-8 40-34 52Z"/><path d="M50 82c-2-20 4-38 19-53M49 62 33 49M56 52l18-5"/></svg><i class="recurso-destello"></i></span><small>BIBLIOTECA · ALIMENTACIÓN</small><h3>Biblioteca de alimentos</h3><p>Consulta alimentos, propiedades, edades de introducción y formas seguras de preparación.</p><span class="recurso-ir">Explorar biblioteca ↗</span></a>
+</div></div></section>
+<section class="ciba-ruta seccion" id="ruta-1000-dias" aria-labelledby="ruta-1000-titulo">
+  <div class="contenedor">
+    <div class="ciba-ruta-cabecera">
+      <div class="ciba-ruta-titulo">
+        <span class="etiqueta">Una mirada a los primeros 1000 días</span>
+        <h2 class="titulo" id="ruta-1000-titulo">Cada etapa importa. <em>Todo está conectado.</em></h2>
+        <p>Un recorrido desde el embarazo hasta los dos años, con información para comprender, cuidar y acompañar cada momento.</p>
+      </div>
+      <div class="ciba-cita" aria-label="Lema de CIBA">
+        <span class="cita-comilla" aria-hidden="true">“</span>
+        <blockquote>Cada familia tiene su historia. Crecemos acompañándonos.</blockquote>
+        <span class="cita-firma">La esencia de CIBA</span>
+      </div>
+    </div>
+    <ol class="ciba-linea-tiempo" aria-label="Etapas de los primeros 1000 días">
+      <li class="ciba-etapa etapa-embarazo">
+        <span class="etapa-numero">01</span>
+        <span class="etapa-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 7c-8 0-13 6-13 14 0 7 4 11 10 13v7h7v-7c6-3 9-8 9-15C37 12 32 7 24 7Z"/><path d="M18 20c1-4 4-6 8-6m-5 25h8"/></svg></span>
+        <h3>Embarazo</h3>
+        <p>Prepararse, informarse y cuidar el comienzo de una nueva historia.</p>
+      </li>
+      <li class="ciba-etapa etapa-nacimiento">
+        <span class="etapa-numero">02</span>
+        <span class="etapa-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 7c-7 0-12 5-12 12 0 8 5 13 12 13s12-5 12-13C36 12 31 7 24 7Z"/><path d="M17 33c-4 2-6 5-6 9h26c0-4-2-7-6-9M20 19h.1M28 19h.1M20 25c2 2 6 2 8 0"/></svg></span>
+        <h3>Nacimiento a 6 meses</h3>
+        <p>Vínculo, lactancia, protección y adaptación a la vida familiar.</p>
+      </li>
+      <li class="ciba-etapa etapa-exploracion">
+        <span class="etapa-numero">03</span>
+        <span class="etapa-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 28c0-9 7-16 16-16s16 7 16 16-7 13-16 13S8 37 8 28Z"/><path d="M18 27h.1M30 27h.1M19 33c3 3 7 3 10 0M24 12V6m-4 0h8"/></svg></span>
+        <h3>6 a 12 meses</h3>
+        <p>Explorar, descubrir nuevos alimentos y acompañar el desarrollo.</p>
+      </li>
+      <li class="ciba-etapa etapa-descubrimiento">
+        <span class="etapa-numero">04</span>
+        <span class="etapa-icono" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 37c2-12 8-19 17-22 5-2 9-1 12 1-1 8-5 15-13 19-5 3-10 3-16 2Z"/><path d="M10 37c7-8 14-13 24-19M24 23l-1-8m-2 15-8-1"/></svg></span>
+        <h3>12 a 24 meses</h3>
+        <p>Autonomía, juego, comunicación y nuevas formas de aprender juntos.</p>
+      </li>
+    </ol>
+    <p class="ciba-ruta-nota">Cada niño y cada familia tienen su propio ritmo. Este recorrido organiza contenidos, no establece plazos rígidos de desarrollo.</p>
+  </div>
+</section>
+
+<section class="seccion recursos-destacados" id="recursos-destacados" aria-labelledby="recursos-titulo"><div class="contenedor"><div class="seccion-encabezado"><span class="etiqueta">Herramientas para la vida cotidiana</span><h2 class="titulo" id="recursos-titulo">Recursos que no te pueden faltar.</h2><p>Diez recursos de CIBA para consultar, escuchar, aprender y proteger.</p></div><div class="recursos-carrusel" aria-label="Carrusel de recursos destacados de CIBA" tabindex="0" role="region" aria-roledescription="carrusel" data-carrusel="recursos"><div class="recursos-track"><div class="recursos-grupo" role="list"><a class="recurso-destacado" href="c/C1/alimentos/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-hoja" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 82C27 66 20 44 34 29c9-10 21-6 18 8 7-18 25-21 32-7 9 19-8 40-34 52Z"/><path d="M50 82c-2-20 4-38 19-53M49 62 33 49M56 52l18-5"/></svg><i class="recurso-destello"></i></span><small>BIBLIOTECA · ALIMENTACIÓN</small><h3>Biblioteca de alimentos</h3><p>Consulta alimentos, propiedades, edades de introducción y formas seguras de preparación.</p><span class="recurso-ir">Explorar biblioteca ↗</span></a>
 <a class="recurso-destacado" href="c/C1/recetario/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-olla" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 43h60l-6 37H26l-6-37Z"/><path d="M30 43c0-13 8-21 20-21s20 8 20 21M36 56h28M43 67h14"/><path d="M50 10v8M16 25l7 5M84 25l-7 5"/></svg><i class="recurso-destello"></i></span><small>HERRAMIENTA · ALIMENTACIÓN</small><h3>¿Qué cocino hoy?</h3><p>Una ayuda práctica para explorar preparaciones a partir de los alimentos disponibles en casa.</p><span class="recurso-ir">Abrir herramienta ↗</span></a>
 <a class="recurso-destacado" href="c/C1/fonoteca/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-disco" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="25"/><circle cx="50" cy="50" r="9"/><circle cx="50" cy="50" r="3" class="relleno"/></svg><i class="recurso-destello"></i></span><small>AUDIO · CULTURA INFANTIL</small><h3>Fonoteca infantil</h3><p>Canciones, nanas, rondas y juegos cantados para compartir la música en familia.</p><span class="recurso-ir">Entrar a la fonoteca ↗</span></a>
 <a class="recurso-destacado" href="plataforma/recursos/descargables/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-descarga" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 16h30l15 15v53H28z"/><path d="M58 16v17h15M39 48h23M39 59h23M39 70h15"/><path d="M50 37v9m-7-6 7 7 7-7"/></svg><i class="recurso-destello"></i></span><small>PLATAFORMA · MATERIALES</small><h3>Recursos descargables</h3><p>Guías y materiales útiles para consultar, guardar o imprimir cuando los necesites.</p><span class="recurso-ir">Ver materiales ↗</span></a>
@@ -2136,5 +2359,36 @@ else{entry.target.classList.remove("ciba-visible","ciba-exit");}
 targets.forEach(el=>observer.observe(el));
 })();
 </script>
+
+<script id="ciba-refinamiento-interacciones">
+(()=>{"use strict";
+const raiz=document.documentElement;
+const boton=document.querySelector(".ciba-tema-toggle");
+const subir=document.createElement("button");
+subir.className="ciba-subir";
+subir.type="button";
+subir.setAttribute("aria-label","Volver al inicio");
+subir.title="Volver al inicio";
+subir.textContent="↑";
+document.body.appendChild(subir);
+function aplicarTema(tema){
+  if(tema==="oscuro"){raiz.setAttribute("data-tema","oscuro");boton?.setAttribute("aria-pressed","true");boton?.setAttribute("aria-label","Activar modo claro");}
+  else{raiz.removeAttribute("data-tema");boton?.setAttribute("aria-pressed","false");boton?.setAttribute("aria-label","Activar modo nocturno");}
+}
+let guardado=null;
+try{guardado=localStorage.getItem("ciba-tema");}catch(e){}
+aplicarTema(guardado==="oscuro"?"oscuro":"claro");
+boton?.addEventListener("click",()=>{
+  const nuevo=raiz.getAttribute("data-tema")==="oscuro"?"claro":"oscuro";
+  aplicarTema(nuevo);
+  try{localStorage.setItem("ciba-tema",nuevo);}catch(e){}
+});
+function actualizarSubir(){subir.classList.toggle("visible",window.scrollY>520);}
+window.addEventListener("scroll",actualizarSubir,{passive:true});
+actualizarSubir();
+subir.addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+})();
+</script>
+
 </body>
 </html>
