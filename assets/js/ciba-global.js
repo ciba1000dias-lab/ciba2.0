@@ -48,7 +48,7 @@
   };
   const idiomaActual = (document.documentElement.lang || "es").toLowerCase();
   const textoSelectorActual = textosSelectorIdiomas[idiomaActual] || textosSelectorIdiomas.es;
-  const datosIdiomaActual = idiomasCiba.find(item => item.code === idiomaActual) || idiomasCiba[0];
+  const datosIdiomaActual = idiomasCiba.find(item => item.code.toLowerCase() === idiomaActual) || idiomasCiba[0];
 
   function agregarIdiomasMenu(panel, encabezado = textoSelectorActual.menu) {
     panel.appendChild(elemento("div","ciba-global-enlace ciba-global-superseccion",encabezado));
