@@ -2247,6 +2247,14 @@ html[data-tema="oscuro"] .hero .hero-imagen,
 .ciba-franja-instituciones .inst-ops{background:#173B68;}
 @media(max-width:520px){.ciba-franja-instituciones a{min-height:64px;padding:8px 3px;font-size:8px;letter-spacing:0;overflow-wrap:anywhere;}}
 @media(prefers-reduced-motion:reduce){.ciba-franja-instituciones a{transition:none;}}
+
+/* Navegación manual de carruseles: controles de escritorio y gestos táctiles */
+.ciba-carrusel-controles{position:absolute;z-index:5;inset:50% 12px auto;display:flex;justify-content:space-between;transform:translateY(-50%);pointer-events:none}
+.ciba-carrusel-control{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(73,58,50,.2);border-radius:50%;background:rgba(255,253,248,.94);color:#493a32;font:400 32px/1 Arial,sans-serif;box-shadow:0 4px 16px rgba(40,30,20,.16);cursor:pointer;pointer-events:auto;transition:background .2s,transform .2s,box-shadow .2s}
+.ciba-carrusel-control:hover{background:#fff;transform:scale(1.07);box-shadow:0 6px 20px rgba(40,30,20,.22)}
+.ciba-carrusel-control:focus-visible{outline:3px solid #176a70;outline-offset:3px}
+@media(max-width:760px){.ciba-carrusel-controles{display:none}.recursos-carrusel,.recientes-carrusel{touch-action:pan-y;}}
+@media(prefers-reduced-motion:reduce){.ciba-carrusel-control{transition:none}}
 </style>
 </head>
 
@@ -2702,9 +2710,16 @@ clone.querySelectorAll("a,button,[tabindex]").forEach(e=>e.setAttribute("tabinde
 let width=0,x=dir<0?0:-1,drag=false,sx=0,ox=0,moved=false,suppress=false,pause=false,last=0,captureTarget=null;
 function wrap(){if(!width)return;if(dir<0){while(x<=-width)x+=width;while(x>0)x-=width;}else{while(x>=0)x-=width;while(x< -width)x+=width;}}
 function paint(){t.style.transform="translate3d("+x+"px,0,0)";}
+const controls=document.createElement("div");controls.className="ciba-carrusel-controles";controls.setAttribute("aria-label","Controles del carrusel");
+const anterior=document.createElement("button");anterior.type="button";anterior.className="ciba-carrusel-control";anterior.textContent="‹";anterior.setAttribute("aria-label","Ver tarjetas anteriores");
+const siguiente=document.createElement("button");siguiente.type="button";siguiente.className="ciba-carrusel-control";siguiente.textContent="›";siguiente.setAttribute("aria-label","Ver tarjetas siguientes");
+controls.append(anterior,siguiente);c.appendChild(controls);
+function moverManual(sentido){const paso=Math.max(220,Math.round(c.clientWidth*.72));x+=(sentido==="anterior"?1:-1)*(dir<0?1:-1)*paso;wrap();paint();pause=true;last=0;window.clearTimeout(moverManual.reanudar);moverManual.reanudar=window.setTimeout(()=>{pause=false;last=0;},2400);}
+anterior.addEventListener("click",()=>moverManual("anterior"));
+siguiente.addEventListener("click",()=>moverManual("siguiente"));
 function measure(){width=g.getBoundingClientRect().width;if(width&&dir>0&&x===-1)x=-width;wrap();paint();}
 function tick(now){if(!last)last=now;const dt=Math.min((now-last)/1000,.05);last=now;if(!drag&&!pause&&!reducido.matches&&width){x+=dir*speed*dt;wrap();paint();}requestAnimationFrame(tick);}
-c.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;drag=true;moved=false;sx=e.clientX;ox=x;last=0;c.classList.add("arrastrando");captureTarget=e.target.closest("a,button")||c;try{captureTarget.setPointerCapture(e.pointerId);}catch{captureTarget=c;try{c.setPointerCapture(e.pointerId);}catch{}}});
+c.addEventListener("pointerdown",e=>{if(e.target.closest(".ciba-carrusel-controles"))return;if(e.pointerType==="mouse"&&e.button!==0)return;drag=true;moved=false;sx=e.clientX;ox=x;last=0;c.classList.add("arrastrando");captureTarget=e.target.closest("a,button")||c;try{captureTarget.setPointerCapture(e.pointerId);}catch{captureTarget=c;try{c.setPointerCapture(e.pointerId);}catch{}}});
 c.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-sx;if(Math.abs(dx)>7)moved=true;x=ox+dx;wrap();paint();});
 function end(e){if(!drag)return;drag=false;c.classList.remove("arrastrando");if(e&&e.pointerType==="touch")pause=false;if(moved){suppress=true;setTimeout(()=>suppress=false,100);}last=0;const target=captureTarget||c;if(e&&target.hasPointerCapture?.(e.pointerId)){try{target.releasePointerCapture(e.pointerId);}catch{}}captureTarget=null;}
 c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);c.addEventListener("lostpointercapture",()=>{drag=false;c.classList.remove("arrastrando");});
