@@ -773,7 +773,69 @@ body{background:var(--marfil);color:var(--tinta)}
   color:#397653 !important;
 }
 
-</style>
+
+    
+    /* CIBA · CRIANZA · identidad verde claro y contraste accesible */
+    :root {
+      --noche:#173B2D;
+      --noche2:#24543E;
+      --verde:#4D8B62;
+      --verde-claro:#D9EAD8;
+      --tierra:#2F6B45;
+      --terracota:#5C8D62;
+      --oro:#B7D7A8;
+      --marfil:#F1F7EF;
+      --papel:#FFFFFF;
+      --tinta:#20352A;
+      --suave:#52685A;
+      --linea:#D4E4D2;
+    }
+    body { background:#F1F7EF; color:#20352A; }
+    .cabecera { background:rgba(226,240,223,.98); color:#173B2D; border-bottom:1px solid #C9DEC8; }
+    .marca-texto { color:#173B2D; }
+    .marca-texto small,.marca-simbolo { color:#2F6B45; }
+    .hero {
+      color:#173B2D;
+      background:radial-gradient(circle at 78% 25%,rgba(77,139,98,.16),transparent 35%),
+        linear-gradient(120deg,#E5F1E2 0%,#D8EAD5 58%,#CBE2C9 100%);
+    }
+    .hero::before {
+      opacity:.22;
+      background-image:linear-gradient(rgba(23,59,45,.09) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(23,59,45,.09) 1px,transparent 1px);
+    }
+    .sobrelinea,.hero h1 em { color:#2F6B45; }
+    .sobrelinea::before { background:#4D8B62; }
+    .hero-descripcion,.hero-pie { color:#314F3C; }
+    .hero-pie { border-top:1px solid rgba(23,59,45,.18); }
+    .hero-imagen-marco { border-color:rgba(47,107,69,.42); background:rgba(255,255,255,.38); box-shadow:0 20px 55px rgba(23,59,45,.14); }
+    .imagen-sello { background:#2F6B45; color:#FFFFFF; }
+    .boton-dorado { background:#2F6B45; color:#FFFFFF; }
+    .boton-dorado:hover { background:#24543E; }
+    .boton-contorno { border-color:#4D7657; color:#173B2D; }
+    .etiqueta,.articulo small,.articulo-ir { color:#2F6B45; }
+    .frase { border-left-color:#4D8B62; background:#E4F0E2; }
+    .frase blockquote,.grupo-titulo,.articulo h3,.cierre h2 { color:#173B2D; }
+    .frase p { color:#2F6B45; }
+    .biblioteca { background:#E7F1E5; }
+    .grupo-titulo::before { background:#4D8B62; }
+    .articulo { border-color:#D0E2CF; background:#FFFFFF; }
+    .articulo-numero { background:#D9EAD8; color:#173B2D; }
+    .biblioteca-estado { border-color:#D0E2CF; background:#FFFFFF; color:#52685A; }
+    .cierre { background:#DCEBDD; }
+    .cierre p { color:#405B49; }
+    .boton-noche { background:#24543E; color:#FFFFFF; }
+    .pie { background:#173B2D; color:#EAF4E8; }
+    .pie h3 { color:#CBE2C9; }
+    .pie p,.pie a { color:#E0EDE0; }
+    .pie-final { border-top-color:rgba(234,244,232,.2); color:#D0E2D0; }
+    a:focus-visible,button:focus-visible { outline:3px solid #2F6B45; outline-offset:4px; }
+    .ciba-alimentos-filtro { color:#24543E; }
+    @media (prefers-reduced-motion:reduce) {
+      .boton:hover,.articulo:hover { transform:none; }
+    }
+
+  </style>
 </head>
 
 <body>
