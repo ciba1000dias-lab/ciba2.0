@@ -1912,6 +1912,149 @@ html[data-tema="oscuro"] .ciba-subir{background:#e58b98;color:#173b3d}
 }
 </style>
 
+
+<style id="ciba-contraste-real">
+/* CIBA · contraste real para el modo claro. Superficies sólidas, texto oscuro y sin efecto cristal. */
+html:not([data-tema="oscuro"]) {
+  --tinta:#172f2d;
+  --suave:#405650;
+  --linea:#b9c9c3;
+  --papel:#ffffff;
+  --marfil:#f3f6f3;
+  color-scheme:light;
+}
+html:not([data-tema="oscuro"]) body {
+  background:#f3f6f3 !important;
+  color:#172f2d !important;
+}
+html:not([data-tema="oscuro"]) .cabecera {
+  background:#ffffff !important;
+  color:#173f40 !important;
+  border-bottom:2px solid #c6d5cf !important;
+  box-shadow:0 3px 12px rgba(20,55,48,.08) !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+html:not([data-tema="oscuro"]) .marca-texto {color:#173f40 !important}
+html:not([data-tema="oscuro"]) .marca-texto small {color:#9b455b !important}
+html:not([data-tema="oscuro"]) .marca-simbolo {color:#176a62 !important;filter:none !important}
+html:not([data-tema="oscuro"]) .ciba-tema-toggle {
+  background:#173f40 !important;color:#fff !important;border:2px solid #173f40 !important;
+  box-shadow:none !important;
+}
+html:not([data-tema="oscuro"]) .hero {
+  color:#fff !important;
+  background:#124b4d !important;
+  border-radius:0 0 24px 24px !important;
+}
+html:not([data-tema="oscuro"]) .hero::before {
+  opacity:.12 !important;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px) !important;
+}
+html:not([data-tema="oscuro"]) .hero::after {border-color:rgba(255,255,255,.22) !important}
+html:not([data-tema="oscuro"]) .hero h1,
+html:not([data-tema="oscuro"]) .hero h1 em {color:#fff !important}
+html:not([data-tema="oscuro"]) .hero .sobrelinea {color:#ffe0b8 !important;background:#173f40 !important;border:1px solid #8eb5a8 !important;backdrop-filter:none !important}
+html:not([data-tema="oscuro"]) .hero-descripcion {color:#f2f7f4 !important}
+html:not([data-tema="oscuro"]) .hero .boton-dorado {background:#f3d39b !important;color:#243a32 !important}
+html:not([data-tema="oscuro"]) .hero .boton-contorno {background:#173f40 !important;color:#fff !important;border:2px solid #d7e8df !important}
+html:not([data-tema="oscuro"]) .hero-imagen-marco {
+  background:#173f40 !important;border:2px solid #d5c18f !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.22) !important;backdrop-filter:none !important;
+}
+html:not([data-tema="oscuro"]) .imagen-sello {background:#f3d39b !important;color:#243a32 !important;border:2px solid #fff !important;backdrop-filter:none !important}
+html:not([data-tema="oscuro"]) .hero-pie {background:#103c3e !important;color:#fff !important;border-top:1px solid #6f9990 !important;backdrop-filter:none !important}
+html:not([data-tema="oscuro"]) .busqueda,
+html:not([data-tema="oscuro"]) .filosofia,
+html:not([data-tema="oscuro"]) .recientes-seccion {background:#fff !important;backdrop-filter:none !important}
+html:not([data-tema="oscuro"]) .busqueda h2,
+html:not([data-tema="oscuro"]) .seccion h2.titulo,
+html:not([data-tema="oscuro"]) .ciba-ruta-titulo h2 {color:#173f40 !important}
+html:not([data-tema="oscuro"]) .busqueda p,
+html:not([data-tema="oscuro"]) .seccion-encabezado p,
+html:not([data-tema="oscuro"]) .filosofia-texto p,
+html:not([data-tema="oscuro"]) .busqueda p,
+html:not([data-tema="oscuro"]) .recursos-ayuda,
+html:not([data-tema="oscuro"]) .recientes-ayuda,
+html:not([data-tema="oscuro"]) .estado-catalogo {color:#405650 !important}
+html:not([data-tema="oscuro"]) .busqueda-caja {
+  background:#fff !important;border:2px solid #78958a !important;
+  box-shadow:none !important;backdrop-filter:none !important;
+}
+html:not([data-tema="oscuro"]) .busqueda-caja input {color:#172f2d !important}
+html:not([data-tema="oscuro"]) .busqueda-caja input::placeholder {color:#52665e !important;opacity:1 !important}
+html:not([data-tema="oscuro"]) .busqueda-caja button {background:#173f40 !important;color:#fff !important}
+html:not([data-tema="oscuro"]) .columnas-seccion {background:#edf3ef !important}
+html:not([data-tema="oscuro"]) .columna-home {border:2px solid rgba(255,255,255,.55) !important}
+html:not([data-tema="oscuro"]) .columna-home p {color:#fff !important}
+html:not([data-tema="oscuro"]) .ciba-ruta {background:#e8f0ec !important}
+html:not([data-tema="oscuro"]) .ciba-cita,
+html:not([data-tema="oscuro"]) .ciba-etapa {
+  background:#fff !important;border:2px solid #b7cbc2 !important;
+  box-shadow:0 5px 14px rgba(20,55,48,.06) !important;backdrop-filter:none !important;
+}
+html:not([data-tema="oscuro"]) .ciba-cita blockquote,
+html:not([data-tema="oscuro"]) .ciba-etapa h3 {color:#173f40 !important}
+html:not([data-tema="oscuro"]) .ciba-ruta-titulo p,
+html:not([data-tema="oscuro"]) .ciba-etapa p,
+html:not([data-tema="oscuro"]) .ciba-ruta-nota {color:#405650 !important}
+html:not([data-tema="oscuro"]) .etapa-numero {color:#405b50 !important}
+html:not([data-tema="oscuro"]) .areas {background:#e8eee9 !important}
+html:not([data-tema="oscuro"]) .area-card {
+  background:#fff !important;border:1px solid #b8c9c1 !important;
+  box-shadow:0 4px 12px rgba(20,55,48,.06) !important;
+}
+html:not([data-tema="oscuro"]) .area-card p,
+html:not([data-tema="oscuro"]) .area-card-descripcion {color:#344d45 !important}
+html:not([data-tema="oscuro"]) .filosofia-frase {background:#edf2ed !important;box-shadow:none !important}
+html:not([data-tema="oscuro"]) .filosofia-frase blockquote {color:#173f40 !important}
+html:not([data-tema="oscuro"]) .personajes {background:#173f40 !important}
+html:not([data-tema="oscuro"]) .personaje {
+  background:#20575a !important;border:1px solid #86aaa0 !important;
+  backdrop-filter:none !important;box-shadow:none !important;
+}
+html:not([data-tema="oscuro"]) .personaje p {color:#f0f6f3 !important}
+html:not([data-tema="oscuro"]) .invitacion {background:#e8eee9 !important}
+html:not([data-tema="oscuro"]) .invitacion h2 {color:#173f40 !important}
+html:not([data-tema="oscuro"]) .invitacion p {color:#405650 !important}
+html:not([data-tema="oscuro"]) .invitacion .boton {background:#173f40 !important;color:#fff !important}
+html:not([data-tema="oscuro"]) .recursos-destacados {background:#edf3ef !important}
+html:not([data-tema="oscuro"]) .recurso-destacado,
+html:not([data-tema="oscuro"]) .articulo-reciente {
+  background:#fff !important;border:1px solid #b9cbc3 !important;
+  box-shadow:0 5px 16px rgba(20,55,48,.07) !important;
+}
+html:not([data-tema="oscuro"]) .recurso-destacado h3,
+html:not([data-tema="oscuro"]) .articulo-reciente strong {color:#173f40 !important}
+html:not([data-tema="oscuro"]) .recurso-destacado p,
+html:not([data-tema="oscuro"]) .reciente-descripcion {color:#405650 !important}
+html:not([data-tema="oscuro"]) .reciente-cabezal,
+html:not([data-tema="oscuro"]) .reciente-ir,
+html:not([data-tema="oscuro"]) .recurso-ir {color:#8d3d54 !important}
+html:not([data-tema="oscuro"]) .resultado {background:#fff !important;border:1px solid #aebfb7 !important}
+html:not([data-tema="oscuro"]) .resultado strong {color:#173f40 !important}
+html:not([data-tema="oscuro"]) .resultado span {color:#405650 !important}
+html:not([data-tema="oscuro"]) .pie {background:#123638 !important}
+html:not([data-tema="oscuro"]) .pie p,
+html:not([data-tema="oscuro"]) .pie a,
+html:not([data-tema="oscuro"]) .pie-final,
+html:not([data-tema="oscuro"]) .aviso {color:#f0f6f3 !important}
+html:not([data-tema="oscuro"]) .ciba-columnas-barra .ciba-columna-acceso,
+html:not([data-tema="oscuro"]) .ciba-columnas-barra.en-movimiento .ciba-columna-acceso,
+html:not([data-tema="oscuro"]) .ciba-columnas-barra.en-cima .ciba-columna-acceso {
+  background:#173f40 !important;border:1px solid #a9c8bd !important;
+  color:#fff !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.18) !important;
+}
+html:not([data-tema="oscuro"]) .ciba-tema-toggle:focus-visible,
+html:not([data-tema="oscuro"]) a:focus-visible,
+html:not([data-tema="oscuro"]) button:focus-visible,
+html:not([data-tema="oscuro"]) input:focus-visible {outline:3px solid #9b455b !important;outline-offset:3px !important}
+@media(prefers-reduced-transparency:reduce) {
+  html:not([data-tema="oscuro"]) * {backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+}
+</style>
+
 </head>
 
 <body>
