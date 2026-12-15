@@ -1456,7 +1456,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 .hero .hero-descripcion{max-width:540px;color:#f3eee4!important;font-size:clamp(14px,1.25vw,17px);line-height:1.8}
 .hero .boton-dorado{background:#e6c994!important;color:#173c32!important}
 .hero .boton-contorno{border-color:rgba(255,255,255,.72)!important;color:#fff!important}
-.hero .hero-imagen-marco{display:none!important}
+.hero .hero-imagen-marco{display:block!important}
 .hero .hero-pie{z-index:4;color:#f4ead7;border-top-color:rgba(255,255,255,.25);background:rgba(12,35,29,.12)}
 .hero .hero-pie .contenedor{width:min(1220px,calc(100% - 48px))}
 .ciba-hero-dibujos{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
@@ -1572,6 +1572,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 .reciente-cargando,.recientes-ayuda,.recursos-ayuda{color:#4b5750}
 .pie p,.pie a{color:#dce5dc}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #075d63;outline-offset:3px}
+
 
 </style>
 
@@ -2053,8 +2054,217 @@ html:not([data-tema="oscuro"]) input:focus-visible {outline:3px solid #9b455b !i
 @media(prefers-reduced-transparency:reduce) {
   html:not([data-tema="oscuro"]) * {backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 }
+
+/* CIBA · Corrección integral del tema oscuro y recuperación de la imagen de portada */
+.hero{
+  background:
+    radial-gradient(circle at 78% 28%,rgba(201,120,85,.20),transparent 34%),
+    linear-gradient(120deg,#172b27 0%,#203a33 58%,#34483a 100%) !important;
+}
+.hero .hero-contenido{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.02fr) minmax(300px,.88fr)!important;
+  align-items:center!important;
+  gap:clamp(28px,5vw,68px)!important;
+  min-height:0!important;
+  padding:clamp(64px,9vh,105px) 0 112px!important;
+}
+.hero .hero-texto{max-width:680px!important}
+.hero .hero-imagen-marco{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  min-height:clamp(330px,39vw,455px)!important;
+  max-width:560px!important;
+  justify-self:end!important;
+  padding:10px!important;
+  border:1px solid rgba(231,201,148,.72)!important;
+  border-radius:44% 44% 12px 12px!important;
+  background:#263d34!important;
+  box-shadow:0 24px 65px rgba(0,0,0,.32)!important;
+}
+.hero .hero-imagen{
+  display:block!important;
+  position:absolute!important;
+  inset:10px!important;
+  width:calc(100% - 20px)!important;
+  height:calc(100% - 20px)!important;
+  object-fit:cover!important;
+  border-radius:44% 44% 6px 6px!important;
+  background:#526e56!important;
+}
+@media(max-width:760px){
+  .hero .hero-contenido{
+    grid-template-columns:1fr!important;
+    gap:28px!important;
+    padding:70px 0 104px!important;
+  }
+  .hero .hero-imagen-marco{
+    justify-self:center!important;
+    min-height:clamp(260px,72vw,360px)!important;
+    max-width:520px!important;
+    margin:0 8px!important;
+  }
+  .hero .hero-pie .contenedor{flex-direction:column!important;gap:7px!important}
+}
+
+/* Paleta nocturna completa: superficies opacas y contraste legible */
+html[data-tema="oscuro"]{
+  color-scheme:dark;
+  --marfil:#101c1b;
+  --papel:#172725;
+  --tinta:#edf4ef;
+  --suave:#c0cec6;
+  --linea:#40534b;
+}
+html[data-tema="oscuro"] body{background:#101c1b!important;color:#edf4ef!important}
+html[data-tema="oscuro"] .cabecera{background:#101f1d!important;border-bottom:1px solid #40534b!important;backdrop-filter:none!important}
+html[data-tema="oscuro"] .marca-texto{color:#f4f6ef!important}
+html[data-tema="oscuro"] .busqueda,
+html[data-tema="oscuro"] .columnas-seccion,
+html[data-tema="oscuro"] .areas,
+html[data-tema="oscuro"] .filosofia,
+html[data-tema="oscuro"] .recursos-destacados,
+html[data-tema="oscuro"] .recientes-seccion{
+  background:#142321!important;
+}
+html[data-tema="oscuro"] .busqueda-interior,
+html[data-tema="oscuro"] .busqueda-caja,
+html[data-tema="oscuro"] .resultado,
+html[data-tema="oscuro"] .area-card,
+html[data-tema="oscuro"] .recurso-destacado,
+html[data-tema="oscuro"] .articulo-reciente,
+html[data-tema="oscuro"] .ciba-etapa,
+html[data-tema="oscuro"] .ciba-cita,
+html[data-tema="oscuro"] .filosofia-frase,
+html[data-tema="oscuro"] .personaje{
+  background:#1c302c!important;
+  border:1px solid #496057!important;
+  color:#edf4ef!important;
+  box-shadow:none!important;
+}
+html[data-tema="oscuro"] .busqueda h2,
+html[data-tema="oscuro"] .seccion h2.titulo,
+html[data-tema="oscuro"] .area-card h3,
+html[data-tema="oscuro"] .recurso-destacado h3,
+html[data-tema="oscuro"] .articulo-reciente strong,
+html[data-tema="oscuro"] .ciba-etapa h3,
+html[data-tema="oscuro"] .ciba-cita blockquote,
+html[data-tema="oscuro"] .filosofia-frase blockquote,
+html[data-tema="oscuro"] .invitacion h2,
+html[data-tema="oscuro"] .personaje h3{
+  color:#f4f7f2!important;
+}
+html[data-tema="oscuro"] .busqueda p,
+html[data-tema="oscuro"] .seccion-encabezado p,
+html[data-tema="oscuro"] .area-card p,
+html[data-tema="oscuro"] .area-card-descripcion,
+html[data-tema="oscuro"] .recurso-destacado p,
+html[data-tema="oscuro"] .reciente-descripcion,
+html[data-tema="oscuro"] .recientes-ayuda,
+html[data-tema="oscuro"] .recursos-ayuda,
+html[data-tema="oscuro"] .ciba-etapa p,
+html[data-tema="oscuro"] .ciba-ruta-nota,
+html[data-tema="oscuro"] .filosofia-texto p,
+html[data-tema="oscuro"] .personaje p,
+html[data-tema="oscuro"] .invitacion p,
+html[data-tema="oscuro"] .estado-catalogo{
+  color:#c5d4cc!important;
+}
+html[data-tema="oscuro"] .etiqueta,
+html[data-tema="oscuro"] .area-card small,
+html[data-tema="oscuro"] .reciente-cabezal,
+html[data-tema="oscuro"] .reciente-ir,
+html[data-tema="oscuro"] .recurso-ir{
+  color:#e8c98e!important;
+}
+html[data-tema="oscuro"] .busqueda-caja input{background:transparent!important;color:#fff!important}
+html[data-tema="oscuro"] .busqueda-caja input::placeholder{color:#b9c9c1!important;opacity:1}
+html[data-tema="oscuro"] .busqueda-caja button,
+html[data-tema="oscuro"] .invitacion .boton{background:#e4c58b!important;color:#172b27!important}
+html[data-tema="oscuro"] .ciba-ruta{background:#122320!important}
+html[data-tema="oscuro"] .ciba-ruta-titulo h2,
+html[data-tema="oscuro"] .ciba-ruta-titulo h2 em{color:#f4f7f2!important}
+html[data-tema="oscuro"] .ciba-ruta-titulo p{color:#c5d4cc!important}
+html[data-tema="oscuro"] .invitacion{background:#1b302b!important}
+html[data-tema="oscuro"] .pie{background:#091513!important}
+html[data-tema="oscuro"] .pie p,
+html[data-tema="oscuro"] .pie a,
+html[data-tema="oscuro"] .pie-final,
+html[data-tema="oscuro"] .aviso{color:#cbd8d1!important}
+html[data-tema="oscuro"] .ciba-tema-toggle{background:#263f38!important;border:1px solid #668174!important;color:#fff!important}
+html[data-tema="oscuro"] .ciba-subir{background:#e4c58b!important;color:#172b27!important}
+html[data-tema="oscuro"] .ciba-columnas-barra .ciba-columna-acceso{
+  background:#203a33!important;color:#fff!important;border:1px solid #668174!important;backdrop-filter:none!important;
+}
+html[data-tema="oscuro"] a:focus-visible,
+html[data-tema="oscuro"] button:focus-visible,
+html[data-tema="oscuro"] input:focus-visible{
+  outline:3px solid #f0ce91!important;outline-offset:3px!important;
+}
+html[data-tema="oscuro"] *,
+html[data-tema="oscuro"] *::before,
+html[data-tema="oscuro"] *::after{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+
+
+/* Regla final de seguridad: la fotografía de portada se muestra en ambos temas */
+html:not([data-tema="oscuro"]) .hero .hero-imagen-marco,
+html[data-tema="oscuro"] .hero .hero-imagen-marco,
+.hero .hero-imagen-marco{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+html:not([data-tema="oscuro"]) .hero .hero-imagen,
+html[data-tema="oscuro"] .hero .hero-imagen,
+.hero .hero-imagen{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:absolute!important;
+  inset:10px!important;
+  width:calc(100% - 20px)!important;
+  height:calc(100% - 20px)!important;
+  object-fit:cover!important;
+}
+
 </style>
 
+
+<style id="ciba-panel-instituciones">
+.ciba-instituciones-trigger{position:fixed;z-index:120;left:0;top:46%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;padding:13px 9px;border:1px solid #b9a77f;border-left:0;border-radius:0 12px 12px 0;background:#173b34;color:#fff8e8;box-shadow:0 5px 22px rgba(0,0,0,.2);cursor:pointer}
+.ciba-instituciones-trigger svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ciba-instituciones-trigger span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;font-weight:800;letter-spacing:.08em}
+.ciba-instituciones-backdrop{position:fixed;z-index:129;inset:0;background:rgba(8,20,17,.48);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.ciba-instituciones-panel{position:fixed;z-index:130;inset:0 auto 0 0;width:min(355px,88vw);padding:28px 22px 24px;background:#fffdf7;color:#29332d;box-shadow:12px 0 38px rgba(0,0,0,.2);transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain}
+.ciba-instituciones-abierto .ciba-instituciones-backdrop{opacity:1;visibility:visible}
+.ciba-instituciones-abierto .ciba-instituciones-panel{transform:translateX(0)}
+.ciba-panel-cabeza{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:20px;border-bottom:1px solid #e4ddcf}
+.ciba-panel-cabeza small{display:block;margin-bottom:8px;color:#8b6240;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.ciba-panel-cabeza h2{margin:0;font:400 27px/1.15 Georgia,serif;color:#203a33}
+.ciba-panel-cabeza p{margin:8px 0 0;color:#626b62;font-size:12px;line-height:1.6}
+.ciba-panel-cerrar{width:38px;height:38px;flex:0 0 38px;border:1px solid #d8d0c2;border-radius:50%;background:#fff;color:#29332d;font-size:22px;cursor:pointer}
+.ciba-instituciones-panel .instituciones-lista{display:grid;gap:10px;margin-top:22px}
+.ciba-instituciones-panel .institucion-enlace{padding:11px;border:1px solid #e4ddcf;border-radius:12px;background:#fff;transition:background .2s,border-color .2s}
+.ciba-instituciones-panel .institucion-enlace:hover,.ciba-instituciones-panel .institucion-enlace:focus-visible{background:#f4f0e6;border-color:#b9a77f;transform:translateX(2px)}
+.ciba-instituciones-panel .institucion-enlace strong{color:#243b32;font-size:13px}
+.ciba-instituciones-panel .institucion-enlace small{color:#606b61;font-size:11px}
+.ciba-instituciones-panel .institucion-flecha{color:#8b6240}
+.ciba-panel-nota{margin:20px 2px 0;color:#687168;font-size:10px;line-height:1.6}
+html[data-tema="oscuro"] .ciba-instituciones-panel{background:#172b27;color:#e9eee5}
+html[data-tema="oscuro"] .ciba-panel-cabeza{border-color:#40564b}
+html[data-tema="oscuro"] .ciba-panel-cabeza h2{color:#f5f0e5}
+html[data-tema="oscuro"] .ciba-panel-cabeza p,html[data-tema="oscuro"] .ciba-panel-nota{color:#c4cec4}
+html[data-tema="oscuro"] .ciba-panel-cerrar{border-color:#53675c;background:#203a33;color:#f5f0e5}
+html[data-tema="oscuro"] .ciba-instituciones-panel .institucion-enlace{border-color:#40564b;background:#203a33}
+html[data-tema="oscuro"] .ciba-instituciones-panel .institucion-enlace:hover{background:#29473d}
+html[data-tema="oscuro"] .ciba-instituciones-panel .institucion-enlace strong{color:#fff8eb}
+html[data-tema="oscuro"] .ciba-instituciones-panel .institucion-enlace small{color:#d7cbb9}
+@media(max-width:680px){.ciba-instituciones-trigger{top:52%;padding:11px 7px}.ciba-instituciones-trigger span{font-size:9px}.ciba-instituciones-panel{padding:23px 17px}.ciba-instituciones-panel .instituciones-lista{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ciba-instituciones-backdrop,.ciba-instituciones-panel,.ciba-instituciones-panel .institucion-enlace{transition:none}}
+</style>
 </head>
 
 <body>
@@ -2326,7 +2536,36 @@ html:not([data-tema="oscuro"]) input:focus-visible {outline:3px solid #9b455b !i
 <div><h3>CIBA</h3><p>Crianza · INFORMÁTICA · Bienestar · Acompañamiento. Una plataforma cubana de educación parental para crecer en familia.</p><p class="pie-lema">Crecemos acompañándonos.</p></div>
 <div><h3>Explorar</h3><p><a href="c/C1/">Crianza</a></p><p><a href="i/I1/">INFORMÁTICA</a></p><p><a href="b/">Bienestar</a></p><p><a href="a/">Acompañamiento</a></p></div>
 <div><h3>Comunidad</h3><p><a href="https://whatsapp.com/channel/0029VbAOKuw2975HsSJutV32" target="_blank" rel="noopener noreferrer">Canal de WhatsApp</a></p><p><a href="mailto:ciba.1000dias@gmail.com">Contacto CIBA</a></p><p><a href="plataforma/sobre-ciba/">Sobre el proyecto</a></p><p><a href="plataforma/confianza-y-legal/privacidad/">Privacidad</a></p></div>
-</div><div class="pie-final"><span>© CIBA · Crecemos acompañándonos.</span><span>Hecho con raíces, conocimiento y futuro.</span></div><div class="aviso">Los contenidos de CIBA son orientativos y no sustituyen la valoración profesional cuando esta sea necesaria.</div></div></footer><script>
+
+</div><div class="pie-final"><span>© CIBA · Crecemos acompañándonos.</span><span>Hecho con raíces, conocimiento y futuro.</span></div><div class="aviso">Los contenidos de CIBA son orientativos y no sustituyen la valoración profesional cuando esta sea necesaria.</div></div></footer>
+
+<button class="ciba-instituciones-trigger" id="ciba-instituciones-abrir" type="button" aria-controls="ciba-instituciones-panel" aria-expanded="false" aria-label="Abrir instituciones y recursos de confianza">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/></svg><span>Instituciones</span></button>
+<div class="ciba-instituciones-backdrop" id="ciba-instituciones-fondo" hidden></div>
+<aside class="ciba-instituciones-panel" id="ciba-instituciones-panel" role="dialog" aria-modal="true" aria-labelledby="ciba-panel-titulo" aria-hidden="true" tabindex="-1">
+<div class="ciba-panel-cabeza"><div><small>Biblioteca de confianza</small><h2 id="ciba-panel-titulo">Instituciones y recursos</h2><p>Fuentes externas para ampliar información sobre crianza, nutrición y salud infantil.</p></div><button class="ciba-panel-cerrar" id="ciba-instituciones-cerrar" type="button" aria-label="Cerrar menú">×</button></div>
+<nav class="instituciones-lista" aria-label="Instituciones y recursos externos">
+<a class="institucion-enlace" href="https://www.unicef.org/lac/crianza" target="_blank" rel="noopener noreferrer" aria-label="UNICEF, Portal de Crianza (abre en una pestaña nueva)"><span class="institucion-icono icono-unicef" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M10 24h28M24 3c-7 7-10 14-10 21s3 14 10 21M24 3c7 7 10 14 10 21s-3 14-10 21"/><circle cx="24" cy="17" r="4"/><path d="M16 32c1-5 4-8 8-8s7 3 8 8"/></svg></span><span><strong>UNICEF</strong><small>Portal de Crianza</small></span><span class="institucion-flecha" aria-hidden="true">↗</span></a>
+<a class="institucion-enlace" href="https://www.who.int/es/health-topics/infant-nutrition" target="_blank" rel="noopener noreferrer" aria-label="Organización Mundial de la Salud, Nutrición infantil (abre en una pestaña nueva)"><span class="institucion-icono icono-oms" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M5 24h38M24 3c-7 7-10 14-10 21s3 14 10 21M24 3c7 7 10 14 10 21s-3 14-10 21"/><path d="M24 11v26M18 16h12M18 32h12"/></svg></span><span><strong>OMS</strong><small>Nutrición infantil</small></span><span class="institucion-flecha" aria-hidden="true">↗</span></a>
+<a class="institucion-enlace" href="https://www.paho.org/es/temas/salud-nino" target="_blank" rel="noopener noreferrer" aria-label="Organización Panamericana de la Salud, Salud del niño (abre en una pestaña nueva)"><span class="institucion-icono icono-ops" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 43S5 31 5 18a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 13-19 25-19 25Z"/><path d="M24 17v15M16.5 24.5h15"/></svg></span><span><strong>OPS</strong><small>Salud del niño</small></span><span class="institucion-flecha" aria-hidden="true">↗</span></a>
+<a class="institucion-enlace" href="https://medlineplus.gov/spanish/" target="_blank" rel="noopener noreferrer" aria-label="MedlinePlus en español (abre en una pestaña nueva)"><span class="institucion-icono icono-medline" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M19 5h10v14h14v10H29v14H19V29H5V19h14Z"/></svg></span><span><strong>MedlinePlus</strong><small>Información de salud</small></span><span class="institucion-flecha" aria-hidden="true">↗</span></a>
+<a class="institucion-enlace" href="https://www.cecmed.cu/" target="_blank" rel="noopener noreferrer" aria-label="CECMED, sitio oficial de Cuba (abre en una pestaña nueva)"><span class="institucion-icono icono-cecmed" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 10-7 17-16 22C15 39 8 32 8 22V10Z"/><path d="m16 24 5 5 11-12"/></svg></span><span><strong>CECMED</strong><small>Medicamentos y seguridad</small></span><span class="institucion-flecha" aria-hidden="true">↗</span></a>
+</nav>
+<p class="ciba-panel-nota">CIBA facilita el acceso a estas fuentes. Cada enlace conduce al sitio oficial de la institución correspondiente.</p>
+</aside>
+<script id="ciba-panel-instituciones-script">
+(()=>{"use strict";
+const root=document.documentElement,open=document.getElementById("ciba-instituciones-abrir"),panel=document.getElementById("ciba-instituciones-panel"),back=document.getElementById("ciba-instituciones-fondo"),close=document.getElementById("ciba-instituciones-cerrar");
+if(!open||!panel||!back||!close)return;
+let previous=null;
+function show(){previous=document.activeElement;back.hidden=false;root.classList.add("ciba-instituciones-abierto");panel.setAttribute("aria-hidden","false");open.setAttribute("aria-expanded","true");document.body.style.overflow="hidden";close.focus();}
+function hide(){root.classList.remove("ciba-instituciones-abierto");panel.setAttribute("aria-hidden","true");open.setAttribute("aria-expanded","false");document.body.style.overflow="";back.hidden=true;if(previous&&typeof previous.focus==="function")previous.focus();else open.focus();}
+open.addEventListener("click",show);close.addEventListener("click",hide);back.addEventListener("click",hide);
+document.addEventListener("keydown",e=>{if(!root.classList.contains("ciba-instituciones-abierto"))return;if(e.key==="Escape"){e.preventDefault();hide();}if(e.key==="Tab"){const items=[...panel.querySelectorAll('a[href],button:not([disabled])')];if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+panel.querySelectorAll("a[href]").forEach(a=>a.addEventListener("click",()=>{if(a.target!=="_blank")hide();}));
+})();
+</script>
+<script>
     (() => {
       "use strict";
 
@@ -2494,14 +2733,14 @@ function init(c,gs,ts,dir,speed){
 const t=c.querySelector(ts),g=t&&t.querySelector(gs);if(!t||!g||t.dataset.cibaReady==="true")return;
 const clone=g.cloneNode(true);clone.setAttribute("aria-hidden","true");
 clone.querySelectorAll("a,button,[tabindex]").forEach(e=>e.setAttribute("tabindex","-1"));if(dir>0)t.insertBefore(clone,g);else t.appendChild(clone);t.dataset.cibaReady="true";
-let width=0,x=dir<0?0:-1,drag=false,sx=0,ox=0,moved=false,suppress=false,pause=false,last=0;
+let width=0,x=dir<0?0:-1,drag=false,sx=0,ox=0,moved=false,suppress=false,pause=false,last=0,captureTarget=null;
 function wrap(){if(!width)return;if(dir<0){while(x<=-width)x+=width;while(x>0)x-=width;}else{while(x>=0)x-=width;while(x< -width)x+=width;}}
 function paint(){t.style.transform="translate3d("+x+"px,0,0)";}
 function measure(){width=g.getBoundingClientRect().width;if(width&&dir>0&&x===-1)x=-width;wrap();paint();}
 function tick(now){if(!last)last=now;const dt=Math.min((now-last)/1000,.05);last=now;if(!drag&&!pause&&!reducido.matches&&width){x+=dir*speed*dt;wrap();paint();}requestAnimationFrame(tick);}
-c.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;drag=true;moved=false;sx=e.clientX;ox=x;last=0;c.classList.add("arrastrando");try{c.setPointerCapture(e.pointerId);}catch{}});
+c.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;drag=true;moved=false;sx=e.clientX;ox=x;last=0;c.classList.add("arrastrando");captureTarget=e.target.closest("a,button")||c;try{captureTarget.setPointerCapture(e.pointerId);}catch{captureTarget=c;try{c.setPointerCapture(e.pointerId);}catch{}}});
 c.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-sx;if(Math.abs(dx)>7)moved=true;x=ox+dx;wrap();paint();});
-function end(e){if(!drag)return;drag=false;c.classList.remove("arrastrando");if(e&&e.pointerType==="touch")pause=false;if(moved){suppress=true;setTimeout(()=>suppress=false,100);}last=0;if(e&&c.hasPointerCapture?.(e.pointerId)){try{c.releasePointerCapture(e.pointerId);}catch{}}}
+function end(e){if(!drag)return;drag=false;c.classList.remove("arrastrando");if(e&&e.pointerType==="touch")pause=false;if(moved){suppress=true;setTimeout(()=>suppress=false,100);}last=0;const target=captureTarget||c;if(e&&target.hasPointerCapture?.(e.pointerId)){try{target.releasePointerCapture(e.pointerId);}catch{}}captureTarget=null;}
 c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);c.addEventListener("lostpointercapture",()=>{drag=false;c.classList.remove("arrastrando");});
 c.addEventListener("click",e=>{if(!suppress)return;e.preventDefault();e.stopPropagation();suppress=false;},true);
 c.addEventListener("pointerenter",()=>pause=true);c.addEventListener("pointerleave",()=>{pause=false;last=0;});c.addEventListener("focusin",()=>pause=true);c.addEventListener("focusout",e=>{if(!c.contains(e.relatedTarget))pause=false;});
