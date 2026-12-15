@@ -18,18 +18,15 @@
   let menuAbierto = false;
   let transicionActiva = false;
 
-  // CIBA · selector universal de idiomas (10 ediciones y estados transparentes).
+  // CIBA · siete idiomas oficiales del ecosistema.
   const idiomasCiba = [
-    {code:"es",name:"Español",native:"Español",path:"index.html",state:"Edición principal"},
-    {code:"en",name:"Inglés",native:"English",path:"en/index.html",state:"Portada localizada"},
-    {code:"pt",name:"Portugués",native:"Português",path:"pt/index.html",state:"Portada localizada"},
-    {code:"fr",name:"Francés",native:"Français",path:"fr/index.html",state:"Portada localizada · revisión lingüística pendiente"},
-    {code:"ru",name:"Ruso",native:"Русский",path:"ru/index.html",state:"Portada localizada · revisión lingüística pendiente"},
-    {code:"ht",name:"Criollo haitiano",native:"Kreyòl ayisyen",path:"ht/index.html",state:"Portada localizada · revisión lingüística pendiente"},
-    {code:"ar",name:"Árabe",native:"العربية",path:"ar/index.html",state:"Portada localizada · revisión lingüística pendiente"},
-    {code:"qu",name:"Quechua sureño",native:"Runasimi · Cusco-Collao",path:"qu/index.html",state:"Edición piloto bilingüe · revisión comunitaria pendiente"},
-    {code:"gn",name:"Guaraní paraguayo",native:"Avañe’ẽ",path:"gn/index.html",state:"Edición piloto bilingüe · revisión comunitaria pendiente"},
-    {code:"nah",name:"Náhuatl de la Huasteca",native:"Nawatlahtolli",path:"nah/index.html",state:"Edición piloto bilingüe · revisión comunitaria pendiente"}
+    {code:"es",name:"Español",native:"Español",path:"index.html",state:"Idioma principal"},
+    {code:"en",name:"Inglés",native:"English",path:"en/index.html",state:"Edición localizada"},
+    {code:"pt",name:"Portugués",native:"Português",path:"pt/index.html",state:"Edición localizada"},
+    {code:"fr",name:"Francés",native:"Français",path:"fr/index.html",state:"Edición localizada"},
+    {code:"zh-CN",name:"Chino simplificado",native:"简体中文",path:"zh-CN/index.html",state:"Edición inicial · contenidos en desarrollo"},
+    {code:"ar",name:"Árabe",native:"العربية",path:"ar/index.html",state:"Edición localizada"},
+    {code:"ru",name:"Ruso",native:"Русский",path:"ru/index.html",state:"Edición localizada"}
   ];
   const textosSelectorIdiomas = {
     es:{menu:"Idioma",boton:"Idioma",aria:"Selector de idioma"},
@@ -37,27 +34,21 @@
     pt:{menu:"Idioma",boton:"Idioma",aria:"Seletor de idioma"},
     fr:{menu:"Langue",boton:"Langue",aria:"Sélecteur de langue"},
     ru:{menu:"Язык",boton:"Язык",aria:"Выбор языка"},
-    ht:{menu:"Lang",boton:"Lang",aria:"Chwazi lang"},
-    ar:{menu:"اللغة",boton:"اللغة",aria:"اختيار اللغة"},
-    qu:{menu:"Simi",boton:"Simi",aria:"Simi akllay"},
-    gn:{menu:"Ñe’ẽ",boton:"Ñe’ẽ",aria:"Ñe’ẽ poravo"},
-    nah:{menu:"Tlahtolli",boton:"Tlahtolli",aria:"Tlahtolli tlapehpenilistli"}
+    "zh-cn":{menu:"语言",boton:"语言",aria:"语言选择"},
+    ar:{menu:"اللغة",boton:"اللغة",aria:"اختيار اللغة"}
   };
   const textosMenuCiba = {
     es:{open:"Abrir menú de navegación",close:"Cerrar menú de navegación",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Crianza","Informática","Bienestar","Acompañamiento"],other:"Otras secciones",language:"Idioma"},
     en:{open:"Open navigation menu",close:"Close navigation menu",label:"Main navigation",home:"⌂ CIBA home",resources:"☆ Useful resources",explore:"Explore CIBA",pillars:["Parenting","Digital literacy","Wellbeing","Family support"],other:"Other sections · In translation",language:"Language"},
     pt:{open:"Abrir menu de navegação",close:"Fechar menu de navegação",label:"Navegação principal",home:"⌂ Início CIBA",resources:"☆ Recursos úteis",explore:"Explore a CIBA",pillars:["Parentalidade","Informação digital","Bem-estar","Acompanhamento"],other:"Outras seções · Em tradução",language:"Idioma"},
     fr:{open:"Ouvrir le menu",close:"Fermer le menu",label:"Navigation principale",home:"⌂ Accueil CIBA",resources:"☆ Ressources utiles",explore:"Explorer CIBA",pillars:["Parentalité","Culture numérique","Bien-être","Accompagnement"],other:"Autres rubriques · En traduction",language:"Langue"},
-    ru:{open:"Открыть меню",close:"Закрыть меню",label:"Главная навигация",home:"⌂ Главная CIBA",resources:"☆ Полезные материалы",explore:"Разделы CIBA",pillars:["Родительство","Цифровая грамотность","Благополучие","Поддержка"],other:"Другие разделы · Перевод готовится",language:"Язык"},
-    ht:{open:"Louvri meni an",close:"Fèmen meni an",label:"Navigasyon prensipal",home:"⌂ Paj dakèy CIBA",resources:"☆ Resous itil",explore:"Dekouvri CIBA",pillars:["Paran ak timoun","Konpetans dijital","Byennèt","Akonpayman"],other:"Lòt seksyon · Tradiksyon ap fèt",language:"Lang"},
-    ar:{open:"فتح القائمة",close:"إغلاق القائمة",label:"التنقل الرئيسي",home:"⌂ الصفحة الرئيسية لـ CIBA",resources:"☆ موارد مفيدة",explore:"استكشفوا CIBA",pillars:["التربية الوالدية","الثقافة الرقمية","العافية","المساندة"],other:"أقسام أخرى · الترجمة قيد الإعداد",language:"اللغة"},
-    qu:{open:"Abrir menú",close:"Cerrar menú",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Wawakuna · Crianza","Yachay digital · Informática","Allin kawsay · Bienestar","Ayllu · Acompañamiento"],other:"Otras secciones",language:"Simi · Idioma"},
-    gn:{open:"Abrir menú",close:"Cerrar menú",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Mitã · Crianza","Tekombo’e · Educación","Teko porã · Bienestar","Ñopytyvõ · Apoyo"],other:"Otras secciones",language:"Ñe’ẽ · Idioma"},
-    nah:{open:"Abrir menú",close:"Cerrar menú",label:"Navegación principal",home:"⌂ Inicio CIBA",resources:"☆ Recursos útiles",explore:"Explora CIBA",pillars:["Crianza · Mitã","Informática","Bienestar","Acompañamiento"],other:"Otras secciones",language:"Nawatlahtolli"}
+    ru:{open:"Открыть меню",close:"Закрыть меню",label:"Главная навигация",home:"⌂ Главная CIBA",resources:"☆ Полезные материалы",explore:"Разделы CIBA",pillars:["Родительство","Цифровая грамотность","Благополучие","Поддержка"],other:"Другие разделы",language:"Язык"},
+    "zh-cn":{open:"打开导航菜单",close:"关闭导航菜单",label:"主导航",home:"⌂ CIBA 首页",resources:"☆ 实用资源",explore:"探索 CIBA",pillars:["育儿","数字素养","健康福祉","家庭陪伴"],other:"其他栏目",language:"语言"},
+    ar:{open:"فتح القائمة",close:"إغلاق القائمة",label:"التنقل الرئيسي",home:"⌂ الصفحة الرئيسية لـ CIBA",resources:"☆ موارد مفيدة",explore:"استكشفوا CIBA",pillars:["التربية الوالدية","الثقافة الرقمية","العافية","المساندة"],other:"أقسام أخرى",language:"اللغة"}
   };
   const idiomaActual = (document.documentElement.lang || "es").toLowerCase();
   const textoSelectorActual = textosSelectorIdiomas[idiomaActual] || textosSelectorIdiomas.es;
-  const datosIdiomaActual = idiomasCiba.find(item => item.code === idiomaActual) || idiomasCiba[0];
+  const datosIdiomaActual = idiomasCiba.find(item => item.code.toLowerCase() === idiomaActual) || idiomasCiba[0];
 
   function agregarIdiomasMenu(panel, encabezado = textoSelectorActual.menu) {
     panel.appendChild(elemento("div","ciba-global-enlace ciba-global-superseccion",encabezado));
@@ -147,7 +138,7 @@
 
   function esPortada() {
     const actual = window.location.pathname.replace(/index\.html$/, '');
-    return actual === RAIZ.pathname || /\/(?:en|pt|fr|ru|ht|ar|qu|gn|nah)\/(?:under-construction|em-construcao)?\/?$/.test(actual);
+    return actual === RAIZ.pathname || /\/(?:en|pt|fr|ru|ar|zh-CN)\/(?:under-construction|em-construcao)?\/?$/.test(actual);
   }
 
   function cargarEstilos() {
@@ -937,11 +928,8 @@ let secuenciaSubmenus = 0;
       pt:{open:"Abrir pesquisa da CIBA",button:"PESQUISAR CIBA",aria:"Pesquisa da CIBA",title:"Explore a CIBA",close:"Fechar pesquisa",placeholder:"Ex.: alimentação, sono, febre, tosse",input:"Pesquisar na CIBA por palavras-chave",search:"PESQUISAR",help:"Esta é uma pesquisa simples por palavras-chave. Digite uma ou mais palavras, não uma frase ou pergunta.",examples:"Exemplos: alimentação · cólicas · febre · tosse",unavailable:"A biblioteca de pesquisa está sendo traduzida e revisada para esta edição."},
       fr:{open:"Ouvrir la recherche CIBA",button:"RECHERCHER CIBA",aria:"Recherche CIBA",title:"Explorer CIBA",close:"Fermer la recherche",placeholder:"Ex. : alimentation, sommeil, fièvre, toux",input:"Rechercher dans CIBA par mots-clés",search:"RECHERCHER",help:"Recherche simple par mots-clés : saisissez un ou plusieurs mots, pas une question complète.",examples:"Exemples : alimentation · coliques · fièvre · toux",unavailable:"La bibliothèque de recherche est en cours de traduction et de révision pour cette édition."},
       ru:{open:"Открыть поиск CIBA",button:"ПОИСК CIBA",aria:"Поиск CIBA",title:"Разделы CIBA",close:"Закрыть поиск",placeholder:"Например: питание, сон, температура, кашель",input:"Поиск по ключевым словам CIBA",search:"ПОИСК",help:"Простой поиск по ключевым словам. Введите одно или несколько слов, а не целый вопрос.",examples:"Примеры: питание · колики · температура · кашель",unavailable:"Поисковая библиотека переводится и проверяется для этой языковой версии."},
-      ht:{open:"Louvri rechèch CIBA",button:"CHÈCHE NAN CIBA",aria:"Rechèch CIBA",title:"Dekouvri CIBA",close:"Fèmen rechèch la",placeholder:"Egzanp: manje, dòmi, lafyèv, tous",input:"Chèche nan CIBA avèk mo kle",search:"CHÈCHE",help:"Sa a se yon rechèch senp ak mo kle. Ekri youn oswa plizyè mo, pa yon kesyon antye.",examples:"Egzanp: manje · kolik · lafyèv · tous",unavailable:"N ap tradui epi revize bibliyotèk rechèch la pou edisyon sa a."},
-      ar:{open:"فتح بحث CIBA",button:"ابحثوا في CIBA",aria:"بحث CIBA",title:"استكشفوا CIBA",close:"إغلاق البحث",placeholder:"مثال: التغذية، النوم، الحمى، السعال",input:"البحث في CIBA باستخدام الكلمات المفتاحية",search:"بحث",help:"بحث بسيط بالكلمات المفتاحية. اكتبوا كلمة أو أكثر بدلًا من سؤال كامل.",examples:"أمثلة: التغذية · المغص · الحمى · السعال",unavailable:"تجري ترجمة مكتبة البحث ومراجعتها لهذه النسخة."},
-      qu:{open:"Abrir buscador CIBA",button:"CONSULTAR CIBA",aria:"Buscador CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: alimentación, sueño, fiebre, tos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Buscador por palabras clave en español mientras se prepara la revisión en Runasimi.",examples:"Ejemplos: alimentación · sueño · fiebre · tos",unavailable:"La biblioteca de búsqueda aún no está traducida al quechua sureño."},
-      gn:{open:"Abrir buscador CIBA",button:"CONSULTAR CIBA",aria:"Buscador CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: alimentación, sueño, fiebre, tos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Buscador por palabras clave en español mientras se prepara la revisión en Avañe’ẽ.",examples:"Ejemplos: alimentación · sueño · fiebre · tos",unavailable:"La biblioteca de búsqueda aún no está traducida al guaraní paraguayo."},
-      nah:{open:"Abrir buscador CIBA",button:"CONSULTAR CIBA",aria:"Buscador CIBA",title:"Explora CIBA",close:"Cerrar buscador",placeholder:"Ej.: alimentación, sueño, fiebre, tos",input:"Buscar en CIBA por palabras clave",search:"BUSCAR",help:"Buscador por palabras clave en español mientras se prepara la revisión en Nawatlahtolli.",examples:"Ejemplos: alimentación · sueño · fiebre · tos",unavailable:"La biblioteca de búsqueda aún no está traducida al náhuatl de la Huasteca."}
+      "zh-cn":{open:"打开 CIBA 搜索",button:"搜索 CIBA",aria:"CIBA 搜索",title:"探索 CIBA",close:"关闭搜索",placeholder:"例如：喂养、睡眠、发热、咳嗽",input:"按关键词搜索 CIBA",search:"搜索",help:"这是一个简单的关键词搜索。请输入一个或多个词语，而不是完整的问题。",examples:"示例：喂养 · 肠绞痛 · 发热 · 咳嗽",unavailable:"此语言版本的内容索引正在翻译和审核中。"},
+      ar:{open:"فتح بحث CIBA",button:"ابحثوا في CIBA",aria:"بحث CIBA",title:"استكشفوا CIBA",close:"إغلاق البحث",placeholder:"مثال: التغذية، النوم، الحمى، السعال",input:"البحث في CIBA باستخدام الكلمات المفتاحية",search:"بحث",help:"بحث بسيط بالكلمات المفتاحية. اكتبوا كلمة أو أكثر بدلًا من سؤال كامل.",examples:"أمثلة: التغذية · المغص · الحمى · السعال",unavailable:"تجري ترجمة مكتبة البحث ومراجعتها لهذه النسخة."}
     };
     const t = textosBusqueda[idiomaBuscador] || textosBusqueda.es;
 
