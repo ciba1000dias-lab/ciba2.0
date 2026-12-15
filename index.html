@@ -1456,7 +1456,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 .hero .hero-descripcion{max-width:540px;color:#f3eee4!important;font-size:clamp(14px,1.25vw,17px);line-height:1.8}
 .hero .boton-dorado{background:#e6c994!important;color:#173c32!important}
 .hero .boton-contorno{border-color:rgba(255,255,255,.72)!important;color:#fff!important}
-.hero .hero-imagen-marco{display:none!important}
+.hero .hero-imagen-marco{display:block!important}
 .hero .hero-pie{z-index:4;color:#f4ead7;border-top-color:rgba(255,255,255,.25);background:rgba(12,35,29,.12)}
 .hero .hero-pie .contenedor{width:min(1220px,calc(100% - 48px))}
 .ciba-hero-dibujos{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
@@ -2053,6 +2053,160 @@ html:not([data-tema="oscuro"]) input:focus-visible {outline:3px solid #9b455b !i
 @media(prefers-reduced-transparency:reduce) {
   html:not([data-tema="oscuro"]) * {backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 }
+
+/* CIBA · Corrección integral del tema oscuro y recuperación de la imagen de portada */
+.hero{
+  background:
+    radial-gradient(circle at 78% 28%,rgba(201,120,85,.20),transparent 34%),
+    linear-gradient(120deg,#172b27 0%,#203a33 58%,#34483a 100%) !important;
+}
+.hero .hero-contenido{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.02fr) minmax(300px,.88fr)!important;
+  align-items:center!important;
+  gap:clamp(28px,5vw,68px)!important;
+  min-height:0!important;
+  padding:clamp(64px,9vh,105px) 0 112px!important;
+}
+.hero .hero-texto{max-width:680px!important}
+.hero .hero-imagen-marco{
+  display:block!important;
+  position:relative!important;
+  width:100%!important;
+  min-height:clamp(330px,39vw,455px)!important;
+  max-width:560px!important;
+  justify-self:end!important;
+  padding:10px!important;
+  border:1px solid rgba(231,201,148,.72)!important;
+  border-radius:44% 44% 12px 12px!important;
+  background:#263d34!important;
+  box-shadow:0 24px 65px rgba(0,0,0,.32)!important;
+}
+.hero .hero-imagen{
+  display:block!important;
+  position:absolute!important;
+  inset:10px!important;
+  width:calc(100% - 20px)!important;
+  height:calc(100% - 20px)!important;
+  object-fit:cover!important;
+  border-radius:44% 44% 6px 6px!important;
+  background:#526e56!important;
+}
+@media(max-width:760px){
+  .hero .hero-contenido{
+    grid-template-columns:1fr!important;
+    gap:28px!important;
+    padding:70px 0 104px!important;
+  }
+  .hero .hero-imagen-marco{
+    justify-self:center!important;
+    min-height:clamp(260px,72vw,360px)!important;
+    max-width:520px!important;
+    margin:0 8px!important;
+  }
+  .hero .hero-pie .contenedor{flex-direction:column!important;gap:7px!important}
+}
+
+/* Paleta nocturna completa: superficies opacas y contraste legible */
+html[data-tema="oscuro"]{
+  color-scheme:dark;
+  --marfil:#101c1b;
+  --papel:#172725;
+  --tinta:#edf4ef;
+  --suave:#c0cec6;
+  --linea:#40534b;
+}
+html[data-tema="oscuro"] body{background:#101c1b!important;color:#edf4ef!important}
+html[data-tema="oscuro"] .cabecera{background:#101f1d!important;border-bottom:1px solid #40534b!important;backdrop-filter:none!important}
+html[data-tema="oscuro"] .marca-texto{color:#f4f6ef!important}
+html[data-tema="oscuro"] .busqueda,
+html[data-tema="oscuro"] .columnas-seccion,
+html[data-tema="oscuro"] .areas,
+html[data-tema="oscuro"] .filosofia,
+html[data-tema="oscuro"] .recursos-destacados,
+html[data-tema="oscuro"] .recientes-seccion{
+  background:#142321!important;
+}
+html[data-tema="oscuro"] .busqueda-interior,
+html[data-tema="oscuro"] .busqueda-caja,
+html[data-tema="oscuro"] .resultado,
+html[data-tema="oscuro"] .area-card,
+html[data-tema="oscuro"] .recurso-destacado,
+html[data-tema="oscuro"] .articulo-reciente,
+html[data-tema="oscuro"] .ciba-etapa,
+html[data-tema="oscuro"] .ciba-cita,
+html[data-tema="oscuro"] .filosofia-frase,
+html[data-tema="oscuro"] .personaje{
+  background:#1c302c!important;
+  border:1px solid #496057!important;
+  color:#edf4ef!important;
+  box-shadow:none!important;
+}
+html[data-tema="oscuro"] .busqueda h2,
+html[data-tema="oscuro"] .seccion h2.titulo,
+html[data-tema="oscuro"] .area-card h3,
+html[data-tema="oscuro"] .recurso-destacado h3,
+html[data-tema="oscuro"] .articulo-reciente strong,
+html[data-tema="oscuro"] .ciba-etapa h3,
+html[data-tema="oscuro"] .ciba-cita blockquote,
+html[data-tema="oscuro"] .filosofia-frase blockquote,
+html[data-tema="oscuro"] .invitacion h2,
+html[data-tema="oscuro"] .personaje h3{
+  color:#f4f7f2!important;
+}
+html[data-tema="oscuro"] .busqueda p,
+html[data-tema="oscuro"] .seccion-encabezado p,
+html[data-tema="oscuro"] .area-card p,
+html[data-tema="oscuro"] .area-card-descripcion,
+html[data-tema="oscuro"] .recurso-destacado p,
+html[data-tema="oscuro"] .reciente-descripcion,
+html[data-tema="oscuro"] .recientes-ayuda,
+html[data-tema="oscuro"] .recursos-ayuda,
+html[data-tema="oscuro"] .ciba-etapa p,
+html[data-tema="oscuro"] .ciba-ruta-nota,
+html[data-tema="oscuro"] .filosofia-texto p,
+html[data-tema="oscuro"] .personaje p,
+html[data-tema="oscuro"] .invitacion p,
+html[data-tema="oscuro"] .estado-catalogo{
+  color:#c5d4cc!important;
+}
+html[data-tema="oscuro"] .etiqueta,
+html[data-tema="oscuro"] .area-card small,
+html[data-tema="oscuro"] .reciente-cabezal,
+html[data-tema="oscuro"] .reciente-ir,
+html[data-tema="oscuro"] .recurso-ir{
+  color:#e8c98e!important;
+}
+html[data-tema="oscuro"] .busqueda-caja input{background:transparent!important;color:#fff!important}
+html[data-tema="oscuro"] .busqueda-caja input::placeholder{color:#b9c9c1!important;opacity:1}
+html[data-tema="oscuro"] .busqueda-caja button,
+html[data-tema="oscuro"] .invitacion .boton{background:#e4c58b!important;color:#172b27!important}
+html[data-tema="oscuro"] .ciba-ruta{background:#122320!important}
+html[data-tema="oscuro"] .ciba-ruta-titulo h2,
+html[data-tema="oscuro"] .ciba-ruta-titulo h2 em{color:#f4f7f2!important}
+html[data-tema="oscuro"] .ciba-ruta-titulo p{color:#c5d4cc!important}
+html[data-tema="oscuro"] .invitacion{background:#1b302b!important}
+html[data-tema="oscuro"] .pie{background:#091513!important}
+html[data-tema="oscuro"] .pie p,
+html[data-tema="oscuro"] .pie a,
+html[data-tema="oscuro"] .pie-final,
+html[data-tema="oscuro"] .aviso{color:#cbd8d1!important}
+html[data-tema="oscuro"] .ciba-tema-toggle{background:#263f38!important;border:1px solid #668174!important;color:#fff!important}
+html[data-tema="oscuro"] .ciba-subir{background:#e4c58b!important;color:#172b27!important}
+html[data-tema="oscuro"] .ciba-columnas-barra .ciba-columna-acceso{
+  background:#203a33!important;color:#fff!important;border:1px solid #668174!important;backdrop-filter:none!important;
+}
+html[data-tema="oscuro"] a:focus-visible,
+html[data-tema="oscuro"] button:focus-visible,
+html[data-tema="oscuro"] input:focus-visible{
+  outline:3px solid #f0ce91!important;outline-offset:3px!important;
+}
+html[data-tema="oscuro"] *,
+html[data-tema="oscuro"] *::before,
+html[data-tema="oscuro"] *::after{
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+
 </style>
 
 </head>
