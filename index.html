@@ -1574,7 +1574,81 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #075d63;outline-offset:3px}
 
 
-</style>
+
+    /* AJUSTE DE PORTADA ESPAÑOLA: fotografía a sangre y titular legible */
+    .hero {
+      min-height: max(650px, calc(100svh - 78px)) !important;
+      isolation: isolate !important;
+      color: #fff !important;
+      background: #173c32 url("assets/images/portada-ciba.webp") center 42% / cover no-repeat !important;
+    }
+    .hero::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 1 !important;
+      opacity: 1 !important;
+      pointer-events: none !important;
+      background:
+        linear-gradient(90deg, rgba(8,24,19,.78) 0%, rgba(8,24,19,.52) 48%, rgba(8,24,19,.14) 100%),
+        linear-gradient(0deg, rgba(8,24,19,.48) 0%, transparent 48%, rgba(8,24,19,.22) 100%) !important;
+    }
+    .hero::after { z-index: 1 !important; }
+    .hero .motivo-fondo,
+    .hero .ciba-hero-dibujos,
+    .hero .ciba-paisaje { z-index: 2 !important; pointer-events: none !important; }
+    .hero .hero-contenido {
+      position: relative !important;
+      z-index: 3 !important;
+      display: block !important;
+      width: min(1220px, calc(100% - 48px)) !important;
+      min-height: max(650px, calc(100svh - 78px)) !important;
+      padding: clamp(130px, 18vh, 190px) 0 125px !important;
+    }
+    .hero .hero-texto { max-width: 850px !important; }
+    .hero .hero-imagen-marco { display: none !important; }
+    .hero h1,
+    .hero h1 em {
+      color: #fff !important;
+      -webkit-text-stroke: 1.6px #050806 !important;
+      paint-order: stroke fill !important;
+      text-shadow: 0 4px 22px rgba(0,0,0,.92), 0 1px 3px rgba(0,0,0,.95) !important;
+    }
+    .hero h1 { max-width: 900px; font-size: clamp(58px, 8vw, 104px) !important; line-height: .98 !important; }
+    .hero .sobrelinea {
+      color: #fff !important;
+      text-shadow: 0 2px 7px #000, 0 0 2px #000 !important;
+    }
+    .hero .hero-descripcion {
+      color: #fff !important;
+      text-shadow: 0 2px 8px rgba(0,0,0,.98), 0 0 3px #000 !important;
+    }
+    .hero .boton-contorno {
+      color: #fff !important;
+      border: 2px solid #fff !important;
+      background: rgba(0,0,0,.42) !important;
+      text-shadow: 0 1px 3px #000 !important;
+    }
+    .hero .hero-pie {
+      z-index: 4 !important;
+      color: #fff !important;
+      background: rgba(5,20,15,.30) !important;
+      border-top-color: rgba(255,255,255,.38) !important;
+      text-shadow: 0 1px 4px #000 !important;
+    }
+    @media (max-width: 760px) {
+      .hero { min-height: max(690px, calc(100svh - 68px)) !important; background-position: 56% center !important; }
+      .hero .hero-contenido {
+        width: calc(100% - 36px) !important;
+        min-height: max(690px, calc(100svh - 68px)) !important;
+        padding: 120px 0 112px !important;
+      }
+      .hero h1 { font-size: clamp(48px, 12.5vw, 72px) !important; max-width: 100% !important; }
+      .hero .hero-descripcion { max-width: 560px !important; font-size: 14px !important; }
+      .hero .hero-pie .contenedor { width: calc(100% - 36px) !important; flex-direction: column !important; gap: 7px !important; }
+    }
+
+  </style>
 
 <!-- CIBA · Experiencia visual inspirada en la plantilla Canva · solo para index alternativo -->
 <style id="ciba-canva-visual">
