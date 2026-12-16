@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#493A32">
-  <meta name="description" content="CIBA是一个面向生命最初一千天的古巴家庭数字育儿教育平台，融合育儿、数字素养、健康福祉与家庭陪伴。">
+  <meta name="description" content="CIBA 是一个面向生命最初一千天的古巴家庭数字育儿教育平台，融合育儿、数字素养、健康福祉与家庭陪伴。">
   <title>CIBA — 陪伴成长</title>
 
   <style>
@@ -36,7 +36,7 @@
       margin: 0;
       background: var(--marfil);
       color: var(--tinta);
-      font-family: system-ui,-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;
+      font-family:system-ui,-apple-system,"Noto Sans SC","Microsoft YaHei",sans-serif;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -1543,19 +1543,18 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 .hero-idiomas a[aria-current="page"]{background:rgba(255,248,235,.18);color:#fff}
 @media(max-width:680px){.hero-idiomas{top:14px;right:17px;gap:3px;padding:5px 6px;font-size:9px}.hero-idiomas-label{display:none}.hero-idiomas a{min-width:40px;min-height:36px;padding:0 9px}}
 
-
-/* Sequenced cultural transition: birds finish crossing before Big Ben appears. */
+ 
+/* Chinese cultural transition: birds complete their flight before a traditional pavilion appears. */
 .ciba-paisaje,.ciba-bandadas{display:none!important}
-.english-stage{z-index:2}
-.big-ben{z-index:2}
+.chinese-stage{z-index:2}
+.chinese-landmark{z-index:2}
 .ciba-cultural-stage{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
 .cultural-birds{position:absolute;width:clamp(260px,38vw,520px);height:auto;left:-42%;top:17%;filter:drop-shadow(0 2px 5px #10251d66);animation:birds-complete-flight 14s cubic-bezier(.4,0,.7,.4) 0s 1 forwards}
-.big-ben{position:absolute;width:clamp(115px,17vw,220px);height:auto;right:7%;bottom:5%;opacity:0;transform:translateY(24px) scale(.94);filter:drop-shadow(0 4px 14px #10251d88);animation:landmark-after-flight 14s ease 0s 1 forwards}
+.chinese-landmark{position:absolute;width:clamp(230px,34vw,440px);height:auto;right:4%;bottom:6%;opacity:0;transform:translateY(20px) scale(.96);filter:drop-shadow(0 4px 14px #10251d88);animation:landmark-after-flight 14s ease 0s 1 forwards}
 @keyframes birds-complete-flight{0%{transform:translateX(0);opacity:0}7%{opacity:.9}36%{opacity:.9}44%{transform:translateX(150vw);opacity:0}100%{transform:translateX(150vw);opacity:0}}
-@keyframes landmark-after-flight{0%,48%{opacity:0;transform:translateY(24px) scale(.94)}58%{opacity:.82;transform:translateY(0) scale(1)}100%{opacity:.82;transform:translateY(0) scale(1)}}
-@media(max-width:680px){.cultural-birds{width:245px;top:13%}.big-ben{width:108px;right:2%;bottom:7%}}
-@media(prefers-reduced-motion:reduce){.cultural-birds{animation:none;opacity:0}.big-ben{animation:none;opacity:.8;transform:none}}
-
+@keyframes landmark-after-flight{0%,48%{opacity:0;transform:translateY(20px) scale(.96)}58%{opacity:.82;transform:translateY(0) scale(1)}100%{opacity:.82;transform:translateY(0) scale(1)}}
+@media(max-width:680px){.cultural-birds{width:245px;top:13%}.chinese-landmark{width:220px;right:-5%;bottom:7%}}
+@media(prefers-reduced-motion:reduce){.cultural-birds{animation:none;opacity:0}.chinese-landmark{animation:none;opacity:.8;transform:none}}
 </style>
 </head>
 
@@ -1567,7 +1566,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 
   <header class="cabecera">
     <div class="barra contenedor">
-      <a class="marca" href="#inicio" aria-label="CIBA home">
+      <a class="marca" href="#inicio" aria-label="CIBA 首页">
         <svg class="marca-simbolo" viewBox="0 0 100 100" fill="none"
              xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1.5"/>
@@ -1575,18 +1574,18 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
                 stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
           <circle cx="50" cy="50" r="4" fill="currentColor"/>
         </svg>
-        <span class="marca-texto">CIBA<small>陪伴成长</small></span>
+        <span class="marca-texto">CIBA<small>CRESCEMOS JUNTOS</small></span>
       </a>
     </div>
   </header>
 
   <main>
 <section class="hero" id="inicio">
-      <nav class="hero-idiomas" aria-label="Choose language"><span class="hero-idiomas-label">语言</span><a href="../" lang="es" hreflang="es" aria-label="CIBA en español">ES</a><a href="./" aria-current="page" lang="en" hreflang="en" aria-label="CIBA in English">EN</a><a href="../pt/" lang="pt" hreflang="pt" aria-label="CIBA em português">PT</a></nav>
+      <nav class="hero-idiomas" aria-label="选择语言"><span class="hero-idiomas-label">语言</span><a href="../../" lang="es" hreflang="es" aria-label="CIBA 西班牙语版">ES</a><a href="../../en/" lang="en" hreflang="en" aria-label="CIBA 英语版">EN</a><a href="../../pt/" lang="pt" hreflang="pt" aria-label="CIBA 葡萄牙语版">PT</a><a href="../../fr/" lang="fr" hreflang="fr" aria-label="CIBA 法语版">FR</a><a href="./" aria-current="page" lang="zh-CN" hreflang="zh-CN" aria-label="CIBA 简体中文版">简</a><a href="../../ar/" lang="ar" hreflang="ar" dir="rtl" aria-label="CIBA 阿拉伯语版">AR</a><a href="../../ru/" lang="ru" hreflang="ru" aria-label="CIBA 俄语版">RU</a></nav>
       <div class="motivo-fondo" aria-hidden="true"></div>
-      <div class="ciba-cultural-stage english-stage" aria-hidden="true">
-        <svg class="cultural-birds" viewBox="0 0 520 150"><g fill="none" stroke="#f7edd3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 62q18-24 36 0 18-24 36 0"/><path d="M112 30q14-19 28 0 14-19 28 0"/><path d="M208 80q17-22 34 0 17-22 34 0"/><path d="M318 42q13-17 26 0 13-17 26 0"/><path d="M420 90q15-20 30 0 15-20 30 0"/></g></svg>
-        <svg class="cultural-landmark big-ben" viewBox="0 0 240 470"><g fill="none" stroke="#f0d8ad" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M58 452h126M73 452V125h94v327M67 125h106l-12-22H79zM82 103l10-30h68l10 30M91 73l9-28h52l9 28M101 45l16-25h18l16 25"/><path d="M87 125V91h66v34M102 91V66h36v25M88 145h64v64H88z"/><circle cx="120" cy="177" r="27"/><circle cx="120" cy="177" r="22"/><path d="M120 157v20l14 8M120 150v5M120 199v5M93 177h5M142 177h5"/><path d="M85 221h70v36H85zM85 270h70v36H85zM85 319h70v36H85zM85 368h70v36H85zM48 452V180l25-20M192 452V180l-25-20"/></g></svg>
+      <div class="ciba-cultural-stage portuguese-stage" aria-hidden="true">
+        <svg class="cultural-birds" viewBox="0 0 520 150"><g fill="none" stroke="#f0d8ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 62q18-24 36 0 18-24 36 0"/><path d="M112 30q14-19 28 0 14-19 28 0"/><path d="M208 80q17-22 34 0 17-22 34 0"/><path d="M318 42q13-17 26 0 13-17 26 0"/><path d="M420 90q15-20 30 0 15-20 30 0"/></g></svg>
+        <svg class="cultural-landmark portuguese-tiles" viewBox="0 0 460 330"><g fill="none" stroke="#d9e5e3" stroke-width="2.2" opacity=".9"><path d="M35 25h390v280H35zM55 45h350v240H55zM230 45v240M55 165h350M55 45l175 120L405 45M55 285l175-120 175 120"/><path d="M230 82c-30-30-62 2-30 32l30 25 30-25c32-30 0-62-30-32zM230 218c-30-30-62 2-30 32l30 25 30-25c32-30 0-62-30-32zM95 165q40-50 80 0-40 50-80 0zM285 165q40-50 80 0-40 50-80 0z"/></g></svg>
       </div>
       <div class="hero-contenido contenedor">
         <div class="hero-texto">
@@ -1611,7 +1610,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
           <img
             class="hero-imagen"
             src="../assets/images/portada-ciba.webp"
-            alt="Family sharing an everyday moment at home" loading="eager" fetchpriority="high" decoding="async"
+            alt="家庭成员共享日常生活的温馨时刻" loading="eager" fetchpriority="high" decoding="async"
             onerror="this.style.display='none'">
           <div class="imagen-sello">未来从我们的根基中生长</div>
         </div>
@@ -1625,13 +1624,13 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
       </div>
     </section>
 
-    <section class="busqueda" aria-label="Content search" id="buscador-ciba">
+    <section class="busqueda" aria-label="内容搜索" id="buscador-ciba">
       <div class="contenedor">
         <div class="busqueda-interior">
 
           <div>
             <h2>您正在寻找什么？</h2>
-            <p>探索 CIBA topics, guidance, resources and articles.</p>
+            <p>探索 CIBA 的主题、指导、资源与文章。</p>
           </div>
 
           <form class="busqueda-caja" id="form-busqueda" role="search">
@@ -1654,7 +1653,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
             </div>
 
             <input id="consulta" type="search"
-              placeholder="请输入主题或问题..."
+              placeholder="输入主题或问题……"
               aria-label="搜索 CIBA">
 
             <button type="submit">搜索</button>
@@ -1673,32 +1672,32 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 <div class="contenedor">
 <div class="seccion-encabezado columnas-encabezado"><span class="etiqueta">四大领域 · 一个共同目标</span><h2 class="titulo" id="columnas-titulo">从这里开始。</h2><p>探索 CIBA 的各个领域，寻找支持家庭生活的资源。</p></div>
 <div class="columnas">
-<a class="columna columna-home columna-crianza" href="under-construction/" aria-label="探索 育儿"><div class="columna-foto"><img class="columna-imagen" src="../assets/images/columna-crianza.webp" alt="母亲与孩子一起游戏和学习" loading="lazy" decoding="async"><span class="columna-sigla">C</span></div><div class="columna-contenido"><span class="columna-numero">01 / 育儿</span><h3>育儿</h3><p>了解儿童成长，以关爱陪伴养育，支持每一个发展阶段。</p><span class="columna-ir">探索 育儿 <b aria-hidden="true">↗</b></span></div></a>
-<a class="columna columna-home columna-informatica" href="under-construction/" aria-label="探索数字素养"><div class="columna-foto"><img class="columna-imagen" src="../assets/images/columna-internet.webp" alt="年轻女性使用笔记本电脑" loading="lazy" decoding="async"><span class="columna-sigla">I</span></div><div class="columna-contenido"><span class="columna-numero">02 / 数字素养</span><h3>数字素养</h3><p>安全、理性并负责任地融入数字世界。</p><span class="columna-ir">探索数字素养 <b aria-hidden="true">↗</b></span></div></a>
-<a class="columna columna-home columna-bienestar" href="under-construction/" aria-label="探索 健康福祉"><div class="columna-foto"><img class="columna-imagen" src="../assets/images/columna-bienestar.webp" alt="女性在花园中伸展身体" loading="lazy" decoding="async"><span class="columna-sigla">B</span></div><div class="columna-contenido"><span class="columna-numero">03 / 健康福祉</span><h3>健康福祉</h3><p>关注身心健康、人际关系与日常生活。</p><span class="columna-ir">探索 健康福祉 <b aria-hidden="true">↗</b></span></div></a>
-<a class="columna columna-home columna-acompanamiento" href="under-construction/" aria-label="探索 家庭陪伴"><div class="columna-foto"><img class="columna-imagen" src="../assets/images/columna-acompanamiento.webp" alt="专业人员倾听并指导一位母亲" loading="lazy" decoding="async"><span class="columna-sigla">A</span></div><div class="columna-contenido"><span class="columna-numero">04 / 家庭陪伴</span><h3>家庭陪伴</h3><p>为每个家庭面对的挑战寻找指导、实用工具与支持。</p><span class="columna-ir">探索 家庭陪伴 <b aria-hidden="true">↗</b></span></div></a>
-</div></div></section><section class="seccion recursos-destacados" id="recursos-destacados" aria-labelledby="recursos-titulo"><div class="contenedor"><div class="seccion-encabezado"><span class="etiqueta">日常生活实用工具</span><h2 class="titulo" id="recursos-titulo">为日常生活准备的资源。</h2><p>通过 CIBA 资源探索、聆听、学习与守护。</p></div><div class="recursos-carrusel" aria-label="CIBA featured resources carousel" tabindex="0" role="region" aria-roledescription="carousel" data-carrusel="recursos"><div class="recursos-track"><div class="recursos-grupo" role="list"><a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-hoja" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 82C27 66 20 44 34 29c9-10 21-6 18 8 7-18 25-21 32-7 9 19-8 40-34 52Z"/><path d="M50 82c-2-20 4-38 19-53M49 62 33 49M56 52l18-5"/></svg><i class="recurso-destello"></i></span><small>资料库 · 营养</small><h3>食物资料库</h3><p>了解食物的营养特点、适宜添加时间及安全制备方法。</p><span class="recurso-ir">浏览资料库 ↗</span></a>
+<a class="columna columna-home columna-crianza" href="under-construction/" aria-label="探索 育儿"><div class="columna-foto"><img class="columna-imagen" src="../assets/images/columna-crianza.webp" alt="Mãe brincando e aprendendo com seu filho" loading="lazy" decoding="async"><span class="columna-sigla">C</span></div><div class="columna-contenido"><span class="columna-numero">01 / 育儿</span><h3>育儿</h3><p>了解儿童成长，以关爱陪伴养育，支持每一个发展阶段。</p><span class="columna-ir">探索 育儿 <b aria-hidden="true">↗</b></span></div></a>
+<a class="columna columna-home columna-informatica" href="under-construction/" aria-label="探索 Informação Digital"><div class="columna-foto"><img class="columna-imagen" src="../assets/images/columna-internet.webp" alt="Jovem usando um computador portátil" loading="lazy" decoding="async"><span class="columna-sigla">I</span></div><div class="columna-contenido"><span class="columna-numero">02 / 数字素养</span><h3>数字素养</h3><p>安全、理性并负责任地融入数字世界。</p><span class="columna-ir">探索 Informação Digital <b aria-hidden="true">↗</b></span></div></a>
+<a class="columna columna-home columna-bienestar" href="under-construction/" aria-label="探索 健康福祉"><div class="columna-foto"><img class="columna-imagen" src="../assets/images/columna-bienestar.webp" alt="Mulher fazendo exercícios de alongamento num jardim" loading="lazy" decoding="async"><span class="columna-sigla">B</span></div><div class="columna-contenido"><span class="columna-numero">03 / 健康福祉</span><h3>健康福祉</h3><p>关注身心健康、人际关系与日常生活。</p><span class="columna-ir">探索 健康福祉 <b aria-hidden="true">↗</b></span></div></a>
+<a class="columna columna-home columna-acompanamiento" href="under-construction/" aria-label="探索 家庭陪伴"><div class="columna-foto"><img class="columna-imagen" src="../assets/images/columna-acompanamiento.webp" alt="Profissional ouvindo e orientando uma mãe" loading="lazy" decoding="async"><span class="columna-sigla">A</span></div><div class="columna-contenido"><span class="columna-numero">04 / 家庭陪伴</span><h3>家庭陪伴</h3><p>为每个家庭面对的挑战寻找指导、实用工具与支持。</p><span class="columna-ir">探索 家庭陪伴 <b aria-hidden="true">↗</b></span></div></a>
+</div></div></section><section class="seccion recursos-destacados" id="recursos-destacados" aria-labelledby="recursos-titulo"><div class="contenedor"><div class="seccion-encabezado"><span class="etiqueta">日常生活实用工具</span><h2 class="titulo" id="recursos-titulo">为家庭准备的实用资源。</h2><p>通过 CIBA 资源探索、聆听、学习与守护。</p></div><div class="recursos-carrusel" aria-label="Carrossel de recursos em destaque da CIBA" tabindex="0" role="region" aria-roledescription="carrossel" data-carrusel="recursos"><div class="recursos-track"><div class="recursos-grupo" role="list"><a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-hoja" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 82C27 66 20 44 34 29c9-10 21-6 18 8 7-18 25-21 32-7 9 19-8 40-34 52Z"/><path d="M50 82c-2-20 4-38 19-53M49 62 33 49M56 52l18-5"/></svg><i class="recurso-destello"></i></span><small>资料库 · 营养</small><h3>食物资料库</h3><p>了解食物的营养特点、适宜添加时间及安全制备方法。</p><span class="recurso-ir">浏览资料库 ↗</span></a>
 <a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-olla" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 43h60l-6 37H26l-6-37Z"/><path d="M30 43c0-13 8-21 20-21s20 8 20 21M36 56h28M43 67h14"/><path d="M50 10v8M16 25l7 5M84 25l-7 5"/></svg><i class="recurso-destello"></i></span><small>工具 · 营养</small><h3>今天可以做什么？</h3><p>利用家中现有食材，探索日常膳食的实用工具。</p><span class="recurso-ir">打开工具 ↗</span></a>
 <a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-disco" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="25"/><circle cx="50" cy="50" r="9"/><circle cx="50" cy="50" r="3" class="relleno"/></svg><i class="recurso-destello"></i></span><small>音频 · 儿童文化</small><h3>儿童音频资料库</h3><p>收录歌曲、摇篮曲、圈圈游戏与歌唱游戏，让音乐成为家庭时光的一部分。</p><span class="recurso-ir">浏览音频资料库 ↗</span></a>
 <a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-descarga" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 16h30l15 15v53H28z"/><path d="M58 16v17h15M39 48h23M39 59h23M39 70h15"/><path d="M50 37v9m-7-6 7 7 7-7"/></svg><i class="recurso-destello"></i></span><small>平台 · 资料</small><h3>可下载资源</h3><p>可随时阅读、保存或打印的指南与实用材料。</p><span class="recurso-ir">查看资料 ↗</span></a>
 <a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-comunidad" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="35" r="11"/><circle cx="67" cy="35" r="11"/><path d="M15 78c1-15 9-23 21-23s20 8 21 23M46 78c1-15 9-23 21-23s20 8 21 23"/></svg><i class="recurso-destello"></i></span><small>平台 · 参与</small><h3>CIBA 社区</h3><p>参与交流、分享想法并共同改进平台的空间。</p><span class="recurso-ir">了解社区 ↗</span></a>
 <a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-podcast" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 18v64M38 32v36M26 42v16M62 29v42M74 40v20"/></svg><i class="recurso-destello"></i></span><small>音频 · CIBA 出品</small><h3>播客角</h3><p>收听 CIBA 节目，了解有关养育、儿童发展与家庭生活的对话。</p><span class="recurso-ir">收听播客 ↗</span></a>
 <a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono icono-seguridad" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 10 82 22v24c0 22-13 36-32 45C31 82 18 68 18 46V22L50 10Z"/><path d="m34 49 11 11 22-24"/><path d="M50 25v8M25 27l8 3M75 27l-8 3"/></svg><i class="recurso-destello"></i></span><small>育儿 · 预防</small><h3>家庭安全与预防</h3><p>通过十个重要主题，帮助识别风险、预防意外，并了解儿童出生后两年内的应对方法。</p><span class="recurso-ir">浏览专题 ↗</span></a>
-<a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12c-13 0-23 10-23 23 0 12 8 21 17 25v18h12V60c9-4 17-13 17-25 0-13-10-23-23-23Z"/><path d="M39 87h22M43 95h14M50 26v20M40 36h20"/></svg><i class="recurso-destello"></i></span><small>健康福祉 · 互动工具</small><h3>我的宝宝在成长</h3><p>记录体重、身长和头围，追踪宝宝从出生到24个月的生长与发育里程碑。</p><span class="recurso-ir">打开生长记录工具 ↗</span></a>
-<a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 76h70M20 68V24M20 68 38 53l14 7 25-30"/><circle cx="38" cy="53" r="5"/><circle cx="52" cy="60" r="5"/><circle cx="77" cy="30" r="5"/><path d="M66 30h11v11"/></svg><i class="recurso-destello"></i></span><small>健康福祉 · 儿童生长</small><h3>生长与营养</h3><p>记录体重、身长和头围，关注生命最初两年的生长情况。</p><span class="recurso-ir">打开工具 ↗</span></a><a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="27" y="12" width="46" height="76" rx="8"/><path d="M39 23h22M39 69h22M43 80h14"/><path d="m42 46 7 7 13-15"/></svg><i class="recurso-destello"></i></span><small>数字素养 · 家庭工具</small><h3>家庭必备的10款应用</h3><p>精选用于照护、生长、学习、急救与数字安全的应用。</p><span class="recurso-ir">查看精选应用 ↗</span></a><a class="recurso-destacado" href="under-construction/" target="_blank" rel="noopener noreferrer" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 14h31l15 15v57H28z"/><path d="M59 14v17h15M39 46h24M39 57h24M39 68h15"/><path d="M50 35v9m-7-6 7 7 7-7"/></svg><i class="recurso-destello"></i></span><small>健康福祉 · 儿童疫苗接种</small><h3>古巴儿童疫苗接种指南</h3><p>面向家庭的两页指南，帮助了解儿童疫苗接种，并与官方接种记录一同保存实用信息。</p><span class="recurso-ir">下载 PDF 指南 ↗</span></a></div></div></div><p class="recursos-ayuda">资源持续更新。向任一方向滑动或拖动即可浏览。</p></div></section>
+<a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12c-13 0-23 10-23 23 0 12 8 21 17 25v18h12V60c9-4 17-13 17-25 0-13-10-23-23-23Z"/><path d="M39 87h22M43 95h14M50 26v20M40 36h20"/></svg><i class="recurso-destello"></i></span><small>健康福祉 · RECURSO INTERATIVO</small><h3>我的宝宝在成长</h3><p>记录体重、身长和头围，追踪宝宝从出生到24个月的生长与发育里程碑。</p><span class="recurso-ir">打开工具 ↗</span></a>
+<a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 76h70M20 68V24M20 68 38 53l14 7 25-30"/><circle cx="38" cy="53" r="5"/><circle cx="52" cy="60" r="5"/><circle cx="77" cy="30" r="5"/><path d="M66 30h11v11"/></svg><i class="recurso-destello"></i></span><small>健康福祉 · 家庭陪伴 INFANTIL</small><h3>生长与营养</h3><p>记录体重、身长和头围，关注生命最初两年的生长情况。</p><span class="recurso-ir">打开工具 ↗</span></a><a class="recurso-destacado" href="under-construction/" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="27" y="12" width="46" height="76" rx="8"/><path d="M39 23h22M39 69h22M43 80h14"/><path d="m42 46 7 7 13-15"/></svg><i class="recurso-destello"></i></span><small>数字素养 · FERRAMENTAS PARA FAMÍLIAS</small><h3>家庭必备的10款应用</h3><p>精选用于照护、生长、学习、急救与数字安全的应用。</p><span class="recurso-ir">查看精选应用 ↗</span></a><a class="recurso-destacado" href="under-construction/" target="_blank" rel="noopener noreferrer" role="listitem"><span class="recurso-visual" aria-hidden="true"><svg class="recurso-icono" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 14h31l15 15v57H28z"/><path d="M59 14v17h15M39 46h24M39 57h24M39 68h15"/><path d="M50 35v9m-7-6 7 7 7-7"/></svg><i class="recurso-destello"></i></span><small>健康福祉 · VACINAÇÃO INFANTIL</small><h3>古巴儿童疫苗接种指南</h3><p>面向家庭的两页指南，帮助了解儿童疫苗接种，并与官方接种记录一同保存实用信息。</p><span class="recurso-ir">下载 PDF 指南 ↗</span></a></div></div></div><p class="recursos-ayuda">资源持续更新。向任一方向滑动或拖动即可浏览。</p></div></section>
 
     
 <section class="seccion recientes-seccion" id="articulos-recientes" aria-labelledby="recientes-titulo"><div class="contenedor">
 <div class="seccion-encabezado recientes-encabezado"><span class="etiqueta">CIBA · 最新阅读</span><h2 class="titulo" id="recientes-titulo">最新发布。</h2><p>五篇近期文章，陪伴家庭持续学习并支持成长的每个阶段。</p></div>
-<div class="recientes-carrusel" tabindex="0" role="region" aria-label="The five latest CIBA articles" aria-roledescription="carousel" data-carrusel="recientes"><div class="recientes-track"><div class="recientes-grupo" id="recientes-lista" aria-live="polite"><div class="reciente-cargando">本语言版本的内容将逐步翻译、审校并在此发布……</div></div></div></div>
+<div class="recientes-carrusel" tabindex="0" role="region" aria-label="Os cinco artigos mais recentes da CIBA" aria-roledescription="carrossel" data-carrusel="recientes"><div class="recientes-track"><div class="recientes-grupo" id="recientes-lista" aria-live="polite"><div class="reciente-cargando">As publicações aparecerão aqui à medida que esta versão for traduzida…</div></div></div></div>
 <p class="recientes-ayuda">最新内容将自动更新。滑动或拖动即可浏览标题。</p>
 </div></section></main>
 
 <footer class="pie"><div class="contenedor"><div class="pie-grid">
-<div><h3>CIBA</h3><p>育儿 · 数字素养 · 健康福祉 · 家庭陪伴。一个关注生命最初一千天的古巴家庭教育平台。</p><p class="pie-lema">陪伴成长。</p></div>
+<div><h3>CIBA</h3><p>育儿 · Informação digital · 健康福祉 · 家庭陪伴. 一个关注生命最初一千天的古巴家庭教育平台。</p><p class="pie-lema">陪伴成长。</p></div>
 <div><h3>探索</h3><p><a href="under-construction/">育儿</a></p><p><a href="under-construction/">数字素养</a></p><p><a href="under-construction/">健康福祉</a></p><p><a href="under-construction/">家庭陪伴</a></p></div>
 <div><h3>社区</h3><p><a href="https://whatsapp.com/channel/0029VbAOKuw2975HsSJutV32" target="_blank" rel="noopener noreferrer">WhatsApp 频道</a></p><p><a href="mailto:ciba.1000dias@gmail.com">联系 CIBA</a></p><p><a href="under-construction/">关于项目</a></p><p><a href="under-construction/">隐私政策</a></p></div>
-</div><div class="pie-final"><span>© CIBA · 陪伴成长。</span><span>扎根现实，依托知识，面向未来。</span></div><div class="aviso">CIBA 内容仅供教育参考，必要时不能替代专业人员的评估。</div></div></footer><script>
+</div><div class="pie-final"><span>© CIBA · 陪伴成长。</span><span>扎根现实，依托知识，面向未来。</span></div><div class="aviso">CIBA 内容仅供教育参考；必要时不能替代专业人员的评估。</div></div></footer><script>
     (() => {
       "use strict";
 
@@ -1719,7 +1718,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
       async function obtenerAlimentos() {
         if (alimentos) return alimentos;
         const indiceRespuesta = await fetch("../assets/data/alimentos.json", { cache: "no-cache" });
-        if (!indiceRespuesta.ok) throw new Error("Índice de alimentos no disponible");
+        if (!indiceRespuesta.ok) throw new Error("食物索引暂不可用");
         const indice = await indiceRespuesta.json();
         const grupos = await Promise.all((indice.archivos || []).map(async archivo => {
           const respuesta = await fetch(archivo, { cache: "no-cache" });
@@ -1757,7 +1756,7 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
       }
 
       async function buscar(termino) {
-        resultados.classList.add('visible'); resultadosTitulo.textContent='中文搜索功能正在逐步完善'; resultadoLista.innerHTML='<p>CIBA 的部分内容仍在翻译与审校中。您可以先浏览四大领域及现有资源。</p>'; return;
+        resultados.classList.add('visible'); resultadosTitulo.textContent='A pesquisa em português está sendo preparada'; resultadoLista.innerHTML=' <p>CIBA 的部分内容仍在翻译与审校中。此版本完善期间，欢迎探索四大领域。</p>'; return;
 
         try { const catalogo = await window.__CIBA_CATALOGO_PROMESA__; paginas = Array.isArray(catalogo.paginas) ? catalogo.paginas : paginas; } catch (error) { console.warn("CIBA: no se pudo cargar el catálogo.", error); }
         const consultaNormalizada = normalizar(termino);
@@ -1816,21 +1815,21 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
           const ancla = item.seccion ? "--" + item.seccion[0] : "";
           const destino = "c/C1/index.html#alimento-" + encodeURIComponent(alimento.id) + ancla;
           const etiqueta = item.seccion ? "Ir directamente a: " + item.seccion[1] : "Abrir ficha · " + (alimento.categoria || "Alimentación");
-          return `<a class="resultado" href="under-construction/"><strong>${escapar(alimento.nombre || "Alimento")}</strong><span>${escapar(alimento.resumen || "Consultar ficha de alimento")}</span><span>${escapar(etiqueta)}</span></a>`;
+          return `<a class="resultado" href="under-construction/"><strong>${escapar(alimento.nombre || "Alimento")}</strong><span>${escapar(alimento.resumen || "查看食物信息")}</span><span>${escapar(etiqueta)}</span></a>`;
         });
         const tarjetasArticulos = encontrados.slice(0, Math.max(0,10-tarjetasAlimentos.length)).map(pagina =>
-          `<a class="resultado" href="under-construction/"#columnas")}"><strong>${escapar(pagina.titulo || "Contenido CIBA")}</strong><span>${escapar(pagina.descripcion || "")}</span></a>`
+          `<a class="resultado" href="under-construction/"#columnas")}"><strong>${escapar(pagina.titulo || "CIBA 内容")}</strong><span>${escapar(pagina.descripcion || "")}</span></a>`
         );
         const terminosFonoteca = ["fonoteca","cancion","canciones","musica","musical","infantil","nana","nanas","rima","rimas","ronda","rondas","tradicion oral","cancion de corro","a la rueda","al corro","comba","mambru","pajarito","soy la reina de los mares","pico chorro tijeras","al salir de la escuela","numeros de la escuela","tengo tres cabritillas","el conejo","carbonerita","las letras","vamos a contar mentiras","anton pirulero","carrasquillas","hilo de oro","gerigonza","pin pineja","al paseito de oro","a dormir mi nino","el cocherito lere","pluma tintero y papel","el patio de mi casa","teresita","enriqueta","ada elba","vinagrito","barquito","coro diminuto","liuba","kiki corona"];
         const coincideFonoteca = palabras.some(p => terminosFonoteca.some(t => normalizar(t).includes(p) || p.includes(normalizar(t))));
         const tarjetaFonoteca = coincideFonoteca
-          ? [`<a class="resultado" href="under-construction/"><strong>儿童音频资料库</strong><span>探索古巴及其他国家的传统歌曲、授权录音、摇篮曲、圈圈游戏和家庭歌单。</span><span>进入音乐资料库 ↗</span></a>`]
+          ? [`<a class="resultado" href="under-construction/"><strong>儿童音频资料库</strong><span>Explora canciones tradicionales de Cuba y otros países, grabaciones con licencia, nanas, rondas y listas familiares.</span><span>Entrar a la fonoteca musical ↗</span></a>`]
           : [];
         const tarjetas = [...tarjetasAlimentos, ...tarjetasArticulos, ...tarjetaFonoteca].slice(0,10);
         resultados.classList.add("visible");
         resultadosTitulo.textContent = tarjetas.length
-          ? `找到 ${tarjetas.length} 条结果`
-          : "没有找到相关结果";
+          ? `Encontramos ${tarjetas.length} resultado(s)`
+          : "No encontramos resultados para esa búsqueda";
         resultadoLista.innerHTML = tarjetas.length
           ? tarjetas.join("")
           : "<p>请尝试其他关键词，或浏览 CIBA 的四大领域。</p>";
@@ -1839,8 +1838,8 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
       formBusqueda.addEventListener("submit", evento => {
         evento.preventDefault();
         resultados.hidden = false;
-        resultadosTitulo.textContent = "搜索资料库";
-        resultadoLista.textContent = "中文资料库正在翻译与审校中。当前版本暂不显示未经翻译的其他语言搜索结果。";
+        resultadosTitulo.textContent = "Pesquisa";
+        resultadoLista.textContent = "A biblioteca em português está sendo traduzida e revisada. Esta versão não apresenta resultados disponíveis apenas em espanhol.";
       });
     })();
   </script>
@@ -1851,15 +1850,15 @@ html{scroll-padding-top:82px}body{overflow-x:hidden}.contenedor{width:min(1220px
 const reducido=window.matchMedia("(prefers-reduced-motion: reduce)");
 const catalogoPromesa=window.__CIBA_CATALOGO_PROMESA__||fetch("data/catalogo.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error("Catálogo no disponible");return r.json();});
 const nombres={C:"育儿",I:"数字素养",B:"健康福祉",A:"家庭陪伴"};
-function fechaCorta(v){if(!v)return"";const f=new Date(v+"T12:00:00");return Number.isNaN(f.getTime())?"":new Intl.DateTimeFormat("zh-CN",{day:"numeric",month:"short"}).format(f).replace(".","");}
+function fechaCorta(v){if(!v)return"";const f=new Date(v+"T12:00:00");return Number.isNaN(f.getTime())?"":new Intl.DateTimeFormat("es",{day:"numeric",month:"short"}).format(f).replace(".","");}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
-function pintarRecientes(cat){const grupo=document.getElementById('recientes-lista');if(!grupo)return;grupo.innerHTML='<p class="reciente-cargando">中文文章将在翻译和专业审校完成后陆续发布。</p>';return;
+function pintarRecientes(cat){const grupo=document.getElementById('recientes-lista');if(!grupo)return;grupo.innerHTML=' <p class="reciente-cargando">中文文章将在完成翻译与专业审校后陆续发布。</p>';return;
 
 const grupo=document.getElementById("recientes-lista");if(!grupo)return;
 const arts=(Array.isArray(cat.paginas)?cat.paginas:[]).filter(p=>p.estado==="publicado"&&p.mostrar_en_columna!==false&&p.ruta_publica&&p.titulo&&p.fecha_publicacion)
 .sort((a,b)=>{const d=String(b.fecha_publicacion).localeCompare(String(a.fecha_publicacion));return d||String(b.id||"").localeCompare(String(a.id||""),"es",{numeric:true});}).slice(0,5);
-if(!arts.length){grupo.innerHTML='<p class="reciente-cargando">新文章将在此显示。</p>';return;}
-grupo.innerHTML=arts.map(p=>'<a class="articulo-reciente" href="under-construction/"><span class="reciente-cabezal"><span>'+esc(nombres[p.columna]||"CIBA")+'</span><time datetime="'+esc(p.fecha_publicacion)+'">'+esc(fechaCorta(p.fecha_publicacion))+'</time></span><span class="reciente-id">'+esc(p.id||"CIBA")+'</span><strong>'+esc(p.titulo)+'</strong><span class="reciente-descripcion">'+esc(p.descripcion||"CIBA 为陪伴家庭而带来的新阅读。")+'</span><span class="reciente-ir">阅读文章 <b aria-hidden="true">↗</b></span></a>').join("");
+if(!arts.length){grupo.innerHTML='<p class="reciente-cargando">新文章将在此处发布。</p>';return;}
+grupo.innerHTML=arts.map(p=>'<a class="articulo-reciente" href="under-construction/"><span class="reciente-cabezal"><span>'+esc(nombres[p.columna]||"CIBA")+'</span><time datetime="'+esc(p.fecha_publicacion)+'">'+esc(fechaCorta(p.fecha_publicacion))+'</time></span><span class="reciente-id">'+esc(p.id||"CIBA")+'</span><strong>'+esc(p.titulo)+'</strong><span class="reciente-descripcion">'+esc(p.descripcion||"Una nueva lectura de CIBA para acompañar a las familias.")+'</span><span class="reciente-ir">Leer artículo <b aria-hidden="true">↗</b></span></a>').join("");
 }
 function init(c,gs,ts,dir,speed){
 const t=c.querySelector(ts),g=t&&t.querySelector(gs);if(!t||!g||t.dataset.cibaReady==="true")return;
@@ -1880,7 +1879,7 @@ c.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")re
 if("ResizeObserver"in window)new ResizeObserver(measure).observe(g);else window.addEventListener("resize",measure,{passive:true});
 measure();reducido.addEventListener?.("change",()=>last=0);requestAnimationFrame(tick);
 }
-catalogoPromesa.then(cat=>{pintarRecientes(cat);document.querySelectorAll('[data-carrusel="recientes"]').forEach(e=>init(e,".recientes-grupo",".recientes-track",1,15));}).catch(err=>{console.warn("CIBA: artículos recientes no disponibles.",err);const g=document.getElementById("recientes-lista");if(g)g.innerHTML='<p class="reciente-cargando">暂时无法加载文章列表，请稍后再试。</p>';});
+catalogoPromesa.then(cat=>{pintarRecientes(cat);document.querySelectorAll('[data-carrusel="recientes"]').forEach(e=>init(e,".recientes-grupo",".recientes-track",1,15));}).catch(err=>{console.warn("CIBA: artículos recientes no disponibles.",err);const g=document.getElementById("recientes-lista");if(g)g.innerHTML='<p class="reciente-cargando">暂时无法加载文章列表，请稍后重试。</p>';});
 document.querySelectorAll('[data-carrusel="recursos"]').forEach(e=>init(e,".recursos-grupo",".recursos-track",-1,19));
 })();
 </script><script type="module" src="../assets/js/ciba-global.js?v=20261122-08"></script>
