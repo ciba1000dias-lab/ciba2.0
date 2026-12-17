@@ -2322,6 +2322,67 @@ html[data-tema="oscuro"] .hero .hero-imagen,
 @media(max-width:520px){.ciba-franja-instituciones a{min-height:64px;padding:8px 3px;font-size:8px;letter-spacing:0;overflow-wrap:anywhere;}}
 @media(prefers-reduced-motion:reduce){.ciba-franja-instituciones a{transition:none;}}
 </style>
+
+<style id="ciba-fix-hero-imagen-fondo">
+/* La fotografía principal debe cubrir toda la portada, no quedar dentro de una tarjeta. */
+html[lang="es"] .hero { position:relative; isolation:isolate; overflow:hidden; }
+html[lang="es"] .hero .hero-contenido {
+  position:static !important;
+  display:block !important;
+  width:min(1220px,calc(100% - 48px));
+}
+html[lang="es"] .hero .hero-imagen-marco {
+  position:absolute !important;
+  inset:0 !important;
+  z-index:0 !important;
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  min-height:0 !important;
+  height:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  pointer-events:none;
+}
+html[lang="es"] .hero .hero-imagen {
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center 42% !important;
+  border-radius:0 !important;
+  opacity:1 !important;
+  filter:none !important;
+}
+html[lang="es"] .hero::before {
+  z-index:1;
+  opacity:1;
+  background-image:
+    linear-gradient(90deg,rgba(13,48,42,.94) 0%,rgba(13,48,42,.82) 43%,rgba(13,48,42,.48) 100%),
+    linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+  background-size:auto,54px 54px,54px 54px;
+}
+html[lang="es"] .hero .hero-texto { position:relative; z-index:3; max-width:570px; }
+html[lang="es"] .hero .imagen-sello { display:none !important; }
+html[lang="es"] .hero .hero-pie { z-index:4; }
+@media(max-width:680px) {
+  html[lang="es"] .hero .hero-contenido { width:calc(100% - 36px); }
+  html[lang="es"] .hero::before {
+    background-image:
+      linear-gradient(90deg,rgba(13,48,42,.91),rgba(13,48,42,.63)),
+      linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+  }
+  html[lang="es"] .hero .hero-imagen { object-position:58% center !important; }
+}
+</style>
+
 </head>
 
 <body>
