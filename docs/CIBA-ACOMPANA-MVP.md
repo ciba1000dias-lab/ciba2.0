@@ -44,6 +44,19 @@ Las pruebas cubren normalización, columnas, sinónimos, exclusión de borradore
 5. Definir el contrato ampliado de metadatos en una versión nueva, solo si las pruebas justifican su necesidad.
 6. Ejecutar piloto cerrado. La incorporación de LLM queda fuera de esta entrega.
 
+## Seguridad del Worker
+
+La revisión del adaptador Telegram identificó tres superficies que deben cerrarse antes de un piloto: el endpoint `/setup` aceptaba una solicitud GET sin autenticación y modificaba el webhook; `/webhook-status` exponía datos operativos; y el webhook no verificaba el encabezado secreto de Telegram. En esta rama se cambió `/setup` a POST con autenticación administrativa, se protegió `/webhook-status`, se redujo `/health` a una respuesta mínima y se exige validar `X-Telegram-Bot-Api-Secret-Token` en cada actualización entrante.
+
+### Configuración necesaria antes de desplegar
+
+Configurar en Cloudflare, como secretos del Worker y nunca en el repositorio:
+- `TELEGRAM_BOT_TOKEN`: secreto existente.
+- `TELEGRAM_WEBHOOK_SECRET`: secreto aleatorio de 1–256 caracteres con letras, números, guion o guion bajo.
+- `CIBA_ADMIN_TOKEN`: token administrativo aleatorio de al menos 24 caracteres.
+
+Después del despliegue, el administrador debe llamar a `/setup` mediante POST con `Authorization: Bearer <CIBA_ADMIN_TOKEN>`. `/webhook-status` requiere el mismo encabezado. No se han creado ni modificado secretos de Cloudflare ni se ha cambiado el webhook de producción. Si se despliega esta versión sin los dos nuevos secretos, el webhook no procesará actualizaciones, por diseño.
+
 ## Seguridad y privacidad
 No almacenar conversaciones completas ni datos identificables de menores por defecto. No solicitar nombres, direcciones, teléfonos, números de historia clínica ni fotografías. El bot no diagnostica, no prescribe y no sustituye la atención presencial.
 
