@@ -35,7 +35,7 @@
     },
     {
       "id": "Q06",
-      "query": "qué debo comer durante el embarazo",
+      "query": "nutrición materna durante la gestación",
       "column": "C",
       "expected_id": "C1-05"
     },
