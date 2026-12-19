@@ -2,6 +2,8 @@
 const ALIASES = {
   lactancia: ["amamantar", "amamantamiento", "pecho", "leche materna"],
   amamantar: ["lactancia", "amamantamiento", "pecho"],
+  pecho: ["lactancia", "amamantar", "leche"],
+  lactar: ["lactancia", "amamantar"],
   "leche materna": ["lactancia", "amamantar"],
   bebe: ["bebe", "recien nacido", "lactante", "infante"],
   recien: ["recien nacido", "neonato"],
@@ -31,6 +33,7 @@ function termsFor(query) {
   }
   return {raw,expanded:[...expanded]};
 }
+export function searchTerms(query) { return termsFor(query).expanded; }
 function metadata(page) {
   return normalize([
     page.titulo,page.descripcion,page.id,page.columna,page.area,page.subseccion,
