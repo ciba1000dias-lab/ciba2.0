@@ -1,3 +1,4 @@
+import { searchPages } from "./search.js";
 const C="https://ciba1000dias-lab.github.io/ciba2.0/data/catalogo.json",S="https://ciba1000dias-lab.github.io/ciba2.0/";
 const M=[[{text:"Crianza"},{text:"Informática"}],[{text:"Bienestar"},{text:"Acompañamiento"}],[{text:"Dudas"},{text:"Multimedia"}]];
 const cache={data:null,at:0,pages:new Map()};
@@ -12,30 +13,11 @@ const pub=p=>p&&p.estado==="publicado"&&typeof p.ruta_publica==="string";
 const url=p=>S+p.ruta_publica.replace(/^\/+|\/+$/g,"")+"/";
 function clean(h){return String(h||"").replace(/<(script|style|noscript|svg|iframe)[^>]*>[\s\S]*?<\/\1\s*>/gi," ").replace(/<!--[\s\S]*?-->/g," ").replace(/<(br|\/p|\/div|\/h[1-6]|\/li|\/section|\/article)\b[^>]*>/gi,"\n").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&amp;/gi,"&").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").split("\n").map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean).join("\n").trim();}
 async function body(p){let c=cache.pages.get(p.ruta_publica);if(c&&Date.now()-c.at<600000)return c.text;try{const r=await fetch(url(p),{cf:{cacheTtl:600,cacheEverything:true}});if(!r.ok)return "";const t=clean(await r.text()).slice(0,18000);cache.pages.set(p.ruta_publica,{text:t,at:Date.now()});return t;}catch{return "";}}
-function columnCode(value){const v=norm(value).replace(/[^a-z]/g,"");return ({c:"C",crianza:"C",i:"I",informatica:"I",b:"B",bienestar:"B",a:"A",acompanamiento:"A"})[v]||null;}
 async function search(q,col){
-    const d=await cat(),terms=norm(q).split(/\s+/).filter(x=>x.length>1);
-    if(!terms.length)return [];
-    const code=columnCode(col);
-    const candidates=d.paginas.filter(p=>pub(p)&&(!code||columnCode(p.columna)===code));
-    const rank=p=>{
-      const title=norm(p.titulo||"");
-      const meta=norm([p.titulo,p.descripcion,p.id,p.columna,p.area,p.subseccion,p.palabras_clave||[],p.temas||[],p.etiquetas||[]].flat().join(" "));
-      let score=0;
-      for(const t of terms){
-        if(title.includes(t))score+=10;
-        else if(meta.includes(t))score+=4;
-      }
-      if(terms.length>1&&terms.every(t=>meta.includes(t)))score+=6;
-      return score;
-    };
-    let found=candidates.map(p=>({p,n:rank(p)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
-    if(!found.length&&code){
-      return search(q,null);
-    }
-    return found.slice(0,8).map(x=>x.p);
-  }
-  function validUrl(v){try{const u=new URL(String(v||""));return /^https?:$/.test(u.protocol)?u.href:null;}catch{return null;}}
+  const d=await cat();
+  return searchPages(d.paginas,q,col,8);
+}
+function validUrl(v){try{const u=new URL(String(v||""));return /^https?:$/.test(u.protocol)?u.href:null;}catch{return null;}}
 function resources(p){const out=[],m=p.media||{};(m.fotos||[]).forEach(x=>{if(x&&typeof x.ruta==="string")out.push({type:"imagen",title:x.alt||p.titulo,url:url(p)+x.ruta.replace(/^\/+/, "")});});(m.videos||[]).forEach(x=>{if(!x||typeof x.id!=="string")return;const pr=norm(x.proveedor);let u=pr.includes("youtube")?"https://www.youtube.com/watch?v="+encodeURIComponent(x.id):pr.includes("vimeo")?"https://vimeo.com/"+encodeURIComponent(x.id):null;if(u)out.push({type:"video",title:x.titulo||p.titulo,url:u});});(p.enlaces_externos||[]).forEach(x=>{if(!x||!validUrl(x.url))return;const z=norm([x.tipo,x.titulo].join(" "));let type=/podcast|audio|mp3|episodio/.test(z)?"podcast":/infografia|imagen|poster|lamina/.test(z)?"imagen":/video|youtube|vimeo/.test(z)?"video":/interactivo|juego|quiz|cuestionario|calculadora|herramienta/.test(z)?"interactivo":/pdf|guia|documento|folleto|manual/.test(z)||/\.pdf(?:$|[?#])/i.test(x.url)?"documento":"enlace";out.push({type,title:x.titulo||p.titulo,url:x.url});});return out;}
 async function allResources(type,q=""){const d=await cat(),terms=norm(q).split(/\s+/).filter(x=>x.length>2),out=[];for(const p of d.paginas.filter(pub)){for(const r of resources(p)){if(type!=="todos"&&!String(type).split(",").includes(r.type))continue;const h=norm([p.titulo,p.descripcion,p.palabras_clave||[],r.title].flat().join(" ")),score=terms.length?terms.reduce((n,t)=>n+(h.includes(t)?1:0),0):1;if(score)out.push({r,p,score});}}return out.sort((a,b)=>b.score-a.score).slice(0,50);}
 async function showResources(e,id,type,q="",offset=0){
