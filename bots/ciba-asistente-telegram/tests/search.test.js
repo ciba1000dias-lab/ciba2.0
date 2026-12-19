@@ -32,3 +32,11 @@ test("mantiene orden estable en empates",()=>{
  const tied=[pages[2],{...pages[2],id:"B1-04"}];
  assert.deepEqual(searchPages(tied,"descanso","B").map(p=>p.id),["B1-03","B1-04"]);
 });
+
+import { detectUrgency } from "../safety.js";
+
+test("safety: detecta señales de urgencia actuales y evita falsos positivos educativos",()=>{
+ assert.equal(detectUrgency("A mi bebé le cuesta respirar"),true);
+ assert.equal(detectUrgency("Está convulsionando ahora"),true);
+ assert.equal(detectUrgency("Quiero leer un artículo sobre convulsiones febriles"),false);
+});
