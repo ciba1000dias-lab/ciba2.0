@@ -21,7 +21,7 @@ Construir una versión reproducible, verificable y segura del motor que conecta 
 
 ## Evaluación del buscador
 
-Se incorporó un banco inicial de 65 consultas sintéticas en `bots/ciba-asistente-telegram/evaluation/`. Cada consulta identifica una columna y un artículo de referencia. La prueba calcula Top-1, Recall@5 y MRR; CI exige Recall@5 >= 0,90, MRR >= 0,70 y tasa de falsos positivos fuera del alcance <= 0,20. El banco se construyó a partir de metadatos publicados de una muestra de artículos reales y excluye borradores y contenidos en revisión. No equivale a una evaluación con familias: las consultas y los objetivos deben ser revisados por expertos, y se ampliarán con consultas sin respuesta, regionalismos y errores frecuentes. Protocolo: `bots/ciba-asistente-telegram/evaluation/README.md`.
+Se incorporó un banco inicial de 65 consultas sintéticas en `bots/ciba-asistente-telegram/evaluation/`. Cada consulta identifica una columna y un artículo de referencia. La prueba calcula Top-1, Recall@5 y MRR; CI exige Recall@5 >= 0,90, MRR >= 0,70 y tasa de falsos positivos fuera del alcance <= 0,20. El banco se construyó a partir de metadatos publicados de una muestra de artículos reales y excluye borradores y contenidos en revisión. En la primera ejecución CI obtuvo Top-1 75 %, Recall@5 100 %, MRR 0,8528 y 0/5 falsos positivos en consultas fuera de alcance. No equivale a una evaluación con familias: las consultas y los objetivos deben ser revisados por expertos, y se ampliarán con consultas sin respuesta, regionalismos y errores frecuentes. Informe: `bots/ciba-asistente-telegram/evaluation/RESULTADOS-2026-12-19.md`. Protocolo: `bots/ciba-asistente-telegram/evaluation/README.md`.
 
 ## Filtro preventivo de urgencias
 
