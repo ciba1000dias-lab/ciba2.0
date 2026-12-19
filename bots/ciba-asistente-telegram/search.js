@@ -12,7 +12,7 @@ const ALIASES = {
   llora: ["llanto", "persistente", "excesivo", "colico"],
   llanto: ["llora", "persistente", "excesivo", "colico"],
   calma: ["llanto", "persistente"],
-  pida: ["demanda", "lactancia", "pecho"],
+  pida: ["pide", "demanda", "lactancia", "pecho"],
   pide: ["demanda", "lactancia", "pecho"],
   atragante: ["atragantamiento", "texturas", "cortes", "seguros"],
   atragantamiento: ["atragante", "texturas", "cortes", "seguros"],
