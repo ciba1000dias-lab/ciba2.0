@@ -1,9 +1,9 @@
 // Filtro preventivo inicial. No es un sistema de triaje ni sustituye la evaluación clínica.
 const URGENT_PATTERNS = [
  /\b(no respira|dejo de respirar|ha dejado de respirar|no puede respirar|no logra respirar)\b/,
- /\b(le cuesta respirar|dificultad para respirar|respira con mucha dificultad|se esta ahogando|se ahoga|se le hunden las costillas|hundimiento de costillas)\b/,
- /\b(esta inconsciente|no despierta|no responde|perdio el conocimiento|ha perdido el conocimiento)\b/,
- /\b(esta convulsionando|convulsiona ahora|convulsion en curso|convulsiones en curso|se convulsiono)\b/,
+ /\b(le cuesta respirar|dificultad para respirar|respira con mucha dificultad|se esta ahogando|se le hunden las costillas|hundimiento de costillas)\b/,
+ /\b(esta inconsciente|no despierta|no responde)\b/,
+ /\b(esta convulsionando|convulsiona ahora|convulsion en curso|convulsiones en curso)\b/,
  /\b(labios (azules|morados)|se puso (azul|morado)|coloracion azulada)\b/,
  /\b(sangrado abundante|sangrado que no para|sangrado incontrolable)\b/,
  /\b(ingirio|se trago|tomo por accidente).{0,45}\b(veneno|quimico|medicamento|pila|bateria)\b/,
