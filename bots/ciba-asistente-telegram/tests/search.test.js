@@ -56,6 +56,7 @@ test("safety: no activa una alarma ante negaciones explícitas",()=>{
  assert.equal(detectUrgency("No está convulsionando"),false);
  assert.equal(detectUrgency("No presenta labios morados"),false);
  assert.equal(detectUrgency("Sin dificultad para respirar"),false);
+ assert.equal(detectUrgency("No ha dejado de respirar"),false);
 });
 
 test("safety: no trata antecedentes remotos como urgencia actual",()=>{
