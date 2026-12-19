@@ -95,7 +95,7 @@
     },
     {
       "id": "Q16",
-      "query": "qué puede comer un niño de 18 meses",
+      "query": "alimentación durante el segundo año de vida",
       "column": "C",
       "expected_id": "C1-15"
     },
