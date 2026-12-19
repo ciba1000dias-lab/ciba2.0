@@ -31,6 +31,7 @@ test("banco de evaluación: calcula recuperación y capacidad de abstención",()
   }
   const metrics={totalQueries:dataset.queries.length,positiveQueries:positives.length,negativeQueries:negatives.length,top1:top1/positives.length,recallAt5:recall5/positives.length,mrr:reciprocalRank/positives.length,falsePositiveRate:negatives.length?falsePositives/negatives.length:0,misses};
   console.log("CIBA_SEARCH_BENCHMARK",JSON.stringify(metrics));
+  assert.ok(metrics.mrr>=0.70, `MRR insuficiente: ${metrics.mrr.toFixed(3)}`);
   assert.ok(metrics.recallAt5>=0.90, `Recall@5 insuficiente: ${metrics.recallAt5.toFixed(3)}; fallos: ${JSON.stringify(misses)}`);
   assert.ok(metrics.falsePositiveRate<=0.20, `Demasiados falsos positivos fuera del alcance: ${metrics.falsePositiveRate.toFixed(3)}`);
 });
