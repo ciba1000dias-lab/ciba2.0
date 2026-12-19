@@ -19,6 +19,10 @@ Construir una versión reproducible, verificable y segura del motor que conecta 
 - La puntuación ordena candidatos; no certifica pertinencia científica ni sustituye la validación editorial.
 - La respuesta final debe conservar el enlace y título del contenido fuente. No atribuir a un artículo información que no contiene.
 
+## Filtro preventivo de urgencias
+
+El módulo `safety.js` identifica expresiones que describen señales graves en curso y deriva a atención urgente antes de ejecutar la búsqueda. Se limita deliberadamente a expresiones de situación actual para reducir falsos positivos en consultas educativas. Es una primera barrera, no un sistema de triaje: debe revisarse y ampliarse con validación pediátrica antes de un piloto público. No interpreta signos clínicos complejos ni asigna niveles de gravedad.
+
 ## Pruebas
 Ejecutar con Node.js 20 o superior:
 
@@ -26,7 +30,7 @@ Ejecutar con Node.js 20 o superior:
 node --test bots/ciba-asistente-telegram/tests/search.test.js
 ```
 
-Las pruebas cubren normalización, columnas, sinónimos, exclusión de borradores, recuperación entre columnas, consultas vacías y estabilidad del orden.
+Las pruebas cubren normalización, columnas, sinónimos, exclusión de borradores, recuperación entre columnas, consultas vacías, estabilidad del orden y algunas señales de urgencia con control básico de falsos positivos.
 
 ## Próximos hitos
 1. Integrar el módulo en el adaptador Telegram y comprobar equivalencia funcional.
