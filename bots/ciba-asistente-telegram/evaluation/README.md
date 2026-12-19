@@ -1,7 +1,7 @@
 # Banco de evaluación CIBA Acompaña (español)
 
 ## Qué contiene
-- `queries.es.json`: 60 consultas sintéticas representativas, cada una con columna y artículo esperado.
+- `queries.es.json`: 65 consultas sintéticas representativas, cada una con columna y artículo esperado.
 - `fixtures.es.json`: conjunto congelado de metadatos editoriales publicados utilizados para esta primera medición.
 
 Los metadatos proceden de artículos de las columnas Crianza, Bienestar e Informática en la rama principal del repositorio, consultada para preparar esta evaluación. Se excluyeron borradores, contenidos en revisión y elementos archivados. El banco no contiene mensajes reales, nombres ni datos personales de familias.
@@ -15,8 +15,9 @@ node --test bots/ciba-asistente-telegram/tests/*.test.js
 - **Top-1:** proporción de consultas cuyo primer resultado coincide con el artículo de referencia.
 - **Recall@5:** proporción de consultas cuyo artículo de referencia aparece entre los cinco primeros.
 - **MRR:** media del inverso de la posición del artículo esperado.
+- **Tasa de falsos positivos fuera de alcance:** proporción de consultas negativas para las que el buscador devuelve algún resultado; el objetivo inicial es <= 0,20.
 
-La integración continua exige inicialmente Recall@5 >= 0,90. Top-1 y MRR se reportan para observar la calidad, pero no se fijan aún umbrales de aprobación: deben calibrarse tras una revisión humana de los casos y de la pertinencia clínica/editorial.
+La integración continua exige inicialmente Recall@5 >= 0,90 y tasa de falsos positivos fuera de alcance <= 0,20. Top-1 y MRR se reportan para observar la calidad, pero no se fijan aún umbrales de aprobación: deben calibrarse tras una revisión humana de los casos y de la pertinencia clínica/editorial.
 
 ## Limitaciones
 1. Son consultas sintéticas, no una muestra de conversaciones reales.
