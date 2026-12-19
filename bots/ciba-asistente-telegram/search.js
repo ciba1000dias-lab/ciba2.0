@@ -83,8 +83,8 @@ export function searchPages(pages, query, column=null, limit=8) {
   if(!raw.length) return [];
   const code=columnCode(column);
   const published=pages.filter(p=>p && p.estado==="publicado" && typeof p.ruta_publica==="string");
-  const rank=list=>list.map((page,index)=>({page,index,score:scorePage(page,query)}))
-    .filter(x=>x.score>0)
+  const rank=list=>list.map((page,index)=>({page,index,score:scorePage(page,query),matched:raw.filter(term=>metadata(page).includes(term)).length}))
+    .filter(x=>x.score>0 && x.matched >= (raw.length>1 ? 2 : 1))
     .sort((a,b)=>b.score-a.score || a.index-b.index)
     .slice(0,Math.max(1,Math.min(20,Number(limit)||8)))
     .map(x=>x.page);
