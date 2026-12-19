@@ -1,6 +1,5 @@
 import { searchPages } from "./search.js";
 import { detectUrgency, URGENT_REPLY } from "./safety.js";
-import { searchPages } from "./search.js";
 const C="https://ciba1000dias-lab.github.io/ciba2.0/data/catalogo.json",S="https://ciba1000dias-lab.github.io/ciba2.0/";
 const M=[[{text:"Crianza"},{text:"Informática"}],[{text:"Bienestar"},{text:"Acompañamiento"}],[{text:"Dudas"},{text:"Multimedia"}]];
 const cache={data:null,at:0,pages:new Map()};
