@@ -17,7 +17,7 @@ node --test bots/ciba-asistente-telegram/tests/*.test.js
 - **MRR:** media del inverso de la posición del artículo esperado.
 - **Tasa de falsos positivos fuera de alcance:** proporción de consultas negativas para las que el buscador devuelve algún resultado; el objetivo inicial es <= 0,20.
 
-La integración continua exige inicialmente Recall@5 >= 0,90 y tasa de falsos positivos fuera de alcance <= 0,20. Top-1 y MRR se reportan para observar la calidad, pero no se fijan aún umbrales de aprobación: deben calibrarse tras una revisión humana de los casos y de la pertinencia clínica/editorial.
+La integración continua exige inicialmente Recall@5 >= 0,90, MRR >= 0,70 y tasa de falsos positivos fuera de alcance <= 0,20. Top-1 y MRR se reportan para observar la calidad, pero no se fijan aún umbrales de aprobación: deben calibrarse tras una revisión humana de los casos y de la pertinencia clínica/editorial.
 
 ## Limitaciones
 1. Son consultas sintéticas, no una muestra de conversaciones reales.
