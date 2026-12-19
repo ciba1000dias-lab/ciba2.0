@@ -19,5 +19,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check Worker module syntax
+        run: |
+          for file in bots/ciba-asistente-telegram/*.js; do
+            node --input-type=module --check < "$file"
+          done
       - name: Run deterministic search tests
         run: node --test bots/ciba-asistente-telegram/tests/*.test.js
