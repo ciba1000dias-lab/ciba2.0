@@ -1,4 +1,5 @@
 import { detectUrgency } from "../safety.js";
+import { searchTerms } from "../search.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { columnCode, normalize, scorePage, searchPages } from "../search.js";
@@ -38,4 +39,8 @@ test("safety: detecta señales de urgencia actuales y evita falsos positivos edu
  assert.equal(detectUrgency("A mi bebé le cuesta respirar"),true);
  assert.equal(detectUrgency("Está convulsionando ahora"),true);
  assert.equal(detectUrgency("Quiero leer un artículo sobre convulsiones febriles"),false);
+});
+
+test("la extracción de respuestas reutiliza los sinónimos de búsqueda",()=>{
+ assert.ok(searchTerms("pecho").includes("lactancia"));
 });
