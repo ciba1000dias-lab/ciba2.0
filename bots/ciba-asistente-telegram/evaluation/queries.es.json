@@ -362,6 +362,36 @@
       "query": "cómo evitar exponer datos personales de mi familia en aplicaciones",
       "column": "I",
       "expected_id": "I1-05"
+    },
+    {
+      "id": "Q61",
+      "query": "cómo reparar una bicicleta",
+      "column": null,
+      "expected_id": null
+    },
+    {
+      "id": "Q62",
+      "query": "horario de trenes para mañana",
+      "column": null,
+      "expected_id": null
+    },
+    {
+      "id": "Q63",
+      "query": "cómo solicitar una licencia de conducir",
+      "column": null,
+      "expected_id": null
+    },
+    {
+      "id": "Q64",
+      "query": "pronóstico del tiempo para el fin de semana",
+      "column": null,
+      "expected_id": null
+    },
+    {
+      "id": "Q65",
+      "query": "cómo preparar una mesa de carpintería",
+      "column": null,
+      "expected_id": null
     }
   ]
 }
