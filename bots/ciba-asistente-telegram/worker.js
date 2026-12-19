@@ -1,4 +1,4 @@
-import { searchPages } from "./search.js";
+import { searchPages, searchTerms } from "./search.js";
 import { detectUrgency, URGENT_REPLY } from "./safety.js";
 const C="https://ciba1000dias-lab.github.io/ciba2.0/data/catalogo.json",S="https://ciba1000dias-lab.github.io/ciba2.0/";
 const M=[[{text:"Crianza"},{text:"Informática"}],[{text:"Bienestar"},{text:"Acompañamiento"}],[{text:"Dudas"},{text:"Multimedia"}]];
@@ -30,7 +30,7 @@ for(let i=0;i<page.length;i++){const x=page[i],u=validUrl(x.r.url),article=valid
 if(offset+3<unique.length)buttons.push([{text:"Ver los siguientes 3",callback_data:"more|"+type+"|"+(offset+3)}]);
 await say(e,id,lines.join("\n"),{reply_markup:{inline_keyboard:buttons}});
 }async function showAnswer(e,id,q){
-const ps=(await search(q)).slice(0,4),terms=norm(q).split(/\s+/).filter(x=>x.length>2);
+const ps=(await search(q)).slice(0,4),terms=searchTerms(q).filter(x=>x.length>2);
 if(!ps.length)return say(e,id,"No encuentro información publicada suficiente para responder esa duda. Prueba con otras palabras o consulta las categorías de CIBA. No voy a inventar una respuesta.",{reply_markup:kb()});
 const candidates=[];
 for(const p of ps){const t=await body(p),parts=t.split(/\n+/).map(x=>x.trim()).filter(x=>x.length>45);for(const part of parts){const n=norm(part),score=terms.reduce((v,w)=>v+(n.includes(w)?1:0),0);if(score)candidates.push({p,text:part,score});}}
