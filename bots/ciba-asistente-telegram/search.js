@@ -49,7 +49,7 @@ const ALIASES = {
   "alimentacion complementaria": ["ablactacion", "complementaria", "solidos"],
   embarazo: ["gestacion", "prenatal"],
   vacunas: ["vacunacion", "inmunizacion"],
-  desarrollo: ["neurodesarrollo", "crecimiento", "hitos"],
+  desarrollo: ["neurodesarrollo", "crecimiento", "hitos", "desarrolla", "lenguaje infantil"],
 };
 const STOP = new Set(["de","la","el","los","las","un","una","unos","unas","y","o","en","a","por","para","con","del","al","que","como","mi","su","me","es","se","hay","sobre","dar","cada","vez","hijo","mucho","puedo","durante","segun","desde","hasta"]);
 export function normalize(value) {
