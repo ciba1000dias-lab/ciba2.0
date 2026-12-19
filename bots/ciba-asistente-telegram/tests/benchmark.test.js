@@ -11,7 +11,7 @@ const [fixture, dataset] = await Promise.all([
 test("banco de evaluación: al menos 50 consultas y todos los objetivos existentes",()=>{
   assert.ok(dataset.queries.length>=50, `Solo hay ${dataset.queries.length} consultas`);
   const ids=new Set(fixture.pages.map(p=>p.id));
-  for(const q of dataset.queries) assert.ok(ids.has(q.expected_id), `Objetivo inexistente en ${q.id}: ${q.expected_id}`);
+  for(const q of dataset.queries.filter(q=>q.expected_id)) assert.ok(ids.has(q.expected_id), `Objetivo inexistente en ${q.id}: ${q.expected_id}`);
 });
 
 test("banco de evaluación: calcula recuperación y capacidad de abstención",()=>{
