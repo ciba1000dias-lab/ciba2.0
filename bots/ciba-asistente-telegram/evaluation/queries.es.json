@@ -356,6 +356,12 @@
       "query": "cómo verificar autoría y fecha de una página de salud",
       "column": "I",
       "expected_id": "I1-02"
+    },
+    {
+      "id": "Q60",
+      "query": "cómo evitar exponer datos personales de mi familia en aplicaciones",
+      "column": "I",
+      "expected_id": "I1-05"
     }
   ]
 }
