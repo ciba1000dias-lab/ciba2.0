@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: 20
       - name: Run deterministic search tests
-        run: node --test bots/ciba-asistente-telegram/tests/search.test.js
+        run: node --test bots/ciba-asistente-telegram/tests/*.test.js
