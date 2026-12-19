@@ -25,7 +25,7 @@
         "motor"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/01"
+      "ruta_publica": "c/C1/C1-01/"
     },
     {
       "id": "C1-03",
@@ -49,7 +49,7 @@
         "seguro"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/03"
+      "ruta_publica": "c/C1/C1-03/"
     },
     {
       "id": "C1-04",
@@ -76,7 +76,7 @@
         "infantil"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/04"
+      "ruta_publica": "c/C1/C1-04/"
     },
     {
       "id": "C1-05",
@@ -96,7 +96,7 @@
         "prenatal"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/05"
+      "ruta_publica": "c/C1/C1-05/"
     },
     {
       "id": "C1-06",
@@ -117,7 +117,7 @@
         "alimentaria"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/06"
+      "ruta_publica": "c/C1/C1-06/"
     },
     {
       "id": "C1-07",
@@ -137,7 +137,7 @@
         "fólico"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/07"
+      "ruta_publica": "c/C1/C1-07/"
     },
     {
       "id": "C1-08",
@@ -161,7 +161,7 @@
         "gestacional"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/08"
+      "ruta_publica": "c/C1/C1-08/"
     },
     {
       "id": "C1-09",
@@ -182,7 +182,7 @@
         "embarazo"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/09"
+      "ruta_publica": "c/C1/C1-09/"
     },
     {
       "id": "C1-10",
@@ -201,7 +201,7 @@
         "gestación"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/10"
+      "ruta_publica": "c/C1/C1-10/"
     },
     {
       "id": "C1-11",
@@ -225,7 +225,7 @@
         "bebé"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/11"
+      "ruta_publica": "c/C1/C1-11/"
     },
     {
       "id": "C1-12",
@@ -245,7 +245,7 @@
         "deglución"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/12"
+      "ruta_publica": "c/C1/C1-12/"
     },
     {
       "id": "C1-13",
@@ -267,7 +267,7 @@
         "comer"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/13"
+      "ruta_publica": "c/C1/C1-13/"
     },
     {
       "id": "C1-14",
@@ -288,7 +288,7 @@
         "infantil"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/14"
+      "ruta_publica": "c/C1/C1-14/"
     },
     {
       "id": "C1-15",
@@ -312,7 +312,7 @@
         "nutrición"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/15"
+      "ruta_publica": "c/C1/C1-15/"
     },
     {
       "id": "C1-16",
@@ -337,7 +337,7 @@
         "nacido"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/16"
+      "ruta_publica": "c/C1/C1-16/"
     },
     {
       "id": "C1-17",
@@ -362,7 +362,7 @@
         "deglución"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/17"
+      "ruta_publica": "c/C1/C1-17/"
     },
     {
       "id": "C1-18",
@@ -385,7 +385,7 @@
         "cruzada"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/18"
+      "ruta_publica": "c/C1/C1-18/"
     },
     {
       "id": "C1-19",
@@ -410,7 +410,7 @@
         "leche"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/19"
+      "ruta_publica": "c/C1/C1-19/"
     },
     {
       "id": "C1-20",
@@ -436,7 +436,7 @@
         "frecuentes"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/20"
+      "ruta_publica": "c/C1/C1-20/"
     },
     {
       "id": "C1-21",
@@ -457,7 +457,7 @@
         "simultánea"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/21"
+      "ruta_publica": "c/C1/C1-21/"
     },
     {
       "id": "C1-22",
@@ -480,7 +480,7 @@
         "mastitis"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/22"
+      "ruta_publica": "c/C1/C1-22/"
     },
     {
       "id": "C1-23",
@@ -503,7 +503,7 @@
         "pezón"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/23"
+      "ruta_publica": "c/C1/C1-23/"
     },
     {
       "id": "C1-24",
@@ -524,7 +524,7 @@
         "absceso"
       ],
       "estado": "publicado",
-      "ruta_publica": "c/C1/24"
+      "ruta_publica": "c/C1/C1-24/"
     },
     {
       "id": "B1-01-01",
@@ -546,7 +546,7 @@
         "apgar"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B1/01/01"
+      "ruta_publica": "b/B1/B1-01/B1-01-01/"
     },
     {
       "id": "B1-01-02",
@@ -568,7 +568,7 @@
         "bilirrubina"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B1/01/02"
+      "ruta_publica": "b/B1/B1-01/B1-01-02/"
     },
     {
       "id": "B1-01-03",
@@ -588,7 +588,7 @@
         "fisiológica"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B1/01/03"
+      "ruta_publica": "b/B1/B1-01/B1-01-03/"
     },
     {
       "id": "B1-02-01",
@@ -612,7 +612,7 @@
         "deshidratación"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B1/02/01"
+      "ruta_publica": "b/B1/B1-02/B1-02-01/"
     },
     {
       "id": "B1-02-02",
@@ -635,7 +635,7 @@
         "meses"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B1/02/02"
+      "ruta_publica": "b/B1/B1-02/B1-02-02/"
     },
     {
       "id": "B1-03-01",
@@ -657,7 +657,7 @@
         "seguro"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B1/03/01"
+      "ruta_publica": "b/B1/B1-03/B1-03-01/"
     },
     {
       "id": "B1-03-02",
@@ -679,7 +679,7 @@
         "intestinal"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B1/03/02"
+      "ruta_publica": "b/B1/B1-03/B1-03-02/"
     },
     {
       "id": "B1-04-01",
@@ -701,7 +701,7 @@
         "pañales"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B1/04/01"
+      "ruta_publica": "b/B1/B1-04/B1-04-01/"
     },
     {
       "id": "B7-01-01",
@@ -723,7 +723,7 @@
         "prevención"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B7/01/01"
+      "ruta_publica": "b/B7/B7-01/B7-01-01/"
     },
     {
       "id": "B7-01-02",
@@ -744,7 +744,7 @@
         "lactantes"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B7/01/02"
+      "ruta_publica": "b/B7/B7-01/B7-01-02/"
     },
     {
       "id": "B7-01-03",
@@ -767,7 +767,7 @@
         "tos"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B7/01/03"
+      "ruta_publica": "b/B7/B7-01/B7-01-03/"
     },
     {
       "id": "B7-01-04",
@@ -790,7 +790,7 @@
         "vacunación"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B7/01/04"
+      "ruta_publica": "b/B7/B7-01/B7-01-04/"
     },
     {
       "id": "B7-01-05",
@@ -812,7 +812,7 @@
         "respiratoria"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B7/01/05"
+      "ruta_publica": "b/B7/B7-01/B7-01-05/"
     },
     {
       "id": "B7-01-06",
@@ -834,7 +834,7 @@
         "vacunación"
       ],
       "estado": "publicado",
-      "ruta_publica": "b/B7/01/06"
+      "ruta_publica": "b/B7/B7-01/B7-01-06/"
     },
     {
       "id": "I1-01",
@@ -855,7 +855,7 @@
         "confianza"
       ],
       "estado": "publicado",
-      "ruta_publica": "i/I1/01"
+      "ruta_publica": "i/I1/I1-01/"
     },
     {
       "id": "I1-02",
@@ -877,7 +877,7 @@
         "sanitario"
       ],
       "estado": "publicado",
-      "ruta_publica": "i/I1/02"
+      "ruta_publica": "i/I1/I1-02/"
     },
     {
       "id": "I1-03",
@@ -896,7 +896,7 @@
         "limitada"
       ],
       "estado": "publicado",
-      "ruta_publica": "i/I1/03"
+      "ruta_publica": "i/I1/I1-03/"
     },
     {
       "id": "I1-04",
@@ -916,7 +916,7 @@
         "tiempo"
       ],
       "estado": "publicado",
-      "ruta_publica": "i/I1/04"
+      "ruta_publica": "i/I1/I1-04/"
     },
     {
       "id": "I1-05",
@@ -936,7 +936,7 @@
         "datos"
       ],
       "estado": "publicado",
-      "ruta_publica": "i/I1/05"
+      "ruta_publica": "i/I1/I1-05/"
     },
     {
       "id": "I1-06",
@@ -955,7 +955,7 @@
         "clínica"
       ],
       "estado": "publicado",
-      "ruta_publica": "i/I1/06"
+      "ruta_publica": "i/I1/I1-06/"
     },
     {
       "id": "I1-07",
@@ -974,7 +974,7 @@
         "compartir"
       ],
       "estado": "publicado",
-      "ruta_publica": "i/I1/07"
+      "ruta_publica": "i/I1/I1-07/"
     }
   ]
 }
