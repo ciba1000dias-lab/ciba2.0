@@ -12,7 +12,8 @@ const URGENT_PATTERNS = [
 function isExplicitlyNegated(text, index) {
  const prefix=text.slice(Math.max(0,index-42),index);
  return /\bno\s+(?:esta|tiene|presenta|hay|se observa|se aprecia|se encuentra|refiere|ha)\s*$/.test(prefix)
-   || /\bsin\s*$/.test(prefix);
+   || /\bsin\s*$/.test(prefix)
+   || /\bno\s*$/.test(prefix);
 }
 export function detectUrgency(message) {
  const text=String(message??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
