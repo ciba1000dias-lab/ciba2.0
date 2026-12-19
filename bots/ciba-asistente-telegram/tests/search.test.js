@@ -17,7 +17,7 @@ test("reconoce nombres y códigos de columnas",()=>{
  assert.equal(columnCode("B"),"B");
 });
 test("prioriza coincidencia en título",()=>{
- assert.equal(scorePage(pages[0],"lactancia"),scorePage(pages[0],"amamantar") > 0 ? scorePage(pages[0],"lactancia") : -1);
+ assert.ok(scorePage(pages[0],"lactancia") > scorePage(pages[0],"amamantar"));
 });
 test("expande sinónimos comunes",()=>{
  assert.equal(searchPages(pages,"amamantar","C")[0].id,"C1-01");
