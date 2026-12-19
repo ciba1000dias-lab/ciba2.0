@@ -23,6 +23,8 @@ El artículo esperado apareció entre los cinco primeros resultados en las 60 co
 
 El resultado es prometedor para un buscador determinista basado en metadatos, pero no demuestra todavía rendimiento en conversaciones reales ni validez clínica. El banco es sintético, parcial y pequeño; los artículos de referencia y los resultados deben revisarse por profesionales y editores. La tasa 0/5 de falsos positivos no debe interpretarse como garantía de abstención general.
 
+La lista de las 15 consultas cuyo artículo de referencia no quedó primero está en `REVISION-TOP1.md`; se conserva para revisión humana y no se ha ajustado el ranking solo para optimizar este banco.
+
 ## Decisiones
 1. Mantener el motor sin IA generativa en esta fase.
 2. Revisar manualmente los 15 casos en los que el artículo esperado no ocupó el primer lugar.
