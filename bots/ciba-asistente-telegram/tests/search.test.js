@@ -44,3 +44,16 @@ test("safety: detecta señales de urgencia actuales y evita falsos positivos edu
 test("la extracción de respuestas reutiliza los sinónimos de búsqueda",()=>{
  assert.ok(searchTerms("pecho").includes("lactancia"));
 });
+
+test("safety: reconoce señales graves expresadas con otras palabras",()=>{
+ assert.equal(detectUrgency("Mi hijo no puede respirar"),true);
+ assert.equal(detectUrgency("Se le hunden las costillas al respirar"),true);
+ assert.equal(detectUrgency("Tiene los labios morados"),true);
+ assert.equal(detectUrgency("Se tragó una pila por accidente"),true);
+});
+test("safety: no activa una alarma ante negaciones explícitas",()=>{
+ assert.equal(detectUrgency("No tiene dificultad para respirar"),false);
+ assert.equal(detectUrgency("No está convulsionando"),false);
+ assert.equal(detectUrgency("No presenta labios morados"),false);
+ assert.equal(detectUrgency("Sin dificultad para respirar"),false);
+});
