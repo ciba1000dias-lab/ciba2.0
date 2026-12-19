@@ -4,6 +4,23 @@ const ALIASES = {
   amamantar: ["lactancia", "amamantamiento", "pecho"],
   pecho: ["lactancia", "amamantar", "leche"],
   lactar: ["lactancia", "amamantar"],
+  desarrolla: ["desarrollo", "hitos", "lenguaje"],
+  desarrollo: ["desarrolla", "hitos", "lenguaje infantil"],
+  lenguaje: ["desarrollo infantil", "hitos del desarrollo"],
+  devuelve: ["regurgitacion", "reflujo", "vomitos"],
+  devolver: ["regurgitacion", "reflujo", "vomitos"],
+  fotos: ["fotografias", "privacidad", "datos"],
+  foto: ["fotografias", "privacidad", "datos"],
+  proteger: ["privacidad", "datos personales"],
+  datos: ["privacidad", "datos personales"],
+  sustituir: ["evaluacion clinica", "valoracion profesional"],
+  consulta: ["valoracion profesional", "atencion profesional"],
+  pediatrica: ["pediatria", "infantil"],
+  verificar: ["comprobar", "comprobacion"],
+  confiable: ["confianza", "fiable"],
+  consejo: ["informacion sanitaria"],
+  gemelos: ["lactancia gemelar", "mellizos", "multiples"],
+  alimentos: ["seguridad alimentaria", "alimentacion", "conservacion"],
   prende: ["prenderse", "agarre", "lactancia"],
   prenderse: ["prende", "agarre", "lactancia"],
   agarre: ["prenderse", "pecho", "amamantar"],
@@ -34,7 +51,7 @@ const ALIASES = {
   vacunas: ["vacunacion", "inmunizacion"],
   desarrollo: ["neurodesarrollo", "crecimiento", "hitos"],
 };
-const STOP = new Set(["de","la","el","los","las","un","una","unos","unas","y","o","en","a","por","para","con","del","al","que","como","mi","su","me","es","se","hay","sobre"]);
+const STOP = new Set(["de","la","el","los","las","un","una","unos","unas","y","o","en","a","por","para","con","del","al","que","como","mi","su","me","es","se","hay","sobre","dar","cada","vez","hijo","mucho","puedo","durante","segun","desde","hasta"]);
 export function normalize(value) {
   return String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
@@ -83,7 +100,7 @@ export function searchPages(pages, query, column=null, limit=8) {
   if(!raw.length) return [];
   const code=columnCode(column);
   const published=pages.filter(p=>p && p.estado==="publicado" && typeof p.ruta_publica==="string");
-  const rank=list=>list.map((page,index)=>({page,index,score:scorePage(page,query),matched:raw.filter(term=>metadata(page).includes(term)).length}))
+  const rank=list=>list.map((page,index)=>({page,index,score:scorePage(page,query),matched:expanded.filter(term=>metadata(page).includes(term)).length}))
     .filter(x=>x.score>0 && x.matched >= (raw.length>1 ? 2 : 1))
     .sort((a,b)=>b.score-a.score || a.index-b.index)
     .slice(0,Math.max(1,Math.min(20,Number(limit)||8)))
