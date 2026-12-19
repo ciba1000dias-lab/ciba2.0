@@ -1,0 +1,361 @@
+{
+  "version": "1.0",
+  "language": "es",
+  "note": "Banco inicial de evaluación construido a partir de metadatos reales publicados en el repositorio. Las consultas son sintéticas y no contienen datos personales.",
+  "queries": [
+    {
+      "id": "Q01",
+      "query": "quiero saber cómo se desarrolla el lenguaje de mi hijo",
+      "column": "C",
+      "expected_id": "C1-01"
+    },
+    {
+      "id": "Q02",
+      "query": "cuántas horas debe dormir un bebé de siete meses",
+      "column": "C",
+      "expected_id": "C1-03"
+    },
+    {
+      "id": "Q03",
+      "query": "mi bebé no duerme, cuántas siestas necesita",
+      "column": "C",
+      "expected_id": "C1-03"
+    },
+    {
+      "id": "Q04",
+      "query": "qué alimentos puedo darle al bebé al cumplir seis meses",
+      "column": "C",
+      "expected_id": "C1-04"
+    },
+    {
+      "id": "Q05",
+      "query": "alimentación complementaria en el primer año",
+      "column": "C",
+      "expected_id": "C1-04"
+    },
+    {
+      "id": "Q06",
+      "query": "qué debo comer durante el embarazo",
+      "column": "C",
+      "expected_id": "C1-05"
+    },
+    {
+      "id": "Q07",
+      "query": "cómo alimentarme en el embarazo si hay pocos recursos",
+      "column": "C",
+      "expected_id": "C1-06"
+    },
+    {
+      "id": "Q08",
+      "query": "anemia y hierro durante la gestación",
+      "column": "C",
+      "expected_id": "C1-07"
+    },
+    {
+      "id": "Q09",
+      "query": "para qué sirve el ácido fólico en el embarazo",
+      "column": "C",
+      "expected_id": "C1-08"
+    },
+    {
+      "id": "Q10",
+      "query": "qué alimentos debo evitar estando embarazada",
+      "column": "C",
+      "expected_id": "C1-09"
+    },
+    {
+      "id": "Q11",
+      "query": "tengo náuseas y vómitos durante el embarazo",
+      "column": "C",
+      "expected_id": "C1-10"
+    },
+    {
+      "id": "Q12",
+      "query": "guía de alimentos por edad del bebé",
+      "column": "C",
+      "expected_id": "C1-11"
+    },
+    {
+      "id": "Q13",
+      "query": "cómo cortar los alimentos para evitar atragantamiento",
+      "column": "C",
+      "expected_id": "C1-12"
+    },
+    {
+      "id": "Q14",
+      "query": "mi niño rechaza la comida y no quiere comer",
+      "column": "C",
+      "expected_id": "C1-13"
+    },
+    {
+      "id": "Q15",
+      "query": "cómo conservar los alimentos del bebé de forma segura",
+      "column": "C",
+      "expected_id": "C1-14"
+    },
+    {
+      "id": "Q16",
+      "query": "qué puede comer un niño de 18 meses",
+      "column": "C",
+      "expected_id": "C1-15"
+    },
+    {
+      "id": "Q17",
+      "query": "contacto piel con piel y primera toma después del parto",
+      "column": "C",
+      "expected_id": "C1-16"
+    },
+    {
+      "id": "Q18",
+      "query": "el bebé no se prende bien al pecho",
+      "column": "C",
+      "expected_id": "C1-17"
+    },
+    {
+      "id": "Q19",
+      "query": "posición para amamantar después de una cesárea",
+      "column": "C",
+      "expected_id": "C1-18"
+    },
+    {
+      "id": "Q20",
+      "query": "cómo sé si mi bebé toma suficiente leche materna",
+      "column": "C",
+      "expected_id": "C1-19"
+    },
+    {
+      "id": "Q21",
+      "query": "amamantar sin horarios es lactancia a demanda",
+      "column": "C",
+      "expected_id": "C1-20"
+    },
+    {
+      "id": "Q22",
+      "query": "cómo dar el pecho a gemelos",
+      "column": "C",
+      "expected_id": "C1-21"
+    },
+    {
+      "id": "Q23",
+      "query": "me duele el pecho cuando doy de mamar",
+      "column": "C",
+      "expected_id": "C1-22"
+    },
+    {
+      "id": "Q24",
+      "query": "tengo los pezones agrietados por la lactancia",
+      "column": "C",
+      "expected_id": "C1-23"
+    },
+    {
+      "id": "Q25",
+      "query": "pecho rojo, dolor y fiebre mientras amamanto",
+      "column": "C",
+      "expected_id": "C1-24"
+    },
+    {
+      "id": "Q26",
+      "query": "qué ocurre con el recién nacido en las primeras horas",
+      "column": "B",
+      "expected_id": "B1-01-01"
+    },
+    {
+      "id": "Q27",
+      "query": "qué pruebas le hacen al bebé antes de salir de maternidad",
+      "column": "B",
+      "expected_id": "B1-01-02"
+    },
+    {
+      "id": "Q28",
+      "query": "mi recién nacido está amarillo, puede ser ictericia",
+      "column": "B",
+      "expected_id": "B1-01-03"
+    },
+    {
+      "id": "Q29",
+      "query": "cómo observar si mi bebé está bien alimentado y activo",
+      "column": "B",
+      "expected_id": "B1-02-01"
+    },
+    {
+      "id": "Q30",
+      "query": "cómo medir correctamente la fiebre del bebé",
+      "column": "B",
+      "expected_id": "B1-02-02"
+    },
+    {
+      "id": "Q31",
+      "query": "mi bebé devuelve leche después de comer, es reflujo",
+      "column": "B",
+      "expected_id": "B1-03-01"
+    },
+    {
+      "id": "Q32",
+      "query": "mi bebé llora mucho y no se calma",
+      "column": "B",
+      "expected_id": "B1-03-02"
+    },
+    {
+      "id": "Q33",
+      "query": "cómo saber si el bebé transfiere leche y gana peso",
+      "column": "B",
+      "expected_id": "B1-04-01"
+    },
+    {
+      "id": "Q34",
+      "query": "mi niño tiene catarro, congestión y secreción nasal",
+      "column": "B",
+      "expected_id": "B7-01-01"
+    },
+    {
+      "id": "Q35",
+      "query": "qué es el virus sincitial y la bronquiolitis",
+      "column": "B",
+      "expected_id": "B7-01-02"
+    },
+    {
+      "id": "Q36",
+      "query": "respira rápido y se le hunden las costillas, neumonía",
+      "column": "B",
+      "expected_id": "B7-01-03"
+    },
+    {
+      "id": "Q37",
+      "query": "gripe e influenza en los niños pequeños",
+      "column": "B",
+      "expected_id": "B7-01-04"
+    },
+    {
+      "id": "Q38",
+      "query": "tos como ladrido y ruido al inspirar, crup",
+      "column": "B",
+      "expected_id": "B7-01-05"
+    },
+    {
+      "id": "Q39",
+      "query": "tosferina o tos paroxística en lactantes",
+      "column": "B",
+      "expected_id": "B7-01-06"
+    },
+    {
+      "id": "Q40",
+      "query": "cómo reconocer información sanitaria confiable en internet",
+      "column": "I",
+      "expected_id": "I1-01"
+    },
+    {
+      "id": "Q41",
+      "query": "qué debo comprobar antes de compartir un consejo de salud",
+      "column": "I",
+      "expected_id": "I1-02"
+    },
+    {
+      "id": "Q42",
+      "query": "cómo buscar información médica útil en internet",
+      "column": "I",
+      "expected_id": "I1-03"
+    },
+    {
+      "id": "Q43",
+      "query": "audio o podcast sobre comprobar información antes de compartir",
+      "column": "I",
+      "expected_id": "I1-04"
+    },
+    {
+      "id": "Q44",
+      "query": "cómo proteger las fotos y datos de mi hijo en internet",
+      "column": "I",
+      "expected_id": "I1-05"
+    },
+    {
+      "id": "Q45",
+      "query": "internet puede sustituir la consulta pediátrica",
+      "column": "I",
+      "expected_id": "I1-06"
+    },
+    {
+      "id": "Q46",
+      "query": "lista para verificar si un consejo de salud es confiable",
+      "column": "I",
+      "expected_id": "I1-07"
+    },
+    {
+      "id": "Q47",
+      "query": "mi bebé se prende al pecho pero no sé si come bastante",
+      "column": "C",
+      "expected_id": "C1-19"
+    },
+    {
+      "id": "Q48",
+      "query": "puedo dar pecho cada vez que mi hijo lo pida",
+      "column": "C",
+      "expected_id": "C1-20"
+    },
+    {
+      "id": "Q49",
+      "query": "qué postura usar para dar pecho acostada de lado",
+      "column": "C",
+      "expected_id": "C1-18"
+    },
+    {
+      "id": "Q50",
+      "query": "cómo evitar que el bebé se atragante con trozos de comida",
+      "column": "C",
+      "expected_id": "C1-12"
+    },
+    {
+      "id": "Q51",
+      "query": "qué hacer con el dolor del pezón al amamantar",
+      "column": "C",
+      "expected_id": "C1-22"
+    },
+    {
+      "id": "Q52",
+      "query": "mastitis durante la lactancia, cuáles son las señales",
+      "column": "C",
+      "expected_id": "C1-24"
+    },
+    {
+      "id": "Q53",
+      "query": "cómo distinguir regurgitación de vómitos en un lactante",
+      "column": "B",
+      "expected_id": "B1-03-01"
+    },
+    {
+      "id": "Q54",
+      "query": "cómo reconocer dificultad respiratoria en un bebé",
+      "column": "B",
+      "expected_id": "B1-02-01"
+    },
+    {
+      "id": "Q55",
+      "query": "temperatura axilar en menores de tres meses",
+      "column": "B",
+      "expected_id": "B1-02-02"
+    },
+    {
+      "id": "Q56",
+      "query": "lavado de manos y prevención del resfriado común",
+      "column": "B",
+      "expected_id": "B7-01-01"
+    },
+    {
+      "id": "Q57",
+      "query": "VRS en bebés prematuros y bronquiolitis",
+      "column": "B",
+      "expected_id": "B7-01-02"
+    },
+    {
+      "id": "Q58",
+      "query": "estridor y tos perruna en la infancia",
+      "column": "B",
+      "expected_id": "B7-01-05"
+    },
+    {
+      "id": "Q59",
+      "query": "cómo verificar autoría y fecha de una página de salud",
+      "column": "I",
+      "expected_id": "I1-02"
+    }
+  ]
+}
