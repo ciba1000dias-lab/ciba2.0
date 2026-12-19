@@ -96,7 +96,7 @@ export function scorePage(page, query) {
 }
 export function searchPages(pages, query, column=null, limit=8) {
   if(!Array.isArray(pages)) return [];
-  const {raw}=termsFor(query);
+  const {raw,expanded}=termsFor(query);
   if(!raw.length) return [];
   const code=columnCode(column);
   const published=pages.filter(p=>p && p.estado==="publicado" && typeof p.ruta_publica==="string");
